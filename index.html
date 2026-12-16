@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081918">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Brane · A local Markdown notebook</title>
+  <meta name="description" content="Explore a graph of linked notes. Follow the sources behind a connection and see what changes when a correction arrives.">
+  <link rel="canonical" href="https://bobdiscuits.github.io/brane-engine/">
+  <link rel="icon" href="brane.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brane">
+  <meta property="og:title" content="Brane · What did we know then?">
+  <meta property="og:description" content="A local Markdown notebook. Drag a node, follow its links and inspect the evidence.">
+  <meta property="og:url" content="https://bobdiscuits.github.io/brane-engine/">
+  <meta property="og:image" content="https://bobdiscuits.github.io/brane-engine/brane.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brane and a circular graph of 1,280 notes from the Trestle sample.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="trestle.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img alt="" src="brane.svg" width="35" height="35">Brane</div>
+    <nav aria-label="Project">
+      <a href="https://github.com/bobdiscuits/brane-engine/releases/tag/v0.5.0-alpha.1">Release notes</a>
+      <a href="https://github.com/bobdiscuits/brane-engine">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Brane<span>.</span></h1>
+      <p class="question">What did we know <em>then?</em></p>
+    </div>
+    <figure>
+      <div class="sky">
+        <canvas width="1540" height="1440" tabindex="0" id="map" aria-label="Trestle sample graph, 1,280 notes. Use left and right arrows to explore hubs. Escape clears the selection." aria-describedby="hint">
+          A graph of linked notes from Trestle, a fictional transport archive.
+        </canvas>
+      </div>
+      <figcaption>
+        <span id="current">Trestle · 1,280 notes</span>
+        <span id="hint">Drag a node</span>
+        <button id="reset" hidden>Reset <span aria-hidden="true">↺</span></button>
+        <span class="sr" id="spoken" aria-live="polite"></span>
+      </figcaption>
+    </figure>
+    <div class="about">
+      <p>A local Markdown notebook. Explore the links between notes and read the source behind each connection.</p>
+      <div class="actions">
+        <a class="download" href="https://github.com/bobdiscuits/brane-engine/releases/download/v0.5.0-alpha.1/Brane-0.5.0-alpha.1-browser.zip">Get browser ZIP <span aria-hidden="true">↓</span></a>
+        <button id="open" aria-haspopup="dialog">Try Trace <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span>v0.5.0-alpha.1</span>
+    <a href="https://github.com/bobdiscuits/brane-engine/blob/v0.5.0-alpha.1/LICENSE">Open source · MPL 2.0</a>
+  </footer>
+  <dialog id="trace" aria-labelledby="trace-title">
+    <div class="inside">
+      <div class="meta">Trace &nbsp; / &nbsp; Aftershift sample</div>
+      <button class="close" aria-label="Close example" autofocus>×</button>
+      <h2 id="trace-title">Same component family?</h2>
+      <p>Two machines failed sixteen days apart. Compare the inventory records before and after a correction.</p>
+      <div class="switch" role="group" aria-label="Evidence known by day">
+        <button aria-pressed="true" data-day="28">Day 28</button>
+        <button aria-pressed="false" data-day="31">Day 31</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="line"><span>T-103 &nbsp;·&nbsp; Unit K6</span><span id="family">Terra</span></div>
+        <div class="line"><span>T-201 &nbsp;·&nbsp; Unit R</span><span>Orbit</span></div>
+        <p id="verdict">The records list different families. The inventory for K6 says Terra on the day it failed.</p>
+      </div>
+      <details>
+        <summary>Source lines</summary>
+        <div id="quotes"></div>
+      </details>
+    </div>
+  </dialog>
+</body></html>

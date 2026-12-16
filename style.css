@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+:root {
+  color-scheme: dark;
+  --cream:#f6f3e9;
+  --mint:#96e7cb;
+  --orange:#ffab76;
+  --fog:#bbccc6;
+  --stroke:#c6e9dc33;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* {box-sizing:border-box}
+body {
+  margin:0 auto;
+  padding:0 5vw;
+  max-width:1720px;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(ellipse at 72% 46%,#15382f,transparent 52%),#081918;
+  color:var(--cream);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+a,button{color:inherit;text-decoration:none;font:inherit}
+button{cursor:pointer;background:none;padding:0;border:0}
+a:hover,button:hover{color:var(--mint)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+header,footer,nav,.brand,.actions,figcaption,.line,.switch{display:flex;align-items:center}
+header,footer,figcaption,.line{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--stroke)}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:600;gap:10px}
+nav{gap:30px;font-size:15px}
+nav span{color:var(--mint);margin-left:3px}
+main{
+  flex:1;
+  display:grid;
+  align-content:center;
+  grid-template-columns:41% 57%;
+  column-gap:2%;
+  grid-template-rows:auto auto;
+  padding:12px 0 22px;
+}
+h1,h2,p,figure{margin:0}
+h1,.question,h2{font:normal 1em/1.02 var(--serif);letter-spacing:-.045em}
+.intro{align-self:end}
+h1{font-size:clamp(108px,min(12.85vw,23vh),223px);letter-spacing:-.063em;line-height:.96}
+h1 span{color:var(--orange)}
+.question{font-size:clamp(42px,min(4.7vw,8vh),81px);margin:28px 0 25px;max-width:11em;text-wrap:balance}
+em{color:var(--mint)}
+.about{align-self:start}
+.about p{max-width:37ch;color:#c4d5cd;font-size:clamp(18px,1.52vw,24px);letter-spacing:-.016em;line-height:1.5}
+.actions{gap:32px;margin-top:35px;font-weight:550;font-size:16px}
+.actions span{font-size:1.2em;line-height:1;margin-left:8px}
+.download{display:inline-flex;align-items:center;justify-content:center;color:#09201c;background:var(--mint);padding:15px 23px;border-radius:33px}
+.download:hover{color:#09201c;background:#c1ffe8}
+#open{padding:13px 0}#open span{color:var(--mint)}
+figure{
+  align-self:center;grid-area:1 / 2 / 3 / 3;
+  display:grid;justify-items:center;min-width:0
+}
+.sky{width:min(110%,calc((100svh - 212px) * 1.0694));min-width:min(100%,465px);aspect-ratio:770/720}
+canvas{display:block;width:100%;height:auto;cursor:grab;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas:active{cursor:grabbing}
+figcaption{width:min(92%,690px);font:13px var(--mono);color:var(--fog);height:36px;margin-top:1px}
+#current{color:var(--mint)}#reset{padding:9px 0}#reset span{color:var(--orange);font-size:16px}
+footer,.meta{font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em}
+footer{min-height:61px;color:var(--fog);border-top:1px solid var(--stroke)}
+dialog{width:min(560px,93vw);max-height:90svh;border:1px solid #65867c88;background:#102523;color:var(--cream);border-radius:18px;padding:0;box-shadow:0 28px 120px #0005}
+dialog::backdrop{background:#051010d6;backdrop-filter:blur(6px)}
+.inside{padding:clamp(23px,4vw,38px)}
+.close{position:absolute;right:14px;top:13px;font:28px/42px Arial;width:42px;color:var(--fog);border-radius:50%}
+.meta{color:var(--orange);font-size:11px;letter-spacing:.08em}
+h2{font-size:clamp(34px,4.5vw,44px);margin:23px 0 15px}
+dialog p{color:#cad8d3;font-size:16px}
+.switch{margin:23px 0 18px;gap:10px}
+.switch button{border-radius:26px;padding:8px 22px;font-size:15px;border:1px solid var(--stroke)}
+.switch [aria-pressed=true]{background:var(--mint);color:#09201c}
+.line{border-block-start:1px solid var(--stroke);padding:11px 0}
+.line span:first-child{font:14px var(--mono)}
+.line span:last-child{font:26px var(--serif);color:var(--mint)}
+#verdict{margin-top:12px}
+details{margin-top:20px;font-size:15px}summary{color:var(--mint);cursor:pointer}
+#quotes small{display:block;font:13px var(--mono);color:var(--orange);margin:17px 0 6px}
+code{display:block;font:13px/1.55 var(--mono);overflow-wrap:anywhere}
+@media(max-height:710px) and (min-width:801px){
+  header{min-height:60px}footer{min-height:48px}main{padding:10px 0}
+  .sky{width:min(100%,calc((100svh - 169px) * 1.0694))}
+  .actions{margin-top:23px}.question{margin:18px 0}
+}
+@media(max-width:1050px){
+  .actions{gap:21px;font-size:15px}.download{padding:14px 18px}
+  .actions span{margin-left:5px}.about p{font-size:18px}
+  .question{font-size:42px}.sky{min-width:95%}
+}
+@media(max-width:800px), (max-width:1000px) and (orientation:portrait){
+  body{background:radial-gradient(ellipse at 50% 43%,#15382f,transparent 46%),#081918;padding:0 6vw}
+  header{min-height:58px}.brand{font-size:19px;gap:6px}.brand img{width:28px}
+  nav{gap:18px;font-size:13px}
+  main{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:19px 0 22px}
+  .intro,.about{align-self:center;text-align:center}
+  h1{font-size:clamp(72px,19vw,114px)}.question{max-width:none;font-size:clamp(24px,6.8vw,39px);margin:8px 0 0}
+  figure{width:100%}
+  .sky{min-width:0;width:min(100%,47.5svh,490px)}
+  figcaption{font-size:11px;width:min(94%,440px);height:31px}
+  .about p{font-size:clamp(16px,3.8vw,19px);max-width:40ch;margin:6px auto}
+  .actions{margin-top:16px;gap:24px;justify-content:center}
+  footer{min-height:48px;font-size:clamp(10px,2.8vw,12px);letter-spacing:.035em}
+}
+@media(max-width:380px){
+ nav{gap:13px;font-size:12px}.actions{font-size:14px;gap:16px}.download{padding:13px 14px}
+ .actions span{margin-left:3px}.meta{font-size:10px}footer{font-size:10px;letter-spacing:0}
+}
+@media(max-width:800px) and (max-height:720px){
+  main{padding:12px 0;gap:4px}h1{font-size:64px}
+  .question{font-size:24px}.about p{font-size:15px}footer{min-height:37px}.sky{width:min(94%,44svh)}
+}
