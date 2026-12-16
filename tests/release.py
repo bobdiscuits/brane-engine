@@ -12,7 +12,7 @@ import tempfile
 
 base = Path(__file__).resolve().parents[1]
 wasm = Path(sys.argv[1]).resolve()
-pinned = '8df6a08309aeaf3b320989d59f879fe8c5cdf0813e900b9d08dc737e64058c51'
+pinned = 'af97ae1778299f2e34e3f3a5357921e976a87ad67abc69a1825a1dd6b8448806'
 if not __debug__:
     raise SystemExit('Run these checks without Python optimization.')
 assert hashlib.sha256(wasm.read_bytes()).hexdigest() == pinned

@@ -85,6 +85,30 @@ const {pathToFileURL} = require('node:url');
     assert.deepEqual(await state(),{...original,current:1});
     console.log('PASS type and state parsing, explicit inbound links, literal text and Open note');
 
+    await p.evaluate(()=>load([
+      {path:'Cases/C-2.md',text:'# Case'},
+      {path:'Tickets/T-11799.md',text:'---\n# Ignored metadata\n---\n~~~\n# Ignored code\n~~~\n\n## Service **report** 11799\n\n[[Cases/C-2]] [[Proof]] [[Proof]] #active'},
+      {path:'Tickets/T-2.md',text:'Service report 11799\n====================\n\n#active-later'},
+      {path:'Proof.md',text:'# Supporting material'},
+      {path:'Tickets/NoTitle.md',text:'Body only'}
+    ],'snapshot','Reports'));
+    await launch();
+    const search=term=>p.fill('[data-cb-search]',term);
+    await search('Ignored');
+    assert.equal(await cards.count(),0);
+    await search('Service report 11799');
+    assert.equal(await cards.count(),2);
+    await search('#active');
+    assert.equal(await cards.count(),1);
+    assert.match(await cards.first().innerText(),/Service report 11799/);
+    assert.match(await cards.first().innerText(),/T-11799/);
+    await cards.first().click();
+    assert.match(await p.innerText('[data-caseboard]'),/1 linked record · 1 evidence link/i);
+    await p.click('[data-cb-back]');
+    await search('NoTitle');
+    assert.match(await cards.first().innerText(),/NoTitle/);
+    await leave();
+
     await p.evaluate(() => load(Array.from({length:6100}, (_,i) => ({
       path: i < 100 ? 'Cases/C-'+i+'.md' : 'Tickets/T-'+i+'.md',
       text: i < 100 ? '# Case '+i : '#state/'+(i%4?'closed':'open')+' #component/queue\n\n[[Cases/C-'+i%100+']]'

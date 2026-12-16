@@ -42,6 +42,7 @@ function createPaneHost(handlers) {
       } else {
         const full = view.id==='inspector' || view.id==='caseboard';
         const notes = [];
+        let page, pageStart;
         let checkpoint = performance.now();
         const loading = document.createElement('p');
         loading.className = 'mx-loading';
@@ -49,11 +50,16 @@ function createPaneHost(handlers) {
         root.replaceChildren(loading);
         for (let id=0; id<source.length; id++) {
           if (!isNote(source[id])) continue;
-          const f = source[id], info = dispatch('inspect',{id});
-          const row = {id, path:f.path, title:name(id), tags:freeze(info.tags)};
+          const f = source[id], board = view.id==='caseboard';
+          if (board && (!page || id >= pageStart + page.length)) {
+            pageStart = id;
+            page = dispatch('caseSlice',{id}).items;
+          }
+          const info = board ? page[id-pageStart] : dispatch('inspect',{id});
+          const row = {id, path:f.path, title:info.heading || name(id), tags:freeze(info.tags)};
           if (full) {
             row.text = f.text;
-            row.links = freeze([...new Set(info.links.filter(l=>l.matches.length===1).map(l=>l.matches[0]))]);
+            row.links = freeze([...new Set(board ? info.links : info.links.filter(l=>l.matches.length===1).map(l=>l.matches[0]))]);
             if (view.id==='inspector') row.issues = freeze(info.links.filter(l=>l.matches.length!==1)
               .map(l=>freeze({line:l.line,target:l.target,matches:freeze(l.matches)})));
           }

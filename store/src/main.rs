@@ -25,6 +25,7 @@ brane-store read-request < REQUEST.json
 brane-store search DB QUERY [LIMIT [OFFSET]]
 brane-store search-at DB REV QUERY [LIMIT [OFFSET]] [--indexed]
 brane-store trace DB FROM.md TO.md [REV [--indexed]]
+brane-store trace-dated DB FROM.md TO.md REV KNOWN_DAY
 brane-store show DB PATH.md [REV]
 brane-store history DB PATH.md
 brane-store links DB PATH.md
@@ -124,6 +125,9 @@ fn execute(args: &[String]) -> Res<Value> {
                 } else {
                     query::search_at(&db, rev.parse()?, q, limit, offset)
                 }
+            }
+            ("trace-dated", [from, to, rev, known]) => {
+                query::dated(&db, from, to, rev.parse()?, known.parse()?)
             }
             ("trace", [from, to]) => query::trace(&db, from, to),
             ("trace", [from, to, rev]) => query::past_trace(&db, from, to, rev.parse()?),

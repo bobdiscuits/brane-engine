@@ -1,4 +1,7 @@
 <!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0
+     Matching source is in this revision or Brane-Source.zip in the portable bundle.
+     See LICENSE, LICENSING.md and NOTICES.txt. -->
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -43,6 +46,12 @@
 </main>
 <aside id="right" class="scroll"><div id="context"></div></aside>
 <dialog id="dialog"><div class="dialoghead"><strong id="dialogTitle"></strong><button data-do="close" data-i="x" title="Close"></button></div><div id="dialogBody"></div></dialog>
+<dialog id="zipProgress" aria-labelledby="zipPhase">
+ <div class="row"><span class="label grow">Open vault ZIP</span><button id="zipCancel" type="button" autofocus>Cancel</button></div>
+ <h2 id="zipPhase" role="status">Opening archive</h2>
+ <progress id="zipMeter" aria-labelledby="zipPhase"></progress>
+ <p id="zipCount"></p>
+</dialog>
 <input id="zipPicker" type="file" accept=".zip,application/zip" hidden>
 <input id="mediaPicker" type="file" accept="audio/*,.mp3,.m4a,.wav,.aif,.aiff,.ogg,.oga,.opus,.aac,.flac,.pdf,.jpg,.jpeg,.png,.avif,.gif,.webp,.mp4,.mov,.mkv" multiple hidden>
 <input id="picker" type="file" webkitdirectory multiple hidden>

@@ -30,6 +30,9 @@ function fixture() {
     performance:{now:()=>0}, setTimeout:fn=>timers.push(fn),
     dispatch(op,{id}) {
       reads.push([op,id]);
+      if (op==='caseSlice') return {items:env.files.slice(id,id+256).map((_,i)=>({
+        heading:i===0?'A report':null,tags:['queue'],links:[3,1,3]
+      }))};
       return {tags:['queue'], links:[
         {line:1, target:'Band', matches:[3]}, {line:2, target:'Band', matches:[3]},
         {line:3, target:'Image.jpg', matches:[1]}, {line:4, target:'Missing', matches:[]},
@@ -89,6 +92,8 @@ async function capabilities() {
   assert.deepEqual(keys(board), [...common,'notes'].sort());
   assert.deepEqual(keys(board.notes()[0]),['id','links','path','tags','text','title']);
   assert.deepEqual(plain(board.notes()[0].links),[3,1]);
+  assert.equal(board.notes()[0].title,'A report');
+  assert.deepEqual(reads.filter(([op])=>op==='caseSlice'),[['caseSlice',0]]);
   const inspector = await mount('inspector'), rows = inspector.notes();
   assert.deepEqual(keys(inspector), [...common,'notes'].sort());
   assert.deepEqual(plain(rows[0]), {

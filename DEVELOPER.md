@@ -89,3 +89,13 @@ For a full native timeline see [Brane Archive](archive/README.md). For conflicts
 From a clean Git checkout run `python3 -B tools/release_source.py ../Brane-Source.zip`. The helper reads committed blobs from HEAD. It rejects symlinks, unsafe paths, unexpected files and duplicates, preserves file modes and uses fixed ZIP timestamps. An uncommitted change will not appear. Review the [inventory](tools/release-files.txt) before packaging. No Git metadata, untracked outputs or browser data enter the archive.
 
 [Architecture](ROADMAP.md) · [Search](SEARCH.md) · [Graph implementation](NIGHT-GRAPH.md) · [Benchmarks](docs/measurements.md) · [Security](SECURITY.md)
+
+## Focused checks
+
+See [the dated format and CLI](docs/dated.md) and [the measured scale tests](docs/focus.md). Generate the small archive with `python3 -B examples/aftershift.py ../Aftershift.zip`. The full browser suite checks cancellation, cutoff changes and opening a cited line in the editor.
+
+## Portable browser bundle
+
+From a clean Git checkout, run `python3 -B tools/browser_bundle.py ../Brane-browser.zip`. This creates a new ZIP from the committed release inventory with the offline notebook, Cases, History, Aftershift, Trestle, a quick start, license, notices and the corresponding source. The build validates the reviewed preview checksums, script hashes and license before writing. Run the full reproducibility checks before distributing any build. Keep the matching source with it.
+
+For a Windows trial, extract the outer ZIP to a short local path, open `START-HERE.txt` and use the fictional samples. There is no native Windows application in this package. Managed browsers may restrict local HTML or WebAssembly. Follow the device policy if a step is blocked.

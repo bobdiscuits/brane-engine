@@ -47,6 +47,7 @@ def main():
         py("tests/release.py", reviewed)
         py("tests/release-source.py")
         py("examples/trestle.py", "--check", "preview/Trestle.zip")
+        py("examples/aftershift.py", "--check", "preview/Aftershift.zip")
         py("examples/history/test_history.py")
         py("store/tests/compression.py")
         py("examples/history/build.py", work / "history")
@@ -61,6 +62,7 @@ def main():
                 store = binary
         py("archive/test_reader.py", store)
         py("store/tests/temporal.py", store)
+        py("store/tests/dated.py", store)
         py("store/tests/recovery.py", store)
         cases = work / "Cases.html"
         history = work / "history/Brane-History.html"
@@ -84,6 +86,7 @@ def main():
             js("cases-preview", cases)
             js("history-preview", history)
             js("trestle", studio, ROOT / "preview/Trestle.zip")
+            js("dated", studio, ROOT / "preview/Aftershift.zip")
             for html in (core, studio):
                 for name in ["trace-experiment", "index-map", "current"]:
                     js(name, html)

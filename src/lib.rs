@@ -12,6 +12,7 @@ mod layout;
 pub mod listen;
 mod outline;
 pub mod search;
+mod temporal;
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct File {
@@ -116,6 +117,32 @@ fn properties(s: &str, p: &mut Parsed) {
         }
     }
 }
+/// Markdown display label, never a substitute for path or ID. Requested
+/// only by board pages, so graph loads don't store another copy of each title.
+pub fn first_heading(text: &str) -> Option<String> {
+    let mut inside = false;
+    let mut title = String::new();
+    let options = Options::ENABLE_YAML_STYLE_METADATA_BLOCKS
+        | Options::ENABLE_WIKILINKS
+        | Options::ENABLE_STRIKETHROUGH;
+    for e in Parser::new_ext(text.trim_start_matches('\u{feff}'), options) {
+        match e {
+            Event::Start(Tag::Heading { .. }) => inside = true,
+            Event::Text(s) | Event::Code(s) if inside => title.push_str(&s),
+            Event::SoftBreak | Event::HardBreak if inside => title.push(' '),
+            Event::End(TagEnd::Heading(_)) => {
+                if !title.trim().is_empty() {
+                    return Some(title.trim().to_owned());
+                }
+                title.clear();
+                inside = false;
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
 fn parse(file: &File) -> Parsed {
     let body = file.text.trim_start_matches('\u{feff}');
     let mut p = Parsed::default();
@@ -637,6 +664,14 @@ impl Vault {
             }
             *seen.get_mut(id)? = true;
         }
+        // Prove isolation without walking the source component. A missing
+        // backlink or an unresolved wikilink alone is not a traversable edge.
+        if start != end
+            && self.incoming[end].is_empty()
+            && !self.parsed[end].links.iter().any(|l| l.matches.len() == 1)
+        {
+            return None;
+        }
         seen[start] = true;
         let mut prev = vec![None; seen.len()];
         let mut q = VecDeque::from([start]);
@@ -652,12 +687,39 @@ impl Vault {
                     [k] => Some((*k, i, j)),
                     _ => None,
                 });
-            for (k, s, j) in outgoing.chain(self.incoming[i].iter().map(|&(k, j)| (k, k, j))) {
+            for (k, s, j) in outgoing {
                 if !seen[k] {
                     prev[k] = Some((i, s, j));
                     seen[k] = true;
                     q.push_back(k);
                 }
+            }
+            if seen[end] {
+                break;
+            }
+            // The first terminal edge from the current BFS node wins. For a
+            // large hub, probe the destination's first few outgoing links
+            // before queueing thousands of siblings. A miss still walks all.
+            if self.incoming[i].len() >= 64 {
+                if let Some(j) = self.parsed[end]
+                    .links
+                    .iter()
+                    .take(64)
+                    .position(|l| l.matches.as_slice() == [i])
+                {
+                    prev[end] = Some((i, end, j));
+                    break;
+                }
+            }
+            for &(k, j) in &self.incoming[i] {
+                if !seen[k] {
+                    prev[k] = Some((i, k, j));
+                    seen[k] = true;
+                    q.push_back(k);
+                }
+            }
+            if seen[end] {
+                break;
             }
         }
         let mut hops = vec![];

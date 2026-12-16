@@ -8,6 +8,12 @@ Open [the case timeline](preview/Cases.html). Two reports share a diagnosis in S
 
 ### Changes
 
+- [Aftershift](docs/dated.md) compares incident dates, observation intervals and late corrections in Trace. Store adds a revision-specific `trace-dated` query.
+- Caseboard now searches Markdown headings, keeps stable keys and separates linked records from supporting evidence.
+- ZIP imports batch small reads, show progress and accept cancellation before the index commits. Existing file and size limits remain in place.
+- Trace can finish a shortest path through a busy hub without sorting every backlink. [Measurements and limits](docs/focus.md).
+
+- Brane uses [MPL 2.0](LICENSE). The [offline browser bundle](DEVELOPER.md#portable-browser-bundle) carries the matching source and third-party notices.
 - Both Rust crates and CLIs now identify this alpha. Use `--version` to check a local build.
 - Quoted phrases, quoted paths, tag prefixes and mixed queries use the same parser in the notebook and Store. [Search examples](SEARCH.md)
 - Incremental note edits update dependent links, and the vault graph reads the index in batches. A restored graph wakes up on drag and settles afterward.

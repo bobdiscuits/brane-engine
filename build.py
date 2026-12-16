@@ -119,7 +119,7 @@ if args.marathon:
 if args.wasm:
     binary = args.wasm.resolve()
     wasm = binary.read_bytes()
-    if hashlib.sha256(wasm).hexdigest() != '8df6a08309aeaf3b320989d59f879fe8c5cdf0813e900b9d08dc737e64058c51':
+    if hashlib.sha256(wasm).hexdigest() != 'af97ae1778299f2e34e3f3a5357921e976a87ad67abc69a1825a1dd6b8448806':
         parser.error('Wrong WebAssembly digest. Rebuild with the locked Cargo dependencies.')
 else:
     from tools.build_env import cargo_environment
@@ -157,7 +157,7 @@ def join_ui(assets):
     return '\n'.join(source_file(Path('ui') / name).read_text(encoding='utf8') for name in assets)
 
 
-js = join_ui(['app.js','themes.js','map.js','forces.js','vault-map.js','player.js','backup.js','media.js','discover.js','editor.js','library.js','workspace.js','routes.js','recovery.js','index-map.js'])
+js = join_ui(['app.js','themes.js','map.js','forces.js','vault-map.js','player.js','backup.js','media.js','discover.js','editor.js','library.js','workspace.js','routes.js','dated.js','recovery.js','index-map.js'])
 if bundle:
     js += '\n' + insert(join_ui(['marathon.js']), "'__MARATHON__'", json.dumps(bundle))
 js = insert(js, "'__SONG_DATA__'", json.dumps(songs).replace('<', '\\u003c'))
@@ -169,7 +169,7 @@ if hashlib.sha256(map_example).hexdigest() != 'f11309952dc7466b7db9e41409e95e3bd
 js = insert(js, "'__MAP_EXAMPLE__'", json.dumps(json.loads(map_example)).replace('<', '\\u003c'))
 digest = base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()
 page = source_file('ui/index.html').read_text(encoding='utf8')
-page = insert(page, '/*STYLE*/', join_ui(['style.css','themes.css','map.css','vault-map.css','media.css','player.css','editor.css','workspace.css','routes.css','index-map.css'] + (['marathon.css'] if bundle else [])))
+page = insert(page, '/*STYLE*/', join_ui(['style.css','themes.css','map.css','vault-map.css','media.css','player.css','editor.css','workspace.css','routes.css','dated.css','index-map.css'] + (['marathon.css'] if bundle else [])))
 extra = ''
 if not args.core_only:
     # Separate script and CSP digest. The notebook can boot even if the optional

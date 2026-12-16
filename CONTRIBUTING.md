@@ -1,6 +1,6 @@
 # Contributing to Brane
 
-The alpha is under review and has no project license yet. Hold external code submissions until the license and contribution terms are settled. The following workflow is for authorized maintainers.
+Brane is licensed under [MPL 2.0](LICENSE). Submit only material you have the right to contribute under those terms. Identify any third-party material and include its license and attribution. Preserve existing notices. See [licensing and source availability](LICENSING.md).
 
 ## Start with a reproducible problem
 

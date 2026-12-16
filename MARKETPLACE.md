@@ -27,6 +27,8 @@ A view matches all listed tags exactly, case-insensitively. A parent tag does no
 
 ## Caseboard conventions
 
+Search a ticket by its key, path, metadata or first Markdown heading. A missing heading falls back to its filename. Tags use exact matches. The detail panel counts unique connected cases and tickets separately from outgoing links to other resolved notes. A repeated citation counts once. The board requests metadata in pages of 256 and opens the full source on demand.
+
 Use a Markdown note for a case and separate notes for its tickets. Link them explicitly. Supported simple frontmatter includes type, status or state, key, owner and priority. Example for a note in Cases.
 
 ```markdown

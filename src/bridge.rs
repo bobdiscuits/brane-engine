@@ -18,6 +18,7 @@ struct Request {
     #[serde(default)]
     query: String,
     avoid: Option<usize>,
+    known: Option<u32>,
     file: Option<File>,
     files: Option<Vec<File>>,
     #[serde(default)]
@@ -42,7 +43,8 @@ fn run(v: &mut Vault, r: Request) -> Result<Value, String> {
         "search" => json!(v.search(&r.query)),
         // A graph only needs unambiguous destinations and tags. Do not transfer
         // the rendered documents, source excerpts or backlinks across the bridge.
-        "mapSlice" => {
+        "mapSlice" | "caseSlice" => {
+            let board = r.op == "caseSlice";
             let end = i.saturating_add(256).min(v.files.len());
             let items: Vec<_> = (i..end)
                 .map(|id| {
@@ -54,12 +56,17 @@ fn run(v: &mut Vault, r: Request) -> Result<Value, String> {
                             _ => None,
                         })
                         .collect();
-                    json!({"tags": v.tags(id), "links": links})
+                    let mut row = json!({"tags": v.tags(id), "links": links});
+                    if board {
+                        row["heading"] = json!(first_heading(&v.files[id].text));
+                    }
+                    row
                 })
                 .collect();
             json!({"items": items})
         }
         _ if i >= v.files.len() => return Err("No such note".into()),
+        "dated" => v.dated_trace(i, r.end, r.known.unwrap_or(u32::MAX), r.avoid, 4096),
         "related" => discover::related(v, i),
         "compare" => listen::compare(&r.a, &r.b),
         "inspect" => v.inspect(i),

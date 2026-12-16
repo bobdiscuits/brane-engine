@@ -3,6 +3,7 @@ name = "brane-store"
 version = "0.5.0-alpha.1"
 edition = "2021"
 rust-version = "1.85"
+license = "MPL-2.0"
 publish = false
 
 [dependencies]

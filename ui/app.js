@@ -66,6 +66,7 @@ function dispatch(op, params) {
     layouts.clear();
     vaultMap.invalidate(op === 'load');
     routeTest.clear();
+    datedView.reset();
   }
   const input = enc.encode(JSON.stringify({ op, id: current, ...params }));
   const ptr = engine.prepare(input.length);
@@ -377,7 +378,8 @@ function context() {
 function trace() {
   if (end === current || end < 0 || end >= files.length)
     end = edition?.active ? edition.destination() : files.length - 1 === current ? 0 : files.length - 1;
-  route = rust('trace', routeTest.params());
+  const dated = datedView.active();
+  route = dated ? null : rust('trace', routeTest.params());
   extraSources = [];
   const step = (id, n) =>
     '<button class="step" data-id="' +
@@ -402,7 +404,8 @@ function trace() {
     )
     .join('');
   let chain = '';
-  if (route?.length) {
+  if (dated) chain = datedView.panel();
+  else if (route?.length) {
     chain =
       '<div class="row"><span class="grow sub">' +
       route.length +
@@ -440,10 +443,12 @@ function trace() {
   $('#trace').innerHTML =
     '<div class="traceinner"><span class="label">Trace</span><h1>' +
     esc(name(current)) +
-    '</h1><p>Follow links, backlinks and music credits between items.</p><label class="label" for="to">Destination</label><select id="to">' +
+    '</h1>' + (dated ? '' : '<p>Follow links, backlinks and music credits between items.</p>') +
+    '<label class="label" for="to">Destination</label><select id="to">' +
     options +
     '</select>' +
-    routeTest.panel() +
+    datedView.controls() +
+    (dated ? '' : routeTest.panel()) +
     chain +
     '</div>';
   for (const box of $$('#trace [data-cite]')) {
@@ -452,10 +457,12 @@ function trace() {
     box.onchange = () => box.checked ? checkedSources.add(key) : checkedSources.delete(key);
   }
   routeTest.bind();
+  datedView.bind();
   if (paged) routeDestinations();
   if (edition?.active) edition.tracePicker();
   $('#to').onchange = (e) => {
     end = Number(e.target.value);
+    datedView.reset();
     routeTest.clear();
     trace();
     $('#to').focus({preventScroll:true});
@@ -551,6 +558,7 @@ function go(id, m = 'read', anchor = '', remember = true) {
     past.push(current);
     future = [];
   }
+  if (current !== id || m !== 'trace') datedView.reset();
   if (current !== id || (m !== 'trace' && m !== 'graph')) routeTest.clear();
   current = id;
   mode = m === 'edit' && !isNote(files[id]) ? 'read' : m;
@@ -739,7 +747,7 @@ async function readFile(f) {
   return dec.decode(await f.arrayBuffer());
 }
 const intake = { files: 12000, noteBytes: 4 * 1024 * 1024, markdownBytes: 40 * 1024 * 1024 };
-async function scan(entries, support = null) {
+async function scan(entries, support = null, progress = null) {
   const data = [], batch = [];
   let skipped = 0, total = 0, queuedBytes = 0;
   const limit = () => {
@@ -750,8 +758,9 @@ async function scan(entries, support = null) {
   // so a slow file cannot alter the skip count, byte cap, or tie ordering.
   // Handle sizes are unknown until opened. Budget the full per-file cap.
   async function drain() {
-    const results = await Promise.all(batch.map(async ({path,handle,file}) => {
+    const results = await Promise.all(batch.map(async ({path,handle,file,verifiedBytes}) => {
       try {
+        if (verifiedBytes) return {item:{path,handle,text:dec.decode(verifiedBytes)}, size:verifiedBytes.length};
         const f = file || await handle.getFile();
         if (f.size > intake.noteBytes) return null;
         return {item:{path,handle,text:await readFile(f)}, size:f.size};
@@ -769,14 +778,16 @@ async function scan(entries, support = null) {
       if (total > intake.markdownBytes)
         throw RangeError('Markdown exceeds 40 MiB. Open a subfolder.');
       data.push(result.item);
-      if (data.length % 100 === 0) toast('Reading ' + data.length + ' notes…');
+      if (!progress && data.length % 100 === 0) toast('Reading ' + data.length + ' notes…');
     }
   }
   for await (const entry of entries) {
+    if (progress && (data.length+skipped)%128===0)
+      await progress('Reading notes',data.length+skipped,entries.length);
     const {path,handle,file} = entry;
     if (path.split('/').some((x) => x.startsWith('.'))) continue;
     if (/\.md$/i.test(path)) {
-      const size = Math.min(file?.size ?? intake.noteBytes, intake.noteBytes);
+      const size = Math.min(entry.verifiedBytes?.length ?? file?.size ?? intake.noteBytes, intake.noteBytes);
       if (batch.length && queuedBytes + size > 2 * intake.noteBytes) await drain();
       limit();
       queuedBytes += size;
@@ -790,7 +801,7 @@ async function scan(entries, support = null) {
     try {
       // Keep binary media reads serial, independent of the Markdown batch.
       data.push(await readMedia(path, file || await handle.getFile()));
-      if (data.length % 25 === 0) toast('Reading ' + data.length + ' items…');
+      if (!progress && data.length % 25 === 0) toast('Reading ' + data.length + ' items…');
     } catch (err) {
       if (err instanceof RangeError) throw err;
       skipped++;
@@ -1092,6 +1103,7 @@ document.addEventListener('click', (e) => {
   else if (d.peer != null) createConnection(Number(d.peer));
   else if (d.trail != null) {
     routeTest.clear();
+    datedView.reset();
     end = Number(d.trail);
     go(current, 'trace');
   } else if (d.group != null) {
@@ -1140,7 +1152,7 @@ q.oninput = () => {
   list();
 };
 document.addEventListener('keydown', (e) => {
-  if (dialog.open || e.isComposing) return;
+  if (dialog.open || $('#zipProgress').open || e.isComposing) return;
   if (e.target === q && library.move(e)) return;
   if (e.key === 'Escape') {
     if (document.body.classList.contains('focused')) toggleFocus();

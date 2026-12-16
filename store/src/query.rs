@@ -348,7 +348,13 @@ pub fn past_trace(db: &Db, from: &str, to: &str, rev: i64) -> Res<Value> {
     replay(db, from, to, rev, None)
 }
 
-pub(crate) fn replay(db: &Db, from: &str, to: &str, rev: i64, budget: Option<usize>) -> Res<Value> {
+fn revision_vault(
+    db: &Db,
+    from: &str,
+    to: &str,
+    rev: i64,
+    bounded: bool,
+) -> Res<Option<(Vault, usize, usize)>> {
     if !(1..=db.scalar("SELECT max(rev) FROM revisions")?).contains(&rev) {
         return Err("Expected an existing revision".into());
     }
@@ -374,7 +380,7 @@ pub(crate) fn replay(db: &Db, from: &str, to: &str, rev: i64, budget: Option<usi
             // Limit desktop full replay inputs separately from returned hops.
             // The standalone CLI remains available for larger collections.
             bytes = bytes.saturating_add(text.len());
-            if budget.is_some() && (files.len() >= 100_000 || bytes > 128 * 1024 * 1024) {
+            if bounded && (files.len() >= 100_000 || bytes > 128 * 1024 * 1024) {
                 too_large = true;
                 return Ok(());
             }
@@ -383,7 +389,7 @@ pub(crate) fn replay(db: &Db, from: &str, to: &str, rev: i64, budget: Option<usi
         Ok(())
     })?;
     if too_large {
-        return Ok(json!({"largeReplay":true}));
+        return Ok(None);
     }
     let resolve = |path: &str| {
         files
@@ -392,6 +398,27 @@ pub(crate) fn replay(db: &Db, from: &str, to: &str, rev: i64, budget: Option<usi
     };
     let (start, end) = (resolve(from)?, resolve(to)?);
     let v = Vault::new(files);
+    Ok(Some((v, start, end)))
+}
+
+pub fn dated(db: &Db, from: &str, to: &str, rev: i64, known: u32) -> Res<Value> {
+    if known == 0 || from == to {
+        return Err("Expected two different reports and a positive knowledge day".into());
+    }
+    let Some((v, start, end)) = revision_vault(db, from, to, rev, true)? else {
+        return Ok(
+            json!({"revision":rev,"cutoff":known,"status":"incomplete","reason":"replay limit"}),
+        );
+    };
+    let mut result = v.dated_trace(start, end, known, None, 4096);
+    result["revision"] = json!(rev);
+    Ok(result)
+}
+
+pub(crate) fn replay(db: &Db, from: &str, to: &str, rev: i64, budget: Option<usize>) -> Res<Value> {
+    let Some((v, start, end)) = revision_vault(db, from, to, rev, budget.is_some())? else {
+        return Ok(json!({"largeReplay":true}));
+    };
     let route = v.trace(start, end);
     if let (Some(max), Some(items)) = (budget, route.as_ref()) {
         if items.len() > max {
@@ -438,13 +465,43 @@ pub(crate) fn walk(
         "SELECT e.src,e.src,e.ord FROM {edges} e JOIN notes n ON n.id=e.src
             WHERE e.dst=? ORDER BY n.path,e.ord"
     ))?;
+    // Read a bounded prefix in link order from the *same revision*. At a
+    // hub a known reverse edge to the endpoint avoids sorting its fan-in.
+    // A miss always falls back to the full ordered traversal.
+    let mut last_hop = HashMap::new();
+    if start != end {
+        db.prepare(&format!(
+            "SELECT dst,ord FROM {edges} WHERE src=? AND dst IS NOT NULL ORDER BY ord LIMIT 64"
+        ))?
+        .query(&[I(end)], |r| {
+            last_hop.entry(r.int(0)?).or_insert(r.int(1)?);
+            Ok(())
+        })?;
+        if last_hop.is_empty()
+            && db
+                .prepare(&format!("SELECT 1 FROM {edges} WHERE dst=? LIMIT 1"))?
+                .one(&[I(end)], |r| r.int(0))?
+                .is_none()
+        {
+            return Ok(json!({"revision":rev,"from":from,"to":to,"hops":null}));
+        }
+    }
     while let Some(node) = queue.pop_front() {
         if paths.contains_key(&end) {
             break;
         }
         // Match Vault::trace tie-breaking: outgoing links first, then
         // backlinks in source path order, retaining original link order.
-        for stmt in [&mut outgoing, &mut incoming] {
+        for (reverse, stmt) in [(false, &mut outgoing), (true, &mut incoming)] {
+            if reverse {
+                if paths.contains_key(&end) {
+                    break;
+                }
+                if let Some(&ord) = last_hop.get(&node) {
+                    paths.insert(end, (node, end, ord));
+                    break;
+                }
+            }
             stmt.query(&[I(node)], |r| {
                 let next = r.int(0)?;
                 if let std::collections::hash_map::Entry::Vacant(entry) = paths.entry(next) {

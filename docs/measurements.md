@@ -1,4 +1,6 @@
-# What the alpha measured
+# Earlier alpha measurements
+
+These samples predate the dated Trace and ZIP changes. See [current checks](focus.md) for the candidate and its engine digest.
 
 These are local observations from an Apple M2 Max on battery, macOS 27.0.1 arm64, Node 24.16.0 and Rust 1.90.0. The [raw timing samples and fixture digests](measurements.json) are included. The examples use generated text and links. No personal notes or external ticket data enter these tests.
 

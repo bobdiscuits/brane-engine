@@ -67,13 +67,14 @@ function mountCaseboard(root, api) {
       const title = n.title || n.path;
       const search = [n.path, title, status, ...Object.values(meta), ...tags.map(t=>'#'+t)].join(' ').toLowerCase();
       index.set(n.id, {n, title, category, status, meta, tags, search,
-        lane:lane < 0 ? groups.length-1 : lane, peers:new Map()});
+        lane:lane < 0 ? groups.length-1 : lane, peers:new Map(), evidence:0});
     }
     // 1 = outgoing, 2 = incoming, 3 = both. Duplicates and self links do not count.
     for (const r of index.values()) {
       for (const id of r.n.links) {
         const other = index.get(id);
-        if (!other || r === other) continue;
+        if (!other) { r.evidence++; continue; }
+        if (r === other) continue;
         r.peers.set(id, (r.peers.get(id) || 0) | 1);
         other.peers.set(r.n.id, (other.peers.get(r.n.id) || 0) | 2);
       }
@@ -143,7 +144,7 @@ function mountCaseboard(root, api) {
     add(el,'strong','title',r.title);
     const bar = add(el,'span','bottom');
     add(bar,'span','status',r.status || 'Unassigned');
-    add(bar,'span','ties',r.peers.size ? plural(r.peers.size,'link') : 'No links');
+    add(bar,'span','ties',plural(r.peers.size,'record') + (r.evidence ? ' · '+r.evidence+' evidence' : ''));
   }
   function back() {
     detail.hidden = true;
@@ -178,7 +179,7 @@ function mountCaseboard(root, api) {
     add(left,'div','sub',r.n.text.length > 1800 ? 'First 1,800 characters' : 'Source text');
     add(left,'pre','text',r.n.text.slice(0,1800));
     const right = add(split,'div','neighbors');
-    add(right,'div','sub',plural(r.peers.size,'linked record'));
+    add(right,'div','sub',plural(r.peers.size,'linked record')+' · '+plural(r.evidence,'evidence link'));
     if (!r.peers.size) add(right,'p','muted','This record has no direct links to other cases or tickets.');
     pages.delete('peers');
     page(right,Array.from(r.peers),'peers',(list,[id,dir]) => {

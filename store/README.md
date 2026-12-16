@@ -160,3 +160,7 @@ Use the smaller sizes first and monitor free space and memory. Supply a new repo
 Only `stats`, `search`, `show`, `trace` and `map` are accepted. Stats takes no other keys. All other operations need a positive existing revision. Search needs query and offset, a multiple of forty. Show and map take a path. Trace takes from and to. Map requires the latest revision. Packets are limited to 65,536 bytes. Search accepts up to 4,096 bytes and 64 terms. No write or database selection command is available inside a request. The CLI itself inherits its caller's filesystem permissions. Keep it local. The reader uses the verified-index optimization for small changes, and a bounded desktop policy for citations and historical replays.
 
 From the store directory run `python3 -B benchmark.py "$BIN" --cases 100 --trials 20 --groups --reader` for a synthetic trial. It includes fresh processes for lookup, source, route and map operations. It also compares an independent earlier search and the optimized page in alternating order, with at most six timed pairs after the first. These timings exclude the Swift host, layout and display.
+
+## Dated evidence and recovery
+
+Use `brane-store trace-dated DB FROM.md TO.md REV KNOWN_DAY` to compare two structured reports at an import revision. See [the day-28 example](../docs/dated.md) for syntax and bounds. The [scale study](../docs/focus.md) separates journal recovery from importing a live folder and from historical evidence queries.

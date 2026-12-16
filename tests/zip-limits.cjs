@@ -14,6 +14,52 @@ const {pathToFileURL} = require('node:url');
     page.on('request', r => { if (/^https?:/.test(r.url())) errors.push('Network request'); });
     await page.goto(pathToFileURL(process.argv[2] || 'Brane.html').href);
     await page.waitForSelector('#md .bp-card[data-wave=ready]');
+    await page.evaluate(async()=>{
+      const long='東京/'+'Folder/'.repeat(40)+'Café.md';
+      const docs=[{path:'A.md',text:'first'}, {path:'B.md',text:''},
+        {path:long,text:'résumé Δ'}, {path:'Tail.md',text:'z'.repeat(2097151)},
+        {path:'Last.md',text:'last'}];
+      const original=files, selected=current;
+      const url=URL.createObjectURL, click=HTMLAnchorElement.prototype.click;
+      let archive;
+      try {
+        files=docs;
+        current=0;
+        URL.createObjectURL=blob=>{archive=blob;return url.call(URL,blob);};
+        HTMLAnchorElement.prototype.click=()=>{};
+        await exportVaultZip();
+      } finally {
+        files=original;
+        current=selected;
+        URL.createObjectURL=url;
+        HTMLAnchorElement.prototype.click=click;
+      }
+      const entries=await readBraneZip(archive,async()=>{});
+      const {data,skipped}=await scan(entries);
+      if(skipped||data.length!==docs.length||!docs.every(d=>data.some(r=>r.path===d.path&&r.text===d.text)))
+        throw Error('Mixed-window recovery failed');
+      const bytes=new Uint8Array(await archive.arrayBuffer());
+      const dir=new DataView(bytes.buffer).getUint32(bytes.length-6,true);
+      // First local entry is A.md plus five bytes. First central entry has a four-byte name.
+      if(bytes[30]!==65||bytes[39+30]!==66||bytes[dir+50+46]!==66)throw Error('Fixture order');
+      for(const [why,modify] of [
+        ['case-only collision',b=>{b[39+30]=b[dir+50+46]=97;}],
+        ['local path mismatch',b=>{b[30]=90;}],
+        ['offset mismatch',b=>{b[dir+50+42]++;}],
+        ['first checksum',b=>{b[34]^=1;}],
+        ['last checksum',b=>{b[dir-1]^=1;}]
+      ]){
+        const copy=bytes.slice();
+        modify(copy);
+        const transfer=new DataTransfer();
+        transfer.items.add(new File([copy],'Check.zip'));
+        $('#zipPicker').files=transfer.files;
+        await $('#zipPicker').onchange({target:$('#zipPicker')});
+        if(files!==original||current!==selected||!$('#toast').textContent.includes('could not be opened'))
+          throw Error('Missing refusal or changed vault for '+why);
+      }
+    });
+    console.log('PASS mixed windows, empty note, long Unicode path, case collision, local header, offset and CRC checks');
     for (const [count,limit] of [[1,'4 MiB'], [10,null], [11,'40 MiB']]) {
       const result = await page.evaluate(async count => {
         const block = 'é'.repeat(2*1024*1024); // 4 MiB UTF-8, only 2 Mi characters

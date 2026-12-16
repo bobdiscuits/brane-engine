@@ -73,7 +73,7 @@
   & .cb-key, & .cb-status { -webkit-line-clamp:1; }
   & .cb-title { font-size:14px; font-weight:590; line-height:1.4; }
   & .cb-bottom { font-size:12px; margin-top:5px; }
-  & .cb-ties { white-space:nowrap; }
+  & .cb-ties { text-align:right; }
   & .cb-vacant { margin:0 8px 8px; padding:14px; border:1px dashed var(--line); border-radius:8px; text-align:center; color:var(--muted); font-size:12px; }
   & .cb-pages { display:flex; gap:5px; justify-content:space-between; align-items:center; padding:6px; border-top:1px solid var(--line); }
   & .cb-step { font-size:18px; padding:0; min-width:32px; }

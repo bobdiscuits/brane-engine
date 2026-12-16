@@ -1,6 +1,10 @@
 # Offline previews
 
+The [MPL 2.0 license](../LICENSE), [third-party notices](../NOTICES.txt) and [matching source](../) accompany these previews. For a portable copy with everything included, [build the browser bundle](../DEVELOPER.md#portable-browser-bundle). Follow the [sample walkthrough](START-HERE.txt) after extracting that bundle.
+
 Download **[Brane.html](Brane.html)** for the notebook and **[Trestle.zip](Trestle.zip)** for an optional large graph. Open the HTML in desktop Brave or Chrome and use **Signal Archive → Open ZIP**. Keep the ZIP intact. If your browser expanded it automatically, use the folder import on a copy or get the original ZIP again.
+
+Start with [Aftershift.zip](Aftershift.zip) for the [dated investigation](../docs/dated.md). Select **Trace** in T-103, try without Long render and change **Known by day** from 28 to 31 in **Dated evidence**. Click the correction to inspect the source.
 
 The app starts with 12 notes and two recordings. Trestle replaces that sample with 1,280 generated dispatches. Use **Find a node** in the Vault graph to select `Axis-00`. Drag the hub, release it, then choose **Fit**. The [graph overview](../docs/images/trestle.png) shows the expected collection.
 

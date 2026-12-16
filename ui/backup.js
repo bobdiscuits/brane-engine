@@ -102,13 +102,14 @@ const { exportVaultZip, readBraneZip } = (() => {
     return record;
   }
 
-  async function freezeBytes(entry) {
+  async function freezeBytes(entry, checkpoint) {
     let lastYield = Date.now();
     let crc = 0xffffffff;
     const body = [];
     // Freeze exactly the bytes checksummed, even if the disk file changes later.
     const block = 1024 * 1024;
     for (let start = 0; start < entry.blob.size; start += block) {
+      if (checkpoint) await checkpoint();
       let bytes;
       try {
         bytes = new Uint8Array(await entry.blob.slice(start, start + block).arrayBuffer());
@@ -165,7 +166,7 @@ const { exportVaultZip, readBraneZip } = (() => {
       );
   }
 
-  async function readBraneZip(file) {
+  async function readBraneZip(file, progress) {
     if (!(file instanceof Blob) || file.size > maxBytes)
       throw Error('Open ZIP supports Brane archives up to 512 MiB.');
     check(file.size >= 22);
@@ -194,6 +195,7 @@ const { exportVaultZip, readBraneZip } = (() => {
     let cursor = 0,
       offset = 0;
     for (let i = 0; i < count; i++) {
+      if (progress && i%128===0) await progress('Checking paths',i,count);
       check(cursor + 46 <= length);
       const size = directory.getUint32(cursor + 24, true);
       const nameSize = directory.getUint16(cursor + 28, true);
@@ -211,7 +213,7 @@ const { exportVaultZip, readBraneZip } = (() => {
       safeName(path, seen);
       const payload = offset + 30 + nameSize;
       check(payload + size <= start);
-      const entry = { path, name, blob: file.slice(payload, payload + size) };
+      const entry = { path, name, blob: {size} };
       // Comparing full regenerated headers checks offsets, sizes, flags, method,
       // and rejects attributes such as symlinks, extra fields and encryption.
       const central = new Uint8Array(header(true, entry, crc, offset, date, time).buffer);
@@ -221,19 +223,47 @@ const { exportVaultZip, readBraneZip } = (() => {
       offset = payload + size;
     }
     check(cursor === length && offset === start);
-    const verified = [];
+    // A disk-backed Blob slice can entail an IPC round trip. Read a bounded,
+    // contiguous window, then verify *each* local header and CRC from those bytes.
+    if (progress) {
+      const warning = zipReopenWarning(entries.map(e=>e.entry));
+      if (warning) throw Error(warning);
+    }
+    const verified = [], windowSize = 2 * 1024 * 1024;
+    let block = new Uint8Array(), base = 0;
     for (const { entry, offset, date, time, crc } of entries) {
-      const { path, name } = entry;
-      const local = new Uint8Array(await file.slice(offset, offset + 30 + name.length).arrayBuffer());
+      if (progress && verified.length%128===0) await progress('Verifying files',verified.length,count);
+      const { path, name, blob:{size} } = entry;
+      const payload = offset + 30 + name.length;
+      const small = payload + size - offset <= windowSize;
+      if (base + block.length < (small ? payload + size : payload)) {
+        base = offset;
+        const stop = small ? Math.min(start,base + windowSize) : payload;
+        block = new Uint8Array(await file.slice(base,stop).arrayBuffer());
+        check(block.length===stop-base);
+      }
+      const local = block.subarray(offset-base,payload-base);
       const expected = new Uint8Array(header(false, entry, crc, offset, date, time).buffer);
       check(expected.every((v, j) => local[j] === v) && name.every((v, j) => local[j + 30] === v));
-      const body = await freezeBytes(entry);
+      let body;
+      if (small) {
+        const bytes = block.subarray(payload-base,payload-base+size);
+        let sum = 0xffffffff;
+        for (let i=0; i<bytes.length; i++) sum = crcTable[(sum ^ bytes[i]) & 255] ^ (sum >>> 8);
+        body = {crc:(sum ^ 0xffffffff) >>> 0, body:[bytes]};
+      } else {
+        entry.blob = file.slice(payload,payload + size);
+        body = await freezeBytes(entry,progress && (()=>progress('Verifying files',verified.length,count)));
+      }
       if (body.crc !== crc)
         throw Error('ZIP checksum failed for “' + path.slice(0, 160) + '”. Try another copy.');
       const basename = path.split('/').pop();
       const type =
         mediaTypes.get(basename.split('.').pop().toLowerCase()) || 'application/octet-stream';
-      verified.push({ path, file: new File(body.body, basename, { type }) });
+      if (small && progress && /\.md$/i.test(path)) {
+        // Keep only this note's immutable snapshot, not the whole media window.
+        verified.push({path, verifiedBytes:body.body[0].slice()});
+      } else verified.push({ path, file: new File(body.body, basename, { type }) });
     }
     return verified;
   }
@@ -300,9 +330,9 @@ const { exportVaultZip, readBraneZip } = (() => {
 // recover the files. Both the frozen export and verified import use UTF-8 sizes.
 function zipReopenWarning(entries) {
   let total = 0;
-  for (const {path, blob, file} of entries) {
+  for (const {path, blob, file, verifiedBytes} of entries) {
     if (!/\.md$/i.test(path)) continue;
-    const bytes = (blob || file).size;
+    const bytes = verifiedBytes?.length ?? (blob || file).size;
     if (bytes > intake.noteBytes)
       return 'Open ZIP cannot load a note over 4 MiB. Extract the ZIP and split oversized notes in a copy.';
     total += bytes;

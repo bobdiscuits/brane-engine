@@ -1,0 +1,53 @@
+BRANE   /   0.5.0-alpha.1   /   OFFLINE BROWSER PREVIEW
+
+Extract the outer ZIP first. Keep all three inner ZIPs intact.
+Open Brane.html in a desktop Chromium browser. No installer, account, admin
+privileges, server or browser extension is needed.
+
+On a managed device, use only approved software and transfer methods.
+If local HTML, scripts or WebAssembly are blocked, stop and ask IT.
+Use only the included fictional samples for this test.
+
+    START HERE   /   Could tomorrow's replacement explain yesterday?
+
+    In Brane.html click Signal Archive, Open ZIP and choose Aftershift.zip.
+    From T-103, Trace to T-201. Try without Long render. Unit K8 is a
+    tempting lead, but it arrived after the incident. Choose Dated evidence.
+    Enter 28 under Known by day and Apply. Terra and Orbit differ.
+    Apply 31. Both now show Orbit. Open Unit K6 line 9. The correction
+    arrived on day 31 and covers day 28. A shared family is a clue,
+    not proof of the cause. Reload Brane.html to return to the music demo.
+
+1   Cases.html   /   Why did a link disappear?
+
+    Move from September to October, then November. Open line 10 of each
+    ticket. One report moves to another case a month before its neighbor.
+    This walkthrough replays six verified imports of a fictional dataset.
+
+2   Brane.html   /   What connects these recordings?
+
+    Play the track in The ninth signal. In Trace, choose Side B and
+    exclude Low Water. The artist still links the recordings.
+
+3   Brane.html   /   Try search and graph physics
+
+    Select Signal Archive, then Open ZIP. Pick Trestle.zip.
+    Search violet trestle for three matches, then "violet trestle" for one.
+    Clear search. Choose Graph, then Vault. Find Axis-00 and drag it.
+    You should see its neighbors respond. Release it and choose Fit.
+
+4   History.html   /   What changed in the source?
+
+    Choose Clipping found, then See correction. The transcription changes,
+    while the page fingerprint stays the same.
+
+Local browser data may retain drafts and settings. Folder mode can save to
+disk. Keep this trial in the samples. Do not import confidential material.
+If reporting an issue, include the browser version, step and symptom.
+Leave real data, device names and internal screenshots out of reports.
+
+Brane is licensed under Mozilla Public License 2.0. Read LICENSE and
+LICENSING.md. Third-party notices are in NOTICES.txt. The corresponding
+source is in Brane-Source.zip. Extract it separately and see
+Brane/DEVELOPER.md for build instructions. SHA256SUMS lists the files
+in this browser bundle. Verify the outer ZIP against a trusted digest.

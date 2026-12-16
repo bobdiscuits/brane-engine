@@ -481,14 +481,38 @@ $('#zipPicker').onchange = async (e) => {
   e.target.value = '';
   if (!file || busy) return;
   busy = true;
+  const panel = $('#zipProgress'), meter = $('#zipMeter'), cancel = $('#zipCancel');
+  const controller = new AbortController();
+  const stop = () => { controller.abort(); cancel.disabled = true; $('#zipPhase').textContent='Cancelling…'; };
+  cancel.onclick = stop;
+  panel.oncancel = event => { event.preventDefault(); stop(); };
+  cancel.disabled = false;
+  let last = 0, phase = '';
+  const progress = async (label, done, total) => {
+    controller.signal.throwIfAborted();
+    const next = label !== phase;
+    if (!next && performance.now()-last < 14) return;
+    if (next) $('#zipPhase').textContent = phase = label;
+    if (total) { meter.max = total; meter.value = done; }
+    else meter.removeAttribute('value');
+    $('#zipCount').textContent = total ? done.toLocaleString()+' of '+total.toLocaleString()+' files' : file.name;
+    // Give the browser a chance to paint and deliver Cancel before committing.
+    await new Promise(resolve=>setTimeout(resolve,next ? 18 : 0));
+    controller.signal.throwIfAborted();
+    last = performance.now();
+  };
   try {
-    toast('Verifying archive…', 60000);
-    const entries = await readBraneZip(file);
+    panel.showModal();
+    await progress('Opening archive');
+    const entries = await readBraneZip(file, progress);
     const warning = zipReopenWarning(entries);
     if (warning) throw Error(warning);
-    const { data, skipped } = await scan(entries, edition?.support);
+    const { data, skipped } = await scan(entries, edition?.support, progress);
     if (skipped || entries.length !== data.length)
       throw Error('Some files could not be read. Unzip the archive to inspect all entries.');
+    await progress('Building index',data.length,data.length);
+    controller.signal.throwIfAborted();
+    cancel.disabled = true;
     if (changed() && !confirm('Discard unsaved edits and session files to open this ZIP?')) {
       toast('Cancelled');
       return;
@@ -496,8 +520,11 @@ $('#zipPicker').onchange = async (e) => {
     load(data, 'snapshot', file.name.replace(/\.zip$/i, ''));
     toast('Archive opened · export a new ZIP to keep edits.');
   } catch (e) {
-    toast('Archive could not be opened. ' + e.message, 9000);
+    toast(controller.signal.aborted ? 'Import cancelled · existing vault kept' :
+      'Archive could not be opened. ' + e.message, 9000);
   } finally {
+    panel.oncancel = cancel.onclick = null;
+    panel.close();
     busy = false;
     status();
   }

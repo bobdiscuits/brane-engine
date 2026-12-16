@@ -1,0 +1,224 @@
+{
+  "sample": "0.5.0-alpha.1 / synthetic / Apple M2 Max arm64, 64 GB, Node v24.16.0",
+  "html": "578f61f601ef4f5fe80322ea537ddc4a98847c7d4e896bd6f1aaf5058d685d8f",
+  "old": {
+    "engine": "8df6a08309aeaf3b320989d59f879fe8c5cdf0813e900b9d08dc737e64058c51",
+    "61000sparse": {
+      "fixture": "2eb3ec4bc11f49c54578f1685b103ebff74b63fba38475d56bc9c8decb96bb2a",
+      "bytes": 91770180,
+      "loadMs": 703.8757,
+      "searchP95Ms": 5.8937,
+      "traceP95Ms": 0.0866,
+      "wasmMiB": 318.0625,
+      "peakMiB": 855.8125
+    },
+    "100000sparse": {
+      "fixture": "1f956fc23b2e5d512bf11106f0abbc2e1165f64289b1d2319c7e70052d47251c",
+      "bytes": 151416390,
+      "loadMs": 1152.4947,
+      "searchP95Ms": 12.5918,
+      "traceP95Ms": 0.1225,
+      "wasmMiB": 523.9375,
+      "peakMiB": 1400.6875
+    },
+    "100000hub": {
+      "fixture": "d209b7a75062f57d997a12d532023665beac46d44158ba6a5267bf4923c79b5c",
+      "bytes": 12134280,
+      "loadMs": 1084.2391,
+      "searchP95Ms": 5.4333,
+      "traceP95Ms": 2.1171,
+      "wasmMiB": 112.25,
+      "peakMiB": 382.0469
+    },
+    "equalsparse": {
+      "loadMs": 619.5676,
+      "traceP95Ms": 0.0881
+    },
+    "equalhub": {
+      "loadMs": 560.2532,
+      "traceP95Ms": 1.2917
+    },
+    "browser": {
+      "verify": 7904.7,
+      "decode": 648.2,
+      "indexAndRender": 92.1,
+      "total": 8688.1,
+      "reads": 36002,
+      "boardMs": 332,
+      "requests": 12000
+    }
+  },
+  "final": {
+    "engine": "af97ae1778299f2e34e3f3a5357921e976a87ad67abc69a1825a1dd6b8448806",
+    "61000sparse": {
+      "fixture": "2eb3ec4bc11f49c54578f1685b103ebff74b63fba38475d56bc9c8decb96bb2a",
+      "bytes": 91770180,
+      "loadMs": 721.774,
+      "searchP95Ms": 6.3275,
+      "traceP95Ms": 0.0838,
+      "wasmMiB": 318.0625,
+      "peakMiB": 858.875
+    },
+    "100000sparse": {
+      "fixture": "1f956fc23b2e5d512bf11106f0abbc2e1165f64289b1d2319c7e70052d47251c",
+      "bytes": 151416390,
+      "loadMs": 1183.7472,
+      "searchP95Ms": 12.0744,
+      "traceP95Ms": 0.1092,
+      "wasmMiB": 523.9375,
+      "peakMiB": 1403.4375
+    },
+    "100000hub": {
+      "fixture": "d209b7a75062f57d997a12d532023665beac46d44158ba6a5267bf4923c79b5c",
+      "bytes": 12134280,
+      "loadMs": 1108.0967,
+      "searchP95Ms": 5.9971,
+      "traceP95Ms": 0.2574,
+      "wasmMiB": 112.25,
+      "peakMiB": 380.6562
+    },
+    "equalsparse": {
+      "loadMs": 660.9139,
+      "traceP95Ms": 0.0876
+    },
+    "equalhub": {
+      "loadMs": 570.7155,
+      "traceP95Ms": 0.0863
+    },
+    "browser": {
+      "verify": 160,
+      "decode": 31.7,
+      "indexAndRender": 88.7,
+      "total": 304,
+      "reads": 4,
+      "boardMs": 91.8,
+      "requests": 47
+    }
+  },
+  "native": [
+    {
+      "complete": true,
+      "size": 100000,
+      "binary": "9bf6abcca0f2a6f964db10b7f13a480fada82bf8fcd2270b614d6274b4a9755d",
+      "platform": "darwin",
+      "fixture": "two revisions, 20% hub, 10% pairs, 0.1% long, remainder short and disconnected",
+      "initial_markdown_bytes": 2824812,
+      "journal_bytes": 11443872,
+      "index_bytes": 35008512,
+      "edges": 30000,
+      "export_sha256": "0cfe59bbe80847605b7cc692d0872af40c8b30db70228d72f57bc39169b42797",
+      "byte_equal": true,
+      "peak_child_mib": 157.46875,
+      "ms": {
+        "restore_verify": 2215.926,
+        "first_reopen_search": 5.552,
+        "warm_search": 4.787,
+        "prior_search": 10.445,
+        "read_original": 5.452,
+        "first": 5.196,
+        "last": 4.328,
+        "disconnected": 5.07,
+        "other_component": 56.356,
+        "export": 128.62
+      }
+    },
+    {
+      "complete": true,
+      "size": 1000000,
+      "binary": "9bf6abcca0f2a6f964db10b7f13a480fada82bf8fcd2270b614d6274b4a9755d",
+      "platform": "darwin",
+      "fixture": "two revisions, 20% hub, 10% pairs, 0.1% long, remainder short and disconnected",
+      "initial_markdown_bytes": 29247012,
+      "journal_bytes": 116436074,
+      "index_bytes": 353349632,
+      "edges": 300000,
+      "export_sha256": "3abccc7882602b625356cfe8cd40fcdc831c819c35bf1ff77c14e17879631564",
+      "byte_equal": true,
+      "peak_child_mib": 1572.453125,
+      "ms": {
+        "restore_verify": 26399.191,
+        "first_reopen_search": 5.614,
+        "warm_search": 3.877,
+        "prior_search": 48.506,
+        "read_original": 4.559,
+        "first": 3.957,
+        "last": 3.898,
+        "disconnected": 3.72,
+        "other_component": 663.435,
+        "export": 1342.324
+      }
+    },
+    {
+      "complete": true,
+      "size": 5000000,
+      "binary": "9bf6abcca0f2a6f964db10b7f13a480fada82bf8fcd2270b614d6274b4a9755d",
+      "platform": "darwin",
+      "fixture": "two revisions, 20% hub, 10% pairs, 0.1% long, remainder short and disconnected",
+      "initial_markdown_bytes": 150675012,
+      "journal_bytes": 591064074,
+      "index_bytes": 1775493120,
+      "edges": 1500000,
+      "export_sha256": "8ef21a8d1055ecf2d07b280c5219b1fa446cac9c6b0fafb09de3f7814be40e5c",
+      "byte_equal": true,
+      "peak_child_mib": 6589.015625,
+      "ms": {
+        "restore_verify": 243407.765,
+        "first_reopen_search": 6.582,
+        "warm_search": 4.221,
+        "prior_search": 237.867,
+        "read_original": 6.101,
+        "first": 4.372,
+        "last": 4.15,
+        "disconnected": 3.867,
+        "other_component": 3835.694,
+        "export": 19452.931
+      }
+    }
+  ],
+  "live": {
+    "cases": 1640,
+    "tickets": 98400,
+    "documents": 100040,
+    "source_bytes": 150553540,
+    "fixture_sha256": "08ff8c7b5a028f80fcfbb6c67cbe206eb3810df401ac85dd5792ac8bba0567eb",
+    "binary_sha256": "9bf6abcca0f2a6f964db10b7f13a480fada82bf8fcd2270b614d6274b4a9755d",
+    "trials": 3,
+    "initial_db_bytes": 713273344,
+    "receipt": {
+      "crc32": "24292039",
+      "events": 100045
+    },
+    "export_bytes": 160322696,
+    "gzip_bytes": 2712467,
+    "restore_byte_equal": true,
+    "final_db_bytes": 720814080,
+    "peak_child_rss_mib": 598.4,
+    "operationMs": {
+      "import": 14173.788,
+      "rescan": 8132.499,
+      "verify": 10130.868,
+      "search_rare": 8.23,
+      "search_open": 51.02,
+      "search_path_tags": 118.72,
+      "trace_two_hops": 4.912,
+      "neighborhood_two_hops": 5.737,
+      "refresh_same_links": 6.117,
+      "refresh_rewire": 5.783,
+      "historical_trace": 3776.635,
+      "historical_indexed": 5.126,
+      "past_search_scan": 1925.207,
+      "past_search_overlay": 53.015,
+      "reader_stats": 57.457,
+      "reader_browse": 5.551,
+      "reader_earlier_body": 5.265,
+      "reader_map": 6.318,
+      "export": 2029.023,
+      "pack": 2618.734,
+      "unpack": 1471.68,
+      "restore_verify": 18577.527,
+      "refresh_changed_links": 6.0,
+      "refresh_32_separate": 211.948,
+      "refresh_32_grouped": 38.052
+    }
+  }
+}

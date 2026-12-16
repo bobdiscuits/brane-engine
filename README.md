@@ -2,7 +2,7 @@
 
 **A local-first Rust notebook that can show you why two things are connected, and when the answer changed.**
 
-Two tickets point to the same case in September. In October the link disappears. By November the reports are connected again, for a different reason. Brane lets you open the lines that changed the graph.
+Two reports share a workload. Take it out of the graph and a replacement machine still connects them. But the replacement arrived the day after the outage. Could the original machine explain the connection? [Try the 90-second investigation](docs/dated.md) and see what changes when a correction arrives.
 
 [Try the case timeline](preview/Cases.html) · [Open the notebook](preview/Brane.html) · [Compare two editions](preview/History.html) · [Build from source](DEVELOPER.md)
 
@@ -14,6 +14,7 @@ This is **0.5.0-alpha.1**. Download the files from [preview](preview/README.md) 
 
 | Start with | What to try |
 | --- | --- |
+| [Aftershift.zip](preview/Aftershift.zip) | In Brane, select **Signal Archive → Open ZIP** and choose this file. Trace **T-103** to **T-201**. Try without **Long render**, then compare **Dated evidence** known by day **28** and day **31**. Open the cited correction. |
 | [Cases.html](preview/Cases.html) | Step through September, October and November. Open **View line 10** on both reports. The walkthrough replays verified results from a Rust database of 6,000 tickets and 100 cases. |
 | [Brane.html](preview/Brane.html) | Play the embedded recording in *The ninth signal*. Choose **Trace** to *Side B*. Exclude *Low Water*, then select **Map route**. The alternate path uses an artist credit. |
 | [Trestle.zip](preview/Trestle.zip) | In Brane, click **Signal Archive → Open ZIP**. Select this ZIP without extracting it. Compare `violet trestle` with `"violet trestle"`. Three results become one. Clear search, open **Graph → Vault**, find `Axis-00`, and drag it. |
@@ -41,7 +42,7 @@ rustup target add wasm32-unknown-unknown
 python3 -B build.py --output ../Brane-Studio.html
 ```
 
-For the full native and browser checks, see [the engineering walkthrough](DEVELOPER.md). The [measurement notes](docs/measurements.md) separate direct engine timings, native import costs and interactive browser limits.
+For the full native and browser checks, see [the engineering walkthrough](DEVELOPER.md). See [the latest intake, graph and recovery tests](docs/focus.md). The [earlier measurement notes](docs/measurements.md) separate direct engine timings, native import costs and interactive browser limits.
 
 ## Before using your own notes
 
@@ -51,4 +52,6 @@ Browser intake is limited to 12,000 files, 40 MiB of Markdown in total and 4 MiB
 
 [Release notes](CHANGELOG.md) · [Architecture and roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](NOTICES.txt)
 
-**License pending review.** No open-source license has been granted for Brane yet. Dependencies retain their own terms.
+## License
+
+Brane is licensed under the [Mozilla Public License 2.0](LICENSE). See [licensing and source availability](LICENSING.md) and [third-party notices](NOTICES.txt). Your own vault and recordings remain yours.
