@@ -1,0 +1,36 @@
+#tags .rt-invite {
+  color:var(--accent); background:var(--tint); margin-left:auto;
+  font:600 12px/1.4 var(--ui-font); border:1px solid var(--outline);
+  border-radius:20px; gap:6px; padding:4px 9px; min-width:0; max-width:100%;
+}
+.rt-invite .i { width:14px; height:14px }
+.rt-box {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+  border:1px solid var(--outline); background:var(--wash); border-radius:12px;
+  padding:12px 14px; margin:0 0 14px;
+}
+.rt-caption { display:flex; align-items:center; gap:10px; flex:1 1 228px; min-width:0 }
+.rt-caption > .i { color:var(--accent); flex:none; width:22px; height:22px }
+.rt-caption > div { overflow-wrap:anywhere; min-width:0 }
+.rt-caption strong { font-size:14px; font-weight:600; color:var(--ink) }
+.rt-caption small {display:block; color:var(--muted); margin-top:4px; font-size:12px; line-height:1.4}
+.rt-choice { display:flex; gap:8px; flex:1 1 254px; min-width:0; align-items:center }
+.traceinner .rt-box select {
+  padding:7px 8px; margin:0; flex:1; min-width:0; background:var(--panel); font-size:13px;
+}
+.rt-box button { flex:none; font-weight:600; color:var(--accent); background:var(--tint); font-size:13px }
+.rt-box button:hover { box-shadow:inset 0 0 0 1px var(--accent) }
+.rt-alt { border-color:var(--sage); background:var(--soft) }
+.rt-alt .i, .rt-badge { color:var(--sage) }
+.rt-badge { font-size:12px; max-width:160px; flex:none; padding:5px 8px; background:var(--soft); border-radius:6px }
+#trace .row [data-do="mapTrail"] { color:var(--accent); background:var(--tint) }
+#trace .evidence button {overflow-wrap:anywhere; max-width:100%}
+#trace .traceinner .row { flex-wrap:wrap }
+#trace .traceinner { padding-top:clamp(20px,4vh,44px) }
+#trace .rt-search {margin-bottom:0}
+#trace .rt-range {display:block; font-size:12px; margin:-8px 0 14px; color:var(--muted)}
+@media(max-width:470px){
+ #tags .rt-invite { margin-left:0 }
+ #trace .traceinner .row {gap:5px}
+ #trace .traceinner .row button {font-size:12px;padding-inline:6px}
+}

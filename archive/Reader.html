@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="brane-version" content="0.5.0-alpha.1">
+<title>Brane Archive · 0.5.0-alpha.1</title>
+<style>__CSS__</style>
+</head>
+<body>
+<header>
+ <div class="brand">__MARK__<strong>Brane</strong><span>Archive</span></div>
+ <div class="archive"><span id="vault">Saltglass</span><small id="count"></small></div>
+ <div class="actions">
+  <span class="readonly"><i></i>Read only</span>
+  <button id="sample" title="Reopen the two fictional guidebooks">Saltglass</button>
+  <button id="cases" title="Explore 6,000 fictional tickets in six monthly imports">Cases</button>
+  <button id="open" class="accent" title="Open a verified Brane database (⌘ O)">
+    <svg viewBox="0 0 24 24"><path d="M3 19h16l3-10H6zM3 19V5h7l2 2h7v2"/></svg>Open database
+  </button>
+ </div>
+</header>
+<div id="alert" role="alert" hidden></div>
+<div class="workspace">
+ <aside aria-label="Search the archive" id="rail">
+  <div class="find">
+   <label class="searchbar">
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+    <input id="search" type="search" maxlength="1024" aria-label="Search this revision" placeholder="Search this revision" title="Use straight double quotes for a phrase or a path with spaces" autocomplete="off" spellcheck="false">
+   </label>
+   <div class="filters"><span>Try</span><button data-filter="path:">path:</button><button data-filter="#">#tag</button><span class="key">⌘ F</span></div>
+  </div>
+  <div class="listlabel"><b id="resultStatus" role="status">Opening archive…</b><span id="pageInfo"></span></div>
+  <div id="results" role="group" aria-label="Matching notes" tabindex="-1"></div>
+  <div class="pages" id="pages" hidden>
+   <button id="backPage" aria-label="Previous page">← Previous</button>
+   <button id="nextPage" aria-label="Next page">Next →</button>
+  </div>
+  <div class="source"><small>LOCAL INDEX</small><span id="method">SQLite · Rust</span></div>
+ </aside>
+ <main>
+  <section id="time" aria-label="Revision controls">
+   <div class="timeblock">
+    <label for="revision">Revision</label>
+    <button id="prev" aria-label="Previous revision" title="Previous revision  [">‹</button>
+    <input id="revision" type="number" min="1" step="1" value="1" required aria-label="Jump to revision">
+    <span id="outof"></span>
+    <button id="next" aria-label="Next revision" title="Next revision  ]">›</button>
+    <button id="latest">Latest</button>
+   </div>
+   <span class="observed" id="observed"></span>
+  </section>
+  <div class="columns">
+   <section class="reading" aria-label="Source note">
+    <div class="filebar">
+     <div class="filepath"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h6"/></svg><span id="filename">Source</span></div>
+     <div class="actions">
+      <button id="from" disabled>Set start</button><button id="to" disabled>Set end</button>
+     </div>
+    </div>
+    <div id="document" tabindex="0" aria-label="Read the selected source">
+     <div id="intro"></div>
+     <div id="page"></div>
+    </div>
+    <div id="linePages" class="pages" hidden>
+     <button id="earlier">← Earlier lines</button><button id="later">Later lines →</button>
+    </div>
+    <div class="docfoot"><span id="fileInfo"></span><span id="lineInfo"></span></div>
+   </section>
+   <aside class="inspector" aria-label="Relationships">
+    <div class="switch" role="group" aria-label="Explore the archive">
+     <button id="trace" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="7" r="3"/><path d="M8 17h4a4 4 0 0 0 0-8H9a2 2 0 0 1 0-4h6"/></svg>Trace</button>
+     <button id="nearby" aria-pressed="false" title="Neighborhood in the latest revision">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="17" r="3"/><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><path d="m7 9 3 5m4 0 3-5"/></svg>Nearby
+     </button>
+    </div>
+    <div class="panel" id="side">
+     <div id="route" aria-live="polite"></div>
+     <div id="map" hidden></div>
+    </div>
+    <div class="method" id="sideNote"></div>
+   </aside>
+  </div>
+ </main>
+</div>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VUwCy/gV4KdN5O3nY+Xmlnq0aPaecx52JqN3SKF/HNI=' 'sha256-a2E3WVFWYw7hq6eaSlLKKbTwaiHgG4jw2yvjZwC1AHg='; connect-src 'none'; object-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="brane-version" content="0.5.0-alpha.1">
+<title>Saltglass Bridge · Brane Living Archive · 0.5.0-alpha.1</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #0a151c; --surface: #101f28; --line:#29404a; --dim:#a2b8c1;
+  --teal:#7de2ca; --gold:#ffbf84; --paper:#f3e7ce; --white:#edf4f4;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{ box-sizing:border-box }
+body { margin:0; background:var(--ink); color:var(--white); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+button,a,select { color:inherit; font:inherit }
+button,select,summary,a { cursor:pointer }
+button { background:none; border:0; padding:0 }
+select { min-width:0; width:100%; border:1px solid #37515d; border-radius:6px; background:#11232d; padding:7px; font-size:14px }
+button:not(:disabled):hover,a:hover,summary:hover { color:var(--teal) }
+:focus-visible { outline:3px solid var(--gold);outline-offset:3px }
+button:disabled { opacity:.35;cursor:default }
+svg { display:block; flex:none }
+svg.icon { width:17px; height:17px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.7 }
+button,.inline,.action { display:inline-flex; gap:7px; align-items:center; justify-content:center }
+.wrap { width:min(1200px,92%); margin-inline:auto }
+h1,h2,h3,p,figure,ol { margin:0 }
+h1,h2,h3 { line-height:1.13 }
+h1 { font:500 clamp(36px,4.05vw,58px)/1.04 var(--serif); letter-spacing:-.042em; margin:10px 0 }
+h2 { font-size:18px; font-weight:600; letter-spacing:-.025em }
+.micro,time,.mono { font:12px/1.4 var(--mono); letter-spacing:.015em }
+.micro { color:var(--dim); font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600 }
+header .wrap,footer,.row { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { background:#091219; border-bottom:1px solid #28414a }
+header .wrap { min-height:55px }
+.brand { font-size:20px; font-weight:650; letter-spacing:-.045em }
+.brand svg { color:var(--teal) }
+.brand small { border-left:1px solid #40505c; color:var(--dim); padding-left:14px; margin-left:8px; font-size:14px; letter-spacing:0; font-weight:450 }
+.actions { gap:20px; font-size:13px; font-weight:550 }
+.action { text-decoration:none; color:var(--teal); border-radius:7px; border:1px solid #36695f; padding:7px 12px; background:#12302f }
+.action:hover { background:#1b4440 }
+.hero { background:#122833; border-bottom:1px solid #38555d; overflow:hidden; isolation:isolate }
+.hero .wrap { min-height:173px; position:relative; display:grid; align-items:center; padding-block:23px }
+.art { position:absolute; z-index:-2; right:-7%; top:0; height:100%; width:69%; pointer-events:none; mask-image:linear-gradient(90deg,transparent 1%,#000 40%,#000 90%,transparent) }
+.hero .wrap:after { content:""; position:absolute; z-index:-1; inset:0 -50vw; background:linear-gradient(90deg,#10232e 0%, #10232e 45%,transparent 62%,transparent calc(100% - 50vw + 5%), #122833 calc(100% - 50vw + 10%)) }
+.hero .micro { color:var(--gold) }
+.hero p { color:#c4dadf; font-size:15px; max-width:54% }
+.history { margin:22px 0 0 }
+.paging { color:var(--dim); font-size:13px; gap:9px }
+.paging button,.close { width:30px; height:30px; border:1px solid #36505c; border-radius:50% }
+.stops { position:relative; display:grid; grid-template-columns:repeat(6,1fr); gap:0; margin-top:7px }
+.stops button { position:relative; display:flex; gap:1px; padding:23px 3px 12px 0; align-items:flex-start; flex-direction:column; text-align:left; font-size:14px; font-weight:500; color:#b6c9ce }
+.stops button:before { content:""; position:absolute; top:7px; width:100%; height:2px; background:var(--line) }
+.stops button:last-child:before { width:0 }
+.stops button:after { content:""; position:absolute; top:3px; left:1px; width:8px; height:8px; border:1px solid #71949e; border-radius:50%; background:#10232c; box-shadow:0 0 0 3px var(--ink) }
+.stops .past:before,.stops .past:after { background:#4d9a90 }
+.stops button[aria-pressed=true] { color:var(--teal) }
+.stops button[aria-pressed=true]:after { width:10px; height:10px; top:2px; border-color:var(--teal); background:var(--teal); box-shadow:0 0 0 3px var(--ink),0 0 0 4px #6bc0b4 }
+.stops time { font-size:11px; color:var(--dim); display:block }
+.stops button[aria-pressed=true] time { color:inherit }
+.interpret { display:flex; align-items:center; gap:22px; background:#142731; border:1px solid #26434d; padding:14px 18px; border-radius:10px; margin-top:7px; min-height:84px }
+.interpret .micro { margin-bottom:6px; color:#b9cdd1 }
+.interpret p { color:#dce7e9; line-height:1.5; font-size:15px; max-width:800px }
+.interpret strong { color:var(--gold); font-weight:600; margin-right:7px }
+#voices { gap:5px; display:flex; flex-wrap:wrap }
+#voices button { font-size:13px; color:#bdd1d7; border-radius:5px; border:1px solid #3a555e; padding:6px 10px; white-space:nowrap; font-weight:550 }
+#voices button[aria-pressed=true] { color:#08211e; border-color:var(--teal); background:var(--teal) }
+#voices button:not([aria-pressed=true]):hover { color:var(--teal) }
+#voicePanel { flex:none }
+.workspace { display:grid; grid-template-columns:minmax(340px,.85fr) minmax(420px,1.15fr); gap:clamp(24px,4vw,62px); margin:26px auto 22px; align-items:start }
+.filters { display:flex; gap:12px; margin:14px 0 10px }
+.filters label { width:50%; color:var(--dim); font-size:12px }
+.filters select { margin-top:4px; color:#edf4f4 }
+.textbutton { font-size:13px; color:var(--teal); text-decoration:underline; text-underline-offset:3px }
+#cards { display:grid; gap:5px }
+#cards button { width:100%; justify-content:flex-start; gap:15px; padding:10px 13px; border-radius:9px; color:var(--white); border:1px solid transparent; background:#0f1e27; text-align:left }
+#cards button:hover { background:#172f38 }
+#cards button[aria-pressed=true] { background:#143531; border-color:#528e80 }
+#cards .year { color:#e7e9df; font:26px/1 var(--serif); font-variant-numeric:tabular-nums; letter-spacing:-.03em }
+#cards button[aria-pressed=true] .year { color:var(--teal) }
+#cards .what { font-size:14px; font-weight:550 }
+#cards small { font-size:12px; line-height:1.45; display:block; font-weight:400; color:#b0c4c9 }
+#cards svg { margin-left:auto; color:#7fabb3 }
+#cards [aria-pressed=true] svg { color:var(--teal) }
+#cards .flag { color:var(--gold); font-size:11px; margin-left:7px; font-weight:500 }
+#empty { padding:28px 0; color:var(--dim) }
+#empty button { display:block; margin:12px auto 0 }
+#status { font-size:13px; color:var(--dim) }
+#pagePane { min-width:0 }
+#paper { position:relative; background:linear-gradient(96deg,#dccaa8 0,#f3e6cb 2%,#fff5df 11%,#ebddc0 98%,#f1e5cf); color:#312d25; box-shadow:0 9px 18px #0003; border:1px solid #e8dabb; border-radius:3px; padding:15px clamp(16px,3vw,42px) 19px }
+#paper .row { border-bottom:1px solid #8b8068; padding-bottom:7px; color:#5d5340; gap:10px; flex-wrap:wrap }
+#paper .mono { font-size:11px; letter-spacing:.07em; text-transform:uppercase }
+#paper h3 { font:600 clamp(22px,2.2vw,32px)/1.1 var(--serif); letter-spacing:-.025em; text-align:center; border-bottom:3px double #8b8068; padding:8px 0 10px }
+#lines { list-style:none; padding:0; margin:12px auto 0; width:fit-content; font:17px/1.38 var(--serif); counter-reset:line }
+#lines li { counter-increment:line; padding:0 5px 0 35px; position:relative }
+#lines li:before { content:counter(line,decimal-leading-zero); color:#746b5a; position:absolute; left:5px; top:5px; font:11px/1.3 var(--mono) }
+#lines .selected { background:#ecbe6e75; box-shadow:inset 3px 0 #945114 }
+#lines .selected:before { color:#653a14; font-weight:700 }
+#record { margin-top:15px; font-size:14px }
+#record .mono { color:#b0c2c8; font-size:12px }
+#record .row { flex-wrap:wrap; gap:6px }
+#record .change { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin:7px 0 0; font-size:13px; color:var(--gold) }
+details { margin-top:10px; color:var(--dim); font-size:13px }
+details summary { width:fit-content; color:#b7cbd0 }
+details p { margin-top:6px }
+code { display:block; font-size:12px; margin-top:5px; color:var(--white); overflow-wrap:anywhere }
+footer { border-top:1px solid var(--line); padding:15px 0 22px; color:var(--dim); font-size:12px; flex-wrap:wrap }
+footer a { color:var(--teal); text-underline-offset:3px }
+dialog { color:var(--white); background:#132731; width:min(610px,92vw); padding:25px; border:1px solid #49626e; border-radius:13px; box-shadow:0 16px 56px #0006 }
+dialog::backdrop { background:#030b11c4 }
+dialog h2 { font:27px var(--serif) }
+dialog p { margin-top:14px; color:#c6d7db }
+dialog strong { color:var(--teal) }
+dialog .excerpt { font:21px/1.4 var(--serif); color:var(--paper); border-left:2px solid var(--gold); padding-left:15px; margin-top:8px }
+[hidden] { display:none !important }
+.sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+@media(max-width:1000px){
+  .interpret { gap:12px; align-items:flex-start; flex-direction:column }
+  #voicePanel { display:flex; flex-wrap:wrap; align-items:center; gap:9px }
+  .interpret .micro { margin:0 }
+  .hero p { max-width:56% }
+  .stops button { font-size:13px }
+}
+@media(max-width:865px){
+  .workspace { grid-template-columns:1fr; gap:20px }
+  .hero .wrap { min-height:190px }
+  .hero p { max-width:67% }
+  .hero .wrap:after { background:linear-gradient(90deg,#10232e 0%,#10232e 51%,transparent 72%) }
+  .stops { grid-template-columns:repeat(3,1fr); gap:5px; margin-top:14px }
+  .stops button,.stops button[aria-pressed=true] { border:1px solid var(--line); border-radius:6px; padding:9px }
+  .stops button[aria-pressed=true] { border-color:#528e80; background:#143531 }
+  .stops button:before,.stops button:after { display:none }
+  .workspace { margin-top:19px }
+  #lines { font-size:17px }
+}
+@media(max-width:630px){
+  .brand small,.actions .helpLabel { display:none }
+  .actions { gap:14px }
+  .hero .wrap { padding-top:20px; padding-bottom:108px; min-height:0 }
+  .hero .wrap:after { background:linear-gradient(180deg,#10232e 0%,#10232e 52%,transparent 71%) }
+  .hero p { max-width:100%; font-size:14px }
+  .art { top:auto; bottom:0; height:138px; right:-7%; width:120% }
+  h1 { font-size:34px }
+  .paging { gap:6px }
+  .stops button { font-size:12px; padding:8px; overflow-wrap:anywhere }
+  .stops time { font-size:10px }
+  .interpret { padding:13px }
+  .interpret p { font-size:14px }
+  #voices button { font-size:12px; padding:6px 8px; white-space:normal }
+  #cards button { gap:12px; padding:9px 10px }
+  #lines { font-size:16px }
+  #lines li { padding-left:25px }
+  #lines li:before { left:3px; font-size:10px }
+  .row { gap:6px }
+  #paper .mono { letter-spacing:0; font-size:10px }
+  #paper { padding-inline:12px }
+  #record .row { flex-direction:column; align-items:flex-start }
+}
+</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5.8-1.5 2.4m0 3v.15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="inline brand">
+      <svg width="28" height="28" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(-40 19 19)"/>
+        <ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(40 19 19)"/>
+        <circle cx="19" cy="19" r="3" fill="currentColor"/>
+      </svg>
+      Brane <small>Living archive</small>
+    </div>
+    <div class="inline actions">
+      <button id="learn" aria-label="About this archive"><svg class="icon" aria-hidden="true"><use href="#help"/></svg><span class="helpLabel">How it works</span></button>
+      <a class="action" href="data:application/zip;base64,UEsDBBQAAAgAAAAAIQBZVJx7CwYAAAsGAAAWAAAAMDEgU2FsdGdsYXNzIEJyaWRnZS5tZCMgV2hlbiBkaWQgU2FsdGdsYXNzIEJyaWRnZSBvcGVuPwoKKkEgZmljdGlvbmFsIGlucXVpcnkgZnJvbSBCcmFuZS4gRXZlcnkgcGFnZSBhbmQgaW5zdGl0dXRpb24gaW4gdGhpcyBleGFtcGxlIGlzIGludmVudGVkLioKCk9uZSBndWlkZSBzYXlzIDE5MTEuIEEgc2Vjb25kIHNheXMgMTkxMi4gQSAxOTEyIGNsaXBwaW5nIG5hbWVzIGEgY3Jvc3NpbmcgY2FsbGVkIEVhc3QgU3Bhbi4KCiMjIFJlYWQgdGhlIHNvdXJjZXMKCkZvbGxvdyB0aGUgdHdvIGVkaXRpb25zIGluIFtbR3VpZGUgMTkyNl1dIGFuZCBbW0d1aWRlIDE5NTRdXS4gQ2hlY2sgW1tUaGUgTWVyZSBQb3N0XV0gYWdhaW5zdCBbW0RpZ2l0IGNvcnJlY3RlZF1dLgoKIyMgQ29tcGFyZSB0aGUgcmVhZGluZ3MKCltbU2FsdGdsYXNzIExpYnJhcnldXSBhbmQgW1tFYXN0YmFuayBTb2NpZXR5XV0gY2l0ZSB0aGUgc2FtZSB0aHJlZSBwYWdlcy4gVGhleSBkaXNhZ3JlZSBvbiB3aGV0aGVyIEVhc3QgU3BhbiB3YXMgU2FsdGdsYXNzIEJyaWRnZS4KCiMjIEFyY2hpdmUgaGlzdG9yeQoKMjAwNC0wNS0xMiDCtyBbW0d1aWRlIDE5MjZdXSDCtyBUaGUgbGlicmFyeeKAmXMgZmlyc3QgY29weSBnaXZlcyBhIHllYXIgYnV0IG5ldmVyIHNheXMgd2hhdCBjb3VudGVkIGFzIGFuIG9wZW5pbmcuCgoyMDExLTA4LTI5IMK3IFtbR3VpZGUgMTk1NF1dIMK3IEEgbGF0ZXIgZWRpdGlvbiBkYXRlcyB0aGUgb3BlbmluZyBhIHllYXIgbGF0ZXIuIEJvdGggZWRpdGlvbnMgc3Vydml2ZSBhbmQgbmVpdGhlciBleHBsYWlucyB0aGUgY2hhbmdlLgoKMjAyNC0wMi0wMyDCtyBbW1RoZSBNZXJlIFBvc3RdXSDCtyBBbiBvbGRlciBuZXdzcGFwZXIgdHVybnMgdXAgaW4gYSBib3VuZCB2b2x1bWUuIFRoZSBmaXJzdCB0cmFuc2NyaXB0aW9uIHNheXMgMTkxMC4gQ2hlY2sgdGhhdCBkaWdpdCBhZ2FpbnN0IHRoZSBwYWdlLgoKMjAyNC0wMi0wOSDCtyBbW0RpZ2l0IGNvcnJlY3RlZF1dIMK3IEEgcmVhZGVyIGNoZWNrZWQgbGluZSAzIGFnYWluc3QgdGhlIHBhZ2UuIFRoZSBmaW5hbCBkaWdpdCBpcyBhIG9uZS4gVGhlIHBhZ2Ugc3RheXMgdGhlIHNhbWUgYW5kIHRoZSBlYXJsaWVyIHRyYW5zY3JpcHRpb24gcmVtYWlucyBhdmFpbGFibGUuCgoyMDI1LTA0LTE2IMK3IFtbU2FsdGdsYXNzIExpYnJhcnldXSDCtyBXZSB0aGluayBFYXN0IFNwYW4gd2FzIHRoZSByYWlsd2F5IG5hbWUgZm9yIFNhbHRnbGFzcyBCcmlkZ2UuIFRoZSAxOTExIHRyYWluIGFuZCAxOTEyIGNlcmVtb255IHdvdWxkIGV4cGxhaW4gYm90aCBkYXRlcy4KCjIwMjUtMDYtMDggwrcgW1tFYXN0YmFuayBTb2NpZXR5XV0gwrcgVGhlIG5ld3NwYXBlciBvbmx5IG5hbWVzIEVhc3QgU3Bhbi4gVW50aWwgYSBtYXAgY29ubmVjdHMgdGhlIG5hbWVzLCB3ZSBrZWVwIHRoZSBjcm9zc2luZ3Mgc2VwYXJhdGUgYW5kIGxlYXZlIFNhbHRnbGFzc+KAmXMgb3BlbmluZyB5ZWFyIHVucmVzb2x2ZWQuCgpSZWxlYXNlIGRpZ2VzdCBgYjE0NWIxNzNlNmE1OTdkZjIwODVlZDgyMTg1NzBmZmJkMDdlYmJiZjJhMDM3NDU1Mjc2NmJjMTBhZjFlMDA3NmAKUEsDBBQAAAgAAAAAIQAWp6/TrgEAAK4BAAAaAAAASm91cm5hbC9EaWdpdCBjb3JyZWN0ZWQubWQjIERpZ2l0IGNvcnJlY3RlZAoKMjAyNC0wMi0wOSDCtyBNZXJlIFByZXNzIEluZGV4CgpBIHJlYWRlciBjaGVja2VkIGxpbmUgMyBhZ2FpbnN0IHRoZSBwYWdlLiBUaGUgZmluYWwgZGlnaXQgaXMgYSBvbmUuIFRoZSBwYWdlIHN0YXlzIHRoZSBzYW1lIGFuZCB0aGUgZWFybGllciB0cmFuc2NyaXB0aW9uIHJlbWFpbnMgYXZhaWxhYmxlLgoKU2ltdWxhdGVkIE9DUiDCtyBUaGUgZmlyc3QgZ29vZHMgdHJhaW4gY3Jvc3NlZCB0aGUgRWFzdCBTcGFuIG9uIDIxIE5vdmVtYmVyIDE5MTAuCgpDaGVja2VkIMK3IFRoZSBmaXJzdCBnb29kcyB0cmFpbiBjcm9zc2VkIHRoZSBFYXN0IFNwYW4gb24gMjEgTm92ZW1iZXIgMTkxMS4KCltbVGhlIE1lcmUgUG9zdF1dIMK3IHBhZ2UgNiDCtyBsaW5lcyAy4oCTMwoKQmFjayB0byBbWzAxIFNhbHRnbGFzcyBCcmlkZ2VdXS4KUEsDBBQAAAgAAAAAIQBKwZ8TDQIAAA0CAAATAAAAUGFnZXMvR3VpZGUgMTkyNi5tZCMgQSBXYWxrIEFsb25nIHRoZSBNZXJlCgpGaXJzdCBlZGl0aW9uIMK3IHB1Ymxpc2hlZCAxOTI2LTA2LTAxIMK3IHByaW50ZWQgcGFnZSAzNwoKUmVjb3JkZWQgMjAwNC0wNS0xMiDCtyBTYWx0Z2xhc3MgTGlicmFyeQoKIyMgU291cmNlIHBhZ2UKCj4gMSDCtyBGcm9tIHRoZSBmb290IG9mIHRoZSBjb29wZXLigJlzIGhpbGwsICAKPiAyIMK3IHRha2UgdGhlIHRvd3BhdGggYWNyb3NzIHRoZSBzYWx0IHBhbnMuICAKPiAzIMK3IFNhbHRnbGFzcyBCcmlkZ2Ugb3BlbmVkIGluIDE5MTEuICAKPiA0IMK3IFRoZSBvbGQgZmVycnkgcmFuIGZvciBvbmUgZmluYWwgd2ludGVyLiAgCj4gNSDCtyBBdCBsb3cgd2F0ZXIgb25lIG1heSBzdGlsbCBmaW5kICAKPiA2IMK3IGl0cyBjaGFpbiBsYWlkIG91dCBhbG9uZyB0aGUgYmFuay4KClBhZ2UgU0hBLTI1NiBgNjM5ZmIzZDExN2EyMjI0MTZhMDc4YmNkMDI3YzQ2NjVkOTE2YmM0ZDBiYzBjMTI1ZjVmMzE2MjM3MWI4OTYyY2AKCkJhY2sgdG8gW1swMSBTYWx0Z2xhc3MgQnJpZGdlXV0uClBLAwQUAAAIAAAAACEAcRS3/AoCAAAKAgAAEwAAAFBhZ2VzL0d1aWRlIDE5NTQubWQjIEEgV2FsayBBbG9uZyB0aGUgTWVyZQoKUmV2aXNlZCBlZGl0aW9uIMK3IHB1Ymxpc2hlZCAxOTU0LTAzLTE3IMK3IHByaW50ZWQgcGFnZSA0NAoKUmVjb3JkZWQgMjAxMS0wOC0yOSDCtyBTYWx0Z2xhc3MgTGlicmFyeQoKIyMgU291cmNlIHBhZ2UKCj4gMSDCtyBUaGUgdG93cGF0aCBzdGlsbCBydW5zIHBhc3QgdGhlIHBhbnMuICAKPiAyIMK3IEEgbmV3IGlyb24gcmFpbCBndWFyZHMgdGhlIGJlbmQuICAKPiAzIMK3IFRoZSB0b3duIG9wZW5lZCBTYWx0Z2xhc3MgQnJpZGdlICAKPiA0IMK3IGluIDE5MTIsIHdpdGggYSBiYW5kIG9uIGVpdGhlciBiYW5rLiAgCj4gNSDCtyBPbmUgZmVycnkgYmVsbCBoYW5ncyBpbiB0aGUgc2Nob29sLiAgCj4gNiDCtyBUaGUgb3RoZXIgd2VudCBtaXNzaW5nIGluIGEgZmxvb2QuCgpQYWdlIFNIQS0yNTYgYDE2MTk2YTRlOWQxOThmNDBhMzAwYTNiZjcwZjJiOTdlOWIyMGIxN2FiNWQyYjlhM2FkNGE3M2I1YzQ2OTg4N2JgCgpCYWNrIHRvIFtbMDEgU2FsdGdsYXNzIEJyaWRnZV1dLgpQSwMEFAAACAAAAAAhAE+b3SQmAgAAJgIAABYAAABQYWdlcy9UaGUgTWVyZSBQb3N0Lm1kIyBUaGUgTWVyZSBQb3N0CgpJc3N1ZSA0ODcgwrcgcHVibGlzaGVkIDE5MTItMDUtMDQgwrcgcHJpbnRlZCBwYWdlIDYKClJlY29yZGVkIDIwMjQtMDItMDMgwrcgTWVyZSBQcmVzcyBJbmRleAoKIyMgU291cmNlIHBhZ2UKCj4gMSDCtyBUaGUgYXJjaGVzIHdvcmUgdGhlaXIgZmxhZ3MgdW50aWwgZHVzay4gIAo+IDIgwrcgVGhlIGZpcnN0IGdvb2RzIHRyYWluIGNyb3NzZWQgdGhlIEVhc3QgIAo+IDMgwrcgU3BhbiBvbiAyMSBOb3ZlbWJlciAxOTExLiAgCj4gNCDCtyBUaGUgcHVibGljIGNlcmVtb255IGZvbGxvd2VkICAKPiA1IMK3IG9uIDMgTWF5IDE5MTIuICAKPiA2IMK3IFRoZSBxdWF5IHdhcyBxdWlldCBhZ2FpbiBieSBzaXguCgpQYWdlIFNIQS0yNTYgYGUyYmRmOTk3MmU1MTJkOWMzZjMwZjkxYzVkZDVjM2M4YzVlYzk0YjQ3M2U4M2Q4NTE0MDljNDIzOWEyNjMxNzFgCgpUaGUgZWFybHkgdHJhbnNjcmlwdGlvbiBjb250YWluZWQgYSBkYXRlIGVycm9yLiBTZWUgW1tEaWdpdCBjb3JyZWN0ZWRdXS4KCkJhY2sgdG8gW1swMSBTYWx0Z2xhc3MgQnJpZGdlXV0uClBLAwQUAAAIAAAAACEATzh52VgBAABYAQAAHAAAAFJlYWRpbmdzL0Vhc3RiYW5rIFNvY2lldHkubWQjIEVhc3RiYW5rIFNvY2lldHkKCjIwMjUtMDYtMDggwrcgRWFzdGJhbmsgU29jaWV0eQoKKipJZGVudGl0eSB1bnJlc29sdmVkKioKClRoZSBuZXdzcGFwZXIgb25seSBuYW1lcyBFYXN0IFNwYW4uIFVudGlsIGEgbWFwIGNvbm5lY3RzIHRoZSBuYW1lcywgd2Uga2VlcCB0aGUgY3Jvc3NpbmdzIHNlcGFyYXRlIGFuZCBsZWF2ZSBTYWx0Z2xhc3PigJlzIG9wZW5pbmcgeWVhciB1bnJlc29sdmVkLgoKRXZpZGVuY2UgwrcgW1tHdWlkZSAxOTI2XV0sIFtbR3VpZGUgMTk1NF1dLCBbW1RoZSBNZXJlIFBvc3RdXSwgW1tEaWdpdCBjb3JyZWN0ZWRdXS4KCkJhY2sgdG8gW1swMSBTYWx0Z2xhc3MgQnJpZGdlXV0uClBLAwQUAAAIAAAAACEA6kNP2zkBAAA5AQAAHQAAAFJlYWRpbmdzL1NhbHRnbGFzcyBMaWJyYXJ5Lm1kIyBTYWx0Z2xhc3MgTGlicmFyeQoKMjAyNS0wNC0xNiDCtyBTYWx0Z2xhc3MgTGlicmFyeQoKKipTYW1lIGNyb3NzaW5nKioKCldlIHRoaW5rIEVhc3QgU3BhbiB3YXMgdGhlIHJhaWx3YXkgbmFtZSBmb3IgU2FsdGdsYXNzIEJyaWRnZS4gVGhlIDE5MTEgdHJhaW4gYW5kIDE5MTIgY2VyZW1vbnkgd291bGQgZXhwbGFpbiBib3RoIGRhdGVzLgoKRXZpZGVuY2UgwrcgW1tHdWlkZSAxOTI2XV0sIFtbR3VpZGUgMTk1NF1dLCBbW1RoZSBNZXJlIFBvc3RdXSwgW1tEaWdpdCBjb3JyZWN0ZWRdXS4KCkJhY2sgdG8gW1swMSBTYWx0Z2xhc3MgQnJpZGdlXV0uClBLAQIUABQAAAgAAAAAIQBZVJx7CwYAAAsGAAAWAAAAAAAAAAAAAAAAAAAAAAAwMSBTYWx0Z2xhc3MgQnJpZGdlLm1kUEsBAhQAFAAACAAAAAAhABanr9OuAQAArgEAABoAAAAAAAAAAAAAAAAAPwYAAEpvdXJuYWwvRGlnaXQgY29ycmVjdGVkLm1kUEsBAhQAFAAACAAAAAAhAErBnxMNAgAADQIAABMAAAAAAAAAAAAAAAAAJQgAAFBhZ2VzL0d1aWRlIDE5MjYubWRQSwECFAAUAAAIAAAAACEAcRS3/AoCAAAKAgAAEwAAAAAAAAAAAAAAAABjCgAAUGFnZXMvR3VpZGUgMTk1NC5tZFBLAQIUABQAAAgAAAAAIQBPm90kJgIAACYCAAAWAAAAAAAAAAAAAAAAAJ4MAABQYWdlcy9UaGUgTWVyZSBQb3N0Lm1kUEsBAhQAFAAACAAAAAAhAE84edlYAQAAWAEAABwAAAAAAAAAAAAAAAAA+A4AAFJlYWRpbmdzL0Vhc3RiYW5rIFNvY2lldHkubWRQSwECFAAUAAAIAAAAACEA6kNP2zkBAAA5AQAAHQAAAAAAAAAAAAAAAACKEAAAUmVhZGluZ3MvU2FsdGdsYXNzIExpYnJhcnkubWRQSwUGAAAAAAcABwDnAQAA/hEAAAAA" download="Saltglass.zip">
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download notes
+      </a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <svg class="art" aria-hidden="true" viewBox="0 0 840 200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#132b3e"/><stop offset=".63" stop-color="#407c81"/><stop offset="1" stop-color="#8cc3ad"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#ffc17d" stop-opacity=".5"/><stop offset="1" stop-color="#ffc17d" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="water" x2=".04" y2="1">
+            <stop stop-color="#468a8d"/><stop offset="1" stop-color="#123443"/>
+          </linearGradient>
+          <pattern id="hatch" width="11" height="13" patternUnits="userSpaceOnUse">
+            <path d="M1 2h.4M6 10h.4" fill="none" stroke="#c3dba8" stroke-width=".6" opacity=".24"/>
+          </pattern>
+          <pattern id="windows" width="7" height="6" patternUnits="userSpaceOnUse">
+            <rect x="1.5" y="1" width="4" height="4" fill="#efb470"/>
+          </pattern>
+          <g id="pine" fill="#0c242e">
+            <path d="M0-48-4-35-2-36-7-27-4-28-10-18-6-19-13-8-9-9-15 0H15L9-9 13-8 7-19 10-18 4-28 7-27 2-36 4-35Z"/>
+            <path d="M0-12V4" stroke="#0c242e" stroke-width="2"/>
+          </g>
+          <g id="span">
+            <path fill="none" stroke="#112830" stroke-width="3" d="M0 0h104l-27-23H27ZM52 0 27-23M52 0 77-23M27-23V0M77-23V0"/>
+            <path fill="none" stroke="#96b5a3" stroke-width=".65" d="m0-1 27-23.5h50L104-1"/>
+            <path fill="#142f36" d="M-5 4H5L9 42H-9Z"/>
+            <path fill="#091d2b" d="M0 4H5L9 42H0ZM-7 5H7V10H-7ZM-10 40H10V44H-10Z"/>
+          </g>
+          <g id="car">
+            <path fill="#0c232c" d="M0-3V-15H43V-3M-1-15Q21-20 44-15H-1"/>
+            <path fill="url(#windows)" d="M0-12H42V-6H0Z"/>
+            <circle cx="7" cy="-2" r="2.5" fill="#081824"/><circle cx="36" cy="-2" r="2.5" fill="#081824"/>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H840V200H0Z"/>
+        <circle cx="607" cy="70" r="139" fill="url(#halo)"/>
+        <circle cx="607" cy="70" r="39" fill="#ffc889"/>
+        <path fill="#7a9c92" opacity=".47" d="M470 42 533 38 566 42 596 43 544 44ZM590 54 664 49 728 52 680 54ZM543 79 604 78 653 80 712 79 688 84Z"/>
+        <path fill="#295263" d="M80 91 175 40 235 70 273 57 353 85 393 65 421 71 492 53 556 85 578 77 607 91 673 58 718 67 770 36 840 48V150H80Z"/>
+        <path fill="#1e4556" d="M100 90 202 76 251 90 293 71 346 100 409 92 473 83 552 117 611 105 687 77 771 92 840 64V133H100Z"/>
+        <path fill="#173a46" d="M275 132 377 101 416 109 460 105 536 122 574 115 598 121 650 95 701 92 766 81 840 93V145H275Z"/>
+        <path fill="url(#water)" d="M0 129H840V200H0Z"/>
+        <path stroke="#a9e4d0" fill="none" opacity=".4" d="M130 134H774M370 148H493M344 152h56m20 0h40m14 0h72m111-9h38M423 166h134M519 155h43M390 182h130m161-24h46M521 175h35M543 160h38M533 194h118"/>
+        <path stroke="#ffc887" stroke-width="1.8" fill="none" opacity=".72" d="M575 136h50m-30 4h37m-55 3h45m-19 3h36m-54 5h18m8 0h16m-42 5h38m-25 4h32m-56 4h26m16 0h13m-42 6h28m-12 6h16m-45 6h34m11 0h26m-52 7h27"/>
+        <path fill="#0e2b37" d="M141 134V68L293 80 378 108 400 122 453 139ZM638 134 702 112 740 90 796 75 840 67V144Z"/>
+        <g transform="translate(200 63)">
+          <path d="M123 38H535V43H123Z" fill="#0d2029"/>
+          <path d="M135 37.5H530" stroke="#b0bf9e" stroke-width="1"/>
+          <g transform="translate(0 43)">
+            <use href="#span" x="121"/><use href="#span" x="225"/><use href="#span" x="329"/><use href="#span" x="433"/>
+          </g>
+          <g transform="translate(0 36)">
+            <use href="#car" x="168"/><use href="#car" x="214"/><use href="#car" x="260"/>
+            <path fill="#061922" d="M308-3V-13H331V-3M335-3V-19H348V-15H368V-11H376V-3M332-20H350V-18H332Z"/>
+            <path fill="#0a2028" d="M354-14V-18H360V-14M365-14 363-22H370L368-14M362-23H371V-21H362Z"/>
+            <path fill="#ffd08b" d="M337-17H345V-11H337Z"/>
+            <circle cx="375" cy="-9" r="1.8" fill="#fffbce"/>
+            <path d="M375-9 404-14V-4Z" fill="#ffcf96" opacity=".31"/>
+            <path d="M313-2h13m13 0h33" stroke="#091721" stroke-width="5" stroke-dasharray="5 2"/>
+            <path d="M367-24C361-39 341-29 333-40C317-54 309-41 297-48Q280-59 268-52C249-70 213-53 189-65Q218-51 241-53C254-45 274-46 287-40C307-40 313-40 326-33C341-28 353-33 367-24" fill="#d6dcc1" opacity=".52"/>
+          </g>
+        </g>
+        <path opacity=".29" stroke="#041f28" fill="none" stroke-width="9" d="M425 149v22m104-23v29m104-30v17"/>
+        <path fill="#0b232d" d="M0 148 216 114 342 139 384 160 427 175 500 200H0ZM637 200 679 177 733 154 781 137 841 117V200Z"/>
+        <use href="#pine" x="326" y="140"/><use href="#pine" x="356" y="153"/>
+        <use href="#pine" transform="translate(373 158)scale(.8)"/>
+        <use href="#pine" transform="translate(698 177)scale(.65)"/>
+        <use href="#pine" transform="translate(713 172)scale(1.1)"/>
+        <use href="#pine" transform="translate(736 156)scale(1.8)"/>
+        <use href="#pine" transform="translate(758 155)scale(1.53)"/>
+        <use href="#pine" transform="translate(776 153)scale(2.2)"/>
+        <path fill="none" stroke="#102c39" stroke-width="1.5" d="M481 26q4 0 7 3 2-5 7-5m10-10q6 2 7 5 4-5 9-5m-21 16q3 0 5 2 2-3 5-3"/>
+        <path fill="url(#hatch)" d="M0 0H840V200H0Z"/>
+      </svg>
+      <div>
+        <div class="micro">Saltglass Bridge &nbsp; / &nbsp; Fictional case study</div>
+        <h1>When did the bridge open?</h1>
+        <p>Two editions disagree by a year. Rewind the archive to see what each reader knew.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="row">
+        <h2 id="historyTitle">Archive history</h2>
+        <div class="inline paging">
+          <button id="prev" aria-label="Previous release"><svg class="icon" aria-hidden="true"><use href="#left"/></svg></button>
+          <span class="mono" id="step"></span>
+          <button id="next" aria-label="Next release"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div class="stops" role="group" aria-label="View records through an archive release" id="stops"></div>
+      <div class="interpret">
+        <div id="voicePanel">
+          <div class="micro" id="caption"></div>
+          <div id="voices" role="group" aria-label="Compare community readings"></div>
+        </div>
+        <p id="opinion"></p>
+      </div>
+    </section>
+    <section class="workspace" aria-labelledby="readingTitle">
+      <div>
+        <div class="row">
+          <h2 id="readingTitle">Evidence</h2>
+          <span id="status"></span>
+          <button class="textbutton" id="compare">Compare editions</button>
+        </div>
+        <div class="filters">
+          <label>Event year<select id="year" aria-label="Filter by reported event year"></select></label>
+          <label>Published by<select id="published" aria-label="Filter by latest publication year"></select></label>
+        </div>
+        <div id="cards" role="group" aria-label="Read a source passage"></div>
+        <div id="empty" hidden>No readings match these dates.<button id="clear" class="textbutton">Clear date filters</button></div>
+      </div>
+      <div id="pagePane" role="region" aria-label="Selected page" tabindex="-1">
+        <figure id="paper">
+          <div class="row mono"><span id="edition"></span><time id="issue"></time><span id="page"></span></div>
+          <h3 id="document"></h3>
+          <ol id="lines"></ol>
+        </figure>
+        <div id="record">
+          <div class="row">
+            <span class="mono" id="locator"></span>
+            <time id="learned"></time>
+          </div>
+          <div class="change" id="diff" hidden></div>
+          <details>
+            <summary>Source details and page fingerprint</summary>
+            <p id="details"></p>
+            <code id="fingerprint"></code>
+          </details>
+        </div>
+      </div>
+    </section>
+    <div id="live" class="sr" role="status" aria-live="polite"></div>
+    <noscript>JavaScript must be enabled to replay this archive.</noscript>
+    <footer>
+      <span>Fictional documents · Simulated OCR · Works offline</span>
+      <a download="Saltglass.json" id="json">Save evidence JSON</a>
+    </footer>
+  </div>
+</main>
+<dialog id="helpDialog" aria-labelledby="about">
+  <div class="row"><h2 id="about">Three dates, one record</h2><form method="dialog"><button class="close" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
+  <p><strong>Archive history</strong> controls when the collection learned something. Choose the third stop to see the original transcription, then go forward one step to see a correction.</p>
+  <p><strong>Event year</strong> filters by the year each reading reports. <strong>Published by</strong> filters by the source publication date. The old newspaper arrives late in this archive.</p>
+  <p>At the final stop, switch between the two community readings. The filters narrow the evidence list. The interpretation above it still reflects the selected release.</p>
+  <p>The original page texts, digit error and institutions were invented for this example. Page fingerprints identify bytes. Readers still need to judge whether the two names refer to the same bridge.</p>
+  <p><strong>Download notes</strong> saves all six releases as linked Markdown for Brane’s Open ZIP command. <strong>Save evidence JSON</strong> includes the full public history, regardless of the dates selected.</p>
+</dialog>
+<dialog id="editions" aria-labelledby="compareTitle">
+  <div class="row"><h2 id="compareTitle">What changed in print?</h2><form method="dialog"><button class="close" aria-label="Close comparison"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
+  <div id="passages"></div>
+  <p>The revised edition changes the year and adds a band. Neither excerpt explains why the date moved.</p>
+</dialog>
+<script type="application/json" id="data">{"events":[{"author":"Saltglass Library","id":"r01","kind":"catalogue","page":{"edition":"First edition","id":"walk-1","lines":["From the foot of the cooper’s hill,","take the towpath across the salt pans.","Saltglass Bridge opened in 1911.","The old ferry ran for one final winter.","At low water one may still find","its chain laid out along the bank."],"number":37,"published":"1926-06-01","sha256":"639fb3d117a222416a078bcd027c4665d916bc4d0bc0c125f5f3162371b8962c","title":"A Walk Along the Mere"},"parent":"0000000000000000000000000000000000000000000000000000000000000000","readings":[{"event":"Bridge opening","id":"first","lines":[3,3],"mode":"checked","page":"walk-1","text":"Saltglass Bridge opened in 1911.","year":1911}],"recorded":"2004-05-12","summary":"The library’s first copy gives a year but never says what counted as an opening.","title":"First edition"},{"author":"Saltglass Library","id":"r02","kind":"catalogue","page":{"edition":"Revised edition","id":"walk-2","lines":["The towpath still runs past the pans.","A new iron rail guards the bend.","The town opened Saltglass Bridge","in 1912, with a band on either bank.","One ferry bell hangs in the school.","The other went missing in a flood."],"number":44,"published":"1954-03-17","sha256":"16196a4e9d198f40a300a3bf70f2b97e9b20b17ab5d2b9a3ad4a73b5c469887b","title":"A Walk Along the Mere"},"parent":"f9f0313b93525536fba8e7dc2250732ca68475d568c585b1a066834a9292dcf5","readings":[{"event":"Bridge opening","id":"second","lines":[3,4],"mode":"checked","page":"walk-2","text":"The town opened Saltglass Bridge in 1912, with a band on either bank.","year":1912}],"recorded":"2011-08-29","summary":"A later edition dates the opening a year later. Both editions survive and neither explains the change.","title":"Revised edition"},{"author":"Mere Press Index","id":"r03","kind":"catalogue","page":{"edition":"Issue 487","id":"post-487","lines":["The arches wore their flags until dusk.","The first goods train crossed the East","Span on 21 November 1911.","The public ceremony followed","on 3 May 1912.","The quay was quiet again by six."],"number":6,"published":"1912-05-04","sha256":"e2bdf9972e512d9c3f30f91c5dd5c3c8c5ec94b473e83d851409c4239a263171","title":"The Mere Post"},"parent":"a73067bbf840af7e3ad994cea56ee45219a35fe190d61f2ab264c9acaba9e2ae","readings":[{"event":"First goods train","id":"ocr","lines":[2,3],"mode":"ocr","page":"post-487","text":"The first goods train crossed the East Span on 21 November 1910.","year":1910},{"event":"Public ceremony","id":"ceremony","lines":[4,5],"mode":"checked","page":"post-487","text":"The public ceremony followed on 3 May 1912.","year":1912}],"recorded":"2024-02-03","summary":"An older newspaper turns up in a bound volume. The first transcription says 1910. Check that digit against the page.","title":"Clipping found"},{"author":"Mere Press Index","id":"r04","kind":"correction","parent":"a73f315486ba965af480d13ff4d8a61ac75108370d8e38a6ce3243bb58d0cbee","readings":[{"event":"First goods train","id":"train","lines":[2,3],"mode":"checked","page":"post-487","text":"The first goods train crossed the East Span on 21 November 1911.","year":1911}],"recorded":"2024-02-09","replaces":"ocr","summary":"A reader checked line 3 against the page. The final digit is a one. The page stays the same and the earlier transcription remains available.","title":"Digit corrected"},{"author":"Saltglass Library","cites":["first","second","train","ceremony"],"id":"r05","kind":"opinion","parent":"99fb76c0c707a698214a87630c5981495ebb04e7c62bf6d6d3058a406c4895be","position":"Same crossing","recorded":"2025-04-16","summary":"We think East Span was the railway name for Saltglass Bridge. The 1911 train and 1912 ceremony would explain both dates.","title":"Library reading"},{"author":"Eastbank Society","cites":["first","second","train","ceremony"],"id":"r06","kind":"opinion","parent":"fb93e5832305f9848df9397944abef5dbf71a6331691fd4aa1943f0718b02082","position":"Identity unresolved","recorded":"2025-06-08","summary":"The newspaper only names East Span. Until a map connects the names, we keep the crossings separate and leave Saltglass’s opening year unresolved.","title":"Identity disputed"}],"head":"b145b173e6a597df2085ed8218570ffbd07ebbbf2a0374552766bc10af1e0076","schema":"brane.saltglass.v1"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const archive=JSON.parse($('data').textContent);
+const events=archive.events;
+const date=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+const pretty=iso=>date.format(new Date(iso+'T00:00:00Z'));
+const node=(tag,text,style)=>{
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(style) el.className=style;
+  return el;
+};
+const press=(button,value)=>button.setAttribute('aria-pressed',String(value));
+const putDate=(el,iso,prefix='')=>{
+  el.dateTime=iso;
+  el.textContent=prefix+pretty(iso);
+};
+let step, current, active, allReadings, opinions;
+const editionLabel=p=>p.edition+' · '+p.published.slice(0,4);
+const span=r=>'Line'+(r.lines[0]===r.lines[1]?' '+r.lines[0]:'s '+r.lines.join('–'));
+const publishYear=r=>r.source.published.slice(0,4);
+const announce=text=>{ $('live').textContent=text; };
+
+function pickOpinion(choice) {
+  for(const b of $('voices').children) press(b,b.dataset.id===choice.id);
+  $('opinion').replaceChildren();
+  if(choice.position) $('opinion').append(node('strong',choice.position+'.'));
+  $('opinion').append(choice.summary);
+  announce(choice.author+'. '+choice.summary);
+}
+function viewRelease(index) {
+  if(index<0||index>=events.length)return;
+  step=index;
+  const pages=new Map(), readings=new Map();
+  opinions=[];
+  let preferred;
+  for(const e of events.slice(0,step+1)) {
+    if(e.page)pages.set(e.page.id,e.page);
+    if(e.kind==='opinion')opinions.push(e);
+    if(e.readings) {
+      preferred=e.readings[0].id;
+      for(const reading of e.readings) {
+        const previous=readings.get(e.replaces);
+        readings.set(reading.id,{...reading,source:pages.get(reading.page),update:e,previous});
+      }
+    }
+  }
+  allReadings=[...readings.values()];
+  const retired=new Set(allReadings.map(r=>r.update.replaces));
+  const order=[...pages.keys()];
+  active=allReadings.filter(r=>!retired.has(r.id)).sort((a,b)=>
+    order.indexOf(a.page)-order.indexOf(b.page)||a.lines[0]-b.lines[0]);
+  const here=events[step];
+  $('step').textContent=(step+1)+' / '+events.length;
+  $('prev').disabled=step===0;
+  $('next').disabled=step===events.length-1;
+  $('compare').disabled=step<1;
+  [...$('stops').children].forEach((b,i)=>{
+    press(b,i===step);
+    b.classList.toggle('past',i<step);
+  });
+  $('caption').textContent=opinions.length?'Community reading':here.author;
+  $('voices').replaceChildren();
+  for(const e of opinions) {
+    const b=node('button',e.author);
+    b.dataset.id=e.id;
+    b.onclick=()=>pickOpinion(e);
+    $('voices').append(b);
+  }
+  pickOpinion(here);
+  function choices(id,values,blank) {
+    const el=$(id),old=el.value;
+    if(old)values.push(old);
+    const options=Array.from(new Set(values.map(String))).sort();
+    el.replaceChildren(new Option(blank,''));
+    for(const value of options) el.add(new Option(value,value));
+    if(options.includes(old))el.value=old;
+  }
+  choices('year',active.map(r=>r.year),'All years');
+  choices('published',active.map(publishYear),'Any date');
+  current=preferred;
+  showList();
+  announce(pretty(here.recorded)+'. '+here.title+'. '+here.summary);
+}
+function showList() {
+  const reported=$('year').value,cutoff=$('published').value;
+  const readings=active.filter(r=>(!reported||String(r.year)===reported)&&(!cutoff||publishYear(r)<=cutoff));
+  $('cards').replaceChildren();
+  $('status').textContent=readings.length+' of '+active.length;
+  $('empty').hidden=readings.length>0;
+  $('pagePane').hidden=readings.length===0;
+  if(!readings.length){announce('No readings match these dates.');return}
+  for(const r of readings) {
+    const b=node('button');
+    b.dataset.id=r.id;
+    const what=node('span',r.event,'what');
+    if(r.mode==='ocr'||r.previous) what.append(node('span',r.previous?'Corrected':'OCR','flag'));
+    what.append(node('small',editionLabel(r.source)+' · p. '+r.source.number));
+    b.append(node('span',r.year,'year'),what,$('next').firstElementChild.cloneNode(true));
+    b.onclick=()=>{
+      pickReading(r);
+      if(matchMedia('(max-width:865px)').matches) {
+        $('pagePane').focus({preventScroll:true});
+        $('pagePane').scrollIntoView({block:'nearest'});
+      }
+    };
+    $('cards').append(b);
+  }
+  pickReading(readings.find(r=>r.id===current)||readings[0]);
+}
+function pickReading(r) {
+  current=r.id;
+  for(const b of $('cards').children) press(b,b.dataset.id===current);
+  const p=r.source;
+  $('edition').textContent=p.edition;
+  putDate($('issue'),p.published);
+  $('page').textContent='Page '+p.number;
+  $('document').textContent=p.title;
+  $('lines').replaceChildren();
+  p.lines.forEach((line,i)=>{
+    const li=node('li');
+    const selected=i+1>=r.lines[0]&&i+1<=r.lines[1];
+    if(selected)li.className='selected';
+    li.textContent=line;
+    $('lines').append(li);
+  });
+  $('locator').textContent='Page '+p.number+' · '+span(r);
+  putDate($('learned'),r.update.recorded,'Recorded ');
+  $('diff').replaceChildren();
+  $('diff').hidden=!(r.previous||r.mode==='ocr');
+  if(!$('diff').hidden) {
+    const showOld=!!r.previous;
+    const link=node('button',showOld?'See original reading':'See correction','textbutton');
+    link.onclick=()=>{
+      $('year').value='';
+      const i=events.findIndex(e=>showOld?e.id===r.previous.update.id:e.replaces===r.id);
+      viewRelease(i);
+      $('diff').querySelector('button')?.focus({preventScroll:true});
+    };
+    $('diff').append(node('span',showOld?'Transcription corrected from '+r.previous.year+' to '+r.year+'.':'Simulated OCR read '+r.year+'. Check line 3.'),link);
+  }
+  $('details').textContent=r.update.author+' · '+r.update.id+' / '+r.id+' · '+p.id+'. Page SHA-256, UTF-8 text with LF line endings.';
+  $('fingerprint').textContent=p.sha256;
+  announce(r.event+', '+r.year+'. '+p.title+'. '+span(r)+'. '+r.text);
+}
+events.forEach((e,i)=>{
+  const b=node('button');
+  const stamp=node('time');
+  putDate(stamp,e.recorded);
+  b.append(stamp,e.title);
+  b.onclick=()=>viewRelease(i);
+  $('stops').append(b);
+});
+$('stops').onkeydown=e=>{
+  const i=[...$('stops').children].indexOf(e.target);
+  if(i<0)return;
+  const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:events.length-1}[e.key];
+  if(to===undefined)return;
+  e.preventDefault();
+  if($('stops').children[to]){$('stops').children[to].focus(); viewRelease(to)}
+};
+$('year').onchange=$('published').onchange=showList;
+$('prev').onclick=()=>{viewRelease(step-1);if($('prev').disabled)$('next').focus()};
+$('next').onclick=()=>{viewRelease(step+1);if($('next').disabled)$('prev').focus()};
+$('clear').onclick=()=>{
+  $('year').value=$('published').value='';
+  showList();
+  $('year').focus();
+};
+$('compare').onclick=()=>{
+  $('passages').replaceChildren();
+  for(const r of allReadings.slice(0,2)){
+    const p=r.source;
+    const citation=node('p',editionLabel(p)+' · p. '+p.number+' · '+span(r),'mono');
+    $('passages').append(citation,node('p','“'+r.text+'”','excerpt'));
+  }
+  $('editions').showModal();
+};
+$('learn').onclick=()=>$('helpDialog').showModal();
+$('json').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(archive)+'\n');
+viewRelease(events.length-1);
+</script>
+</body>
+</html>

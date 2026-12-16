@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="brane-version" content="0.5.0-alpha.1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tC8TufU4Vrw9pZZS9oGrYD4K+IEs/dEj+SHSfpJd8zU='; base-uri 'none'; form-action 'none'">
+<title>The missing link · Brane Cases</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1316;--surface:#151e22;--edge:#2c393e;--ash:#aababe;--paper:#f1f6f4;--aqua:#82e1c7;--amber:#ffbb82;--key:var(--aqua)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:0 36px 24px}
+header,.line,.chip,.summary,.month,.rail,footer,nav{display:flex;align-items:center;gap:12px}
+header,footer,.line,.summary,nav{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--edge)}
+.chip{font-size:18px;letter-spacing:-.4px}
+.chip span{font-weight:400;color:var(--ash)}
+svg{display:block;flex-shrink:0}
+code,.label,.num,kbd{font:12px/1.45 ui-monospace,'SF Mono',monospace}
+.label{letter-spacing:1.2px;text-transform:uppercase;color:var(--ash)}
+h1,h2,p,blockquote,figure{margin:0}
+h1{font-size:clamp(29px,4.4vw,52px);line-height:1.08;letter-spacing:-.052em;font-weight:620}
+.lead{padding:32px 0 26px}
+.lead p{margin-top:12px;color:var(--ash);font-size:17px}
+button{border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--paper);font:inherit;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--ash);background:#1e2b30}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+button:disabled{cursor:default;opacity:.38}
+nav{gap:10px}
+.rail{flex:1;gap:7px}
+.month{flex:1;flex-direction:column;gap:4px;padding:10px 3px 9px;color:var(--ash);font-size:14px;font-weight:530}
+.month svg{width:46px;height:18px}
+.month span:last-child{display:none}
+.month[aria-pressed=true]{background:color-mix(in srgb,var(--key) 11%,var(--surface));border-color:var(--key);color:var(--key)}
+.arrow{width:41px;flex-shrink:0;font-size:21px;background:none}
+.summary{margin:28px 0 16px;gap:24px;align-items:flex-start}
+.status{padding-top:3px;color:var(--key);font-weight:560;font-size:21px;letter-spacing:-.5px}
+#detail{color:#c4d2d3;font-size:15px;margin-top:5px}
+.num{white-space:nowrap;color:var(--ash);text-align:right;padding-top:4px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 106px minmax(0,1fr);align-items:center}
+article{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:19px 21px;align-self:stretch;display:flex;flex-direction:column}
+h2{font-size:19px;font-weight:560;letter-spacing:-.45px}
+.ticket{color:var(--ash);font-size:12px}
+.group{color:var(--aqua);font-size:15px;font-weight:560;margin-top:16px;display:flex;align-items:center;gap:9px}
+.group::before{content:'';height:8px;width:8px;border-radius:50%;background:currentColor}
+.group[data-queue=true]{color:#acbffc}
+blockquote{font-size:16px;line-height:1.53;margin:9px 0 18px;color:#d6e1df;flex-grow:1}
+.source{display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid var(--edge);padding-top:11px}
+.source button{border:0;padding:0;min-height:32px;color:var(--aqua);font-size:14px;text-align:left}
+.source button:hover{text-decoration:underline}
+.bridge{text-align:center;font-size:12px;color:var(--key);font-weight:550}
+.bridge svg{width:100%;margin:0 auto 7px}
+footer{color:var(--ash);font-size:13px;border-top:1px solid var(--edge);margin-top:24px;padding-top:17px;align-items:flex-start;gap:24px}
+details{max-width:690px}
+summary{cursor:pointer;color:#dce7e5}
+details p{margin:10px 0;overflow-wrap:anywhere}
+kbd{border:1px solid var(--edge);border-radius:4px;padding:1px 5px;margin-right:4px}
+dialog{background:var(--surface);color:var(--paper);padding:25px;border:1px solid #45605f;border-radius:18px;width:min(720px,95%)}
+dialog::backdrop{background:#04090ccf}
+dialog button{padding:0 14px}
+#lines{padding:14px 0 0;margin:15px 0 0;counter-reset:lines;border-top:1px solid var(--edge)}
+#lines li{display:grid;grid-template-columns:2em minmax(0,1fr);list-style:none;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;padding:3px 8px}
+#lines li::before{counter-increment:lines;content:counter(lines);color:var(--ash);user-select:none}
+#lines li:last-child{background:#20453f;color:var(--aqua);border-radius:5px}
+#file{overflow-wrap:anywhere}
+@media(max-width:760px){
+main{padding:0 20px 22px}.lead{padding:24px 0 20px}.lead p{font-size:15px}.pair{grid-template-columns:1fr}.bridge{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px}.bridge svg{margin:0;width:62px}
+footer{display:block}footer>span{display:none}.month span:first-child{display:none}.month span:last-child{display:block}.arrow{display:none}.rail{gap:5px}.month{min-width:0}.month svg{width:36px}.summary{margin-top:20px;display:block}.num{text-align:left;margin-top:8px}
+header{padding:16px 0}header .label{letter-spacing:.2px;font-size:10px}.chip{gap:6px}.chip span{display:none}
+}
+@media(max-width:390px){main{padding:0 14px 16px}article{padding:16px 14px}.month{padding:7px 0}.ticket{font-size:11px}h2{font-size:17px}.group{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="chip">
+<svg width="31" height="31" viewBox="0 0 38 38" fill="none" stroke="var(--aqua)" stroke-width="2.2" aria-hidden="true"><ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(-40 19 19)"/><ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(40 19 19)"/><circle cx="19" cy="19" r="3" fill="var(--aqua)" stroke="none"/></svg>
+Brane <span>/ Case archive</span></b><span class="label">Fictional records · 2026</span></header>
+<div class="lead"><h1>When did these tickets split?</h1>
+<p>Follow two reports through six imports. Move from September to October, then open a source line.</p></div>
+<nav aria-label="Import revision">
+<button class="arrow" id="prev" aria-label="Previous month">←</button>
+<div class="rail" id="rail"></div>
+<button class="arrow" id="next" aria-label="Next month">→</button>
+</nav>
+<div class="summary" role="status"><div><div class="status" id="status"></div><p id="detail"></p></div><div class="num"><div id="when"></div><div id="size"></div></div></div>
+<div class="pair" id="pair"><div class="bridge" id="bridge"></div></div>
+<footer><details><summary>How Brane checked these links</summary>
+<p>Each import adds 1,000 fictional tickets to 100 cases. The Rust store finds the same two reports using <code>#pair</code> and follows the links available in that revision. A shared case is evidence of a classification. It cannot prove a common cause.</p>
+<p>This offline file replays six verified results. The build compares each source with the original journal, checks both route queries against the reader and verifies a byte-for-byte export. Only the featured pair is embedded here.</p>
+<p>SHA-256 of the full synthetic journal<br><code id="digest"></code></p></details>
+<span><kbd>←</kbd><kbd>→</kbd> Step through imports</span></footer>
+<dialog aria-labelledby="file"><div class="line"><h2 id="file"></h2><button id="close">Close</button></div><ol id="lines"></ol></dialog>
+<noscript>Enable JavaScript to step through the six imports.</noscript>
+</main>
+<script>
+'use strict';
+const data = {"sha256":"534874a0a7eb0873807237b89ee5fbc49bab29e45e08255b1f23267eda03eacb","events":6105,"notes":6100,"verified":true,"revisions":[{"month":"July","revision":1,"connected":true,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Wake delay","note":"One report mentions waking the device. Verify on another station.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nOne report mentions waking the device. Verify on another station.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Wake delay","note":"The delay resembles a wake issue. This is a provisional grouping.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nThe delay resembles a wake issue. This is a provisional grouping.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"}],"method":"replay","notes":1100},{"month":"August","revision":2,"connected":true,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Wake delay","note":"One report mentions waking the device. Verify on another station.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nOne report mentions waking the device. Verify on another station.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Wake delay","note":"The delay resembles a wake issue. This is a provisional grouping.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nThe delay resembles a wake issue. This is a provisional grouping.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"}],"method":"replay","notes":2100},{"month":"September","revision":3,"connected":true,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Wake delay","note":"A control machine is still needed. Keep the first classification provisional.","revised":3,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in September\n#ticket #pair #state/open\n\nA control machine is still needed. Keep the first classification provisional.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Wake delay","note":"The delay resembles a wake issue. This is a provisional grouping.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nThe delay resembles a wake issue. This is a provisional grouping.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"}],"method":"replay","notes":3100},{"month":"October","revision":4,"connected":false,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Queue saturation","note":"The delay also occurs on a station that never slept. The queue grew to 460 pending actions.","revised":4,"line":10,"source":"Working classification \u00b7 [[Cases/002 Queue saturation - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in October\n#ticket #pair #state/review\n\nThe delay also occurs on a station that never slept. The queue grew to 460 pending actions.\n\nWorking classification \u00b7 [[Cases/002 Queue saturation - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Wake delay","note":"The delay resembles a wake issue. This is a provisional grouping.","revised":1,"line":10,"source":"Working classification \u00b7 [[Cases/001 Wake delay - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in July\n#ticket #pair #state/open\n\nThe delay resembles a wake issue. This is a provisional grouping.\n\nWorking classification \u00b7 [[Cases/001 Wake delay - Canal]]\n"}],"method":"replay","notes":4100},{"month":"November","revision":5,"connected":true,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Queue saturation","note":"The delay also occurs on a station that never slept. The queue grew to 460 pending actions.","revised":4,"line":10,"source":"Working classification \u00b7 [[Cases/002 Queue saturation - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in October\n#ticket #pair #state/review\n\nThe delay also occurs on a station that never slept. The queue grew to 460 pending actions.\n\nWorking classification \u00b7 [[Cases/002 Queue saturation - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Queue saturation","note":"A second station reproduces the counter delay during a backlog. Reclassify for review.","revised":5,"line":10,"source":"Working classification \u00b7 [[Cases/002 Queue saturation - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in November\n#ticket #pair #state/review\n\nA second station reproduces the counter delay during a backlog. Reclassify for review.\n\nWorking classification \u00b7 [[Cases/002 Queue saturation - Canal]]\n"}],"method":"replay","notes":5100},{"month":"December","revision":6,"connected":true,"tickets":[{"ticket":"Tickets/TS-0001.md","classification":"Queue saturation","note":"A shorter queue removed the delay in one controlled test. Replication is pending.","revised":6,"line":10,"source":"Working classification \u00b7 [[Cases/002 Queue saturation - Canal]]","body":"# Late refresh\n\nAfter wake, the list takes forty seconds to update.\n\nObserved 2026-07-02 \u00b7 review in December\n#ticket #pair #state/review\n\nA shorter queue removed the delay in one controlled test. Replication is pending.\n\nWorking classification \u00b7 [[Cases/002 Queue saturation - Canal]]\n"},{"ticket":"Tickets/TS-0002.md","classification":"Queue saturation","note":"A repeat test found the same timing pattern. Keep the relationship open to challenge.","revised":6,"line":10,"source":"Working classification \u00b7 [[Cases/002 Queue saturation - Canal]]","body":"# Stale counter\n\nThe queue counter stays unchanged after resuming.\n\nObserved 2026-07-02 \u00b7 review in December\n#ticket #pair #state/review\n\nA repeat test found the same timing pattern. Keep the relationship open to challenge.\n\nWorking classification \u00b7 [[Cases/002 Queue saturation - Canal]]\n"}],"method":"current","notes":6100}]};
+const $ = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+const revisions = data.revisions, ns = 'http://www.w3.org/2000/svg';
+const describe = [
+  'Both tickets point to the same case. Nobody has reproduced the delay on a second station.',
+  'Another thousand tickets came in. The two original reports still point to the same case.',
+  'The first ticket now calls for a control machine. The working theory is still wake delay.',
+  'The first ticket moved to queue saturation. The second still points to wake delay.',
+  'The second ticket moved too. Both reports now point to the same new case.',
+  'New tests support the queue theory. Both reports still call for further checks.'
+];
+let at = 2;
+function node(tag, cls, text) {
+  const item = document.createElement(tag);
+  if (cls) item.className = cls;
+  if (text) item.textContent = text;
+  return item;
+}
+function link(connected) {
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 84 28');
+  svg.setAttribute('aria-hidden','true');
+  const path = document.createElementNS(ns,'path');
+  path.setAttribute('d',connected ? 'M8 14H76' : 'M8 14H31L27 10M76 14H53L57 18');
+  path.setAttribute('stroke','currentColor');
+  path.setAttribute('stroke-width','2');
+  path.setAttribute('fill','none');
+  svg.append(path);
+  for(const x of connected ? [8,42,76] : [8,76]) {
+    const dot = document.createElementNS(ns,'circle');
+    dot.setAttribute('cx',x);
+    dot.setAttribute('cy',14);
+    dot.setAttribute('r',x===42?7:4);
+    dot.setAttribute('fill','currentColor');
+    svg.append(dot);
+  }
+  return svg;
+}
+function showSource(ticket) {
+  $('file').textContent = ticket.ticket+' · '+revisions[ticket.revised-1].month;
+  $('lines').replaceChildren(...ticket.body.trimEnd().split('\n').map(line => node('li','',line)));
+  dialog.showModal();
+  $('lines').lastChild.scrollIntoView({block:'nearest'});
+}
+function card(t) {
+  const el = node('article'), heading = node('div','line'), source = node('div','source');
+  heading.append(node('h2','',t.body.split('\n')[0].slice(2)), node('code','ticket',t.ticket.split('/')[1].slice(0,-3)));
+  const group = node('div','group',t.classification);
+  group.dataset.queue = String(t.classification==='Queue saturation');
+  const btn = node('button','','View line '+t.line+' ↗');
+  btn.setAttribute('aria-label','View line '+t.line+' of '+t.ticket);
+  btn.onclick = () => showSource(t);
+  source.append(btn,node('span','ticket','Revised in '+revisions[t.revised-1].month));
+  el.append(heading,group,node('blockquote','','“'+t.note+'”'),source);
+  return el;
+}
+function display(i, focus=false) {
+  if(i<0 || i>=revisions.length) return;
+  at = i;
+  const rev = revisions[i];
+  document.documentElement.style.setProperty('--key',rev.connected?'var(--aqua)':'var(--amber)');
+  Array.from($('rail').children).forEach((btn,index) => btn.setAttribute('aria-pressed',String(index===i)));
+  $('prev').disabled = !i;
+  $('next').disabled = i===revisions.length-1;
+  $('status').textContent = rev.month+' · '+(rev.connected ? 'Connected through '+rev.tickets[0].classification : 'No path between the reports');
+  $('detail').textContent = describe[i];
+  $('when').textContent = 'Revision '+rev.revision+' of '+revisions.length;
+  $('size').textContent = rev.notes.toLocaleString('en-US')+' notes';
+  const bridge = $('bridge');
+  bridge.replaceChildren(link(rev.connected),node('span','',rev.connected?'2 links':'No route'));
+  $('pair').replaceChildren(card(rev.tickets[0]),bridge,card(rev.tickets[1]));
+  if(focus) $('rail').children[i].focus();
+}
+revisions.forEach((r,i) => {
+  const btn = node('button','month');
+  btn.setAttribute('aria-label', r.month);
+  btn.append(node('span','',r.month),link(r.connected),node('span','',r.month.slice(0,3)));
+  btn.onclick = () => display(i);
+  $('rail').append(btn);
+});
+$('digest').textContent = data.sha256;
+$('close').onclick = () => dialog.close();
+$('prev').onclick = () => display(at-1);
+$('next').onclick = () => display(at+1);
+document.addEventListener('keydown', e => {
+  if(dialog.open || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if(e.key==='ArrowLeft' || e.key==='ArrowRight') {
+    e.preventDefault();
+    display(at+(e.key==='ArrowLeft'?-1:1), true);
+  }
+});
+display(at);
+</script>
+</body>
+</html>

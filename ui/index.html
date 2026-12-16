@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src 'none'; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="brane-version" content="0.5.0-alpha.1">
+<title>Brane · Local notebook · 0.5.0-alpha.1</title>
+<style>/*STYLE*/</style></head>
+<body>
+<aside id="left">
+ <header><svg class="logo" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(-40 19 19)"/><ellipse cx="19" cy="19" rx="17" ry="7" transform="rotate(40 19 19)"/><circle cx="19" cy="19" r="3" fill="currentColor" stroke="none"/></svg><b class="brand">Brane</b><span class="grow"></span><button data-do="theme" title="Switch theme" data-i="moon"></button><button data-do="sidebar" title="Hide sidebar" data-i="panel"></button></header>
+ <div class="pad">
+ <button class="vault" data-do="vault"><span data-i="box"></span><strong class="crop" id="vaultName">Signal Archive</strong><span class="grow"></span><span data-i="down"></span></button>
+ <div class="search"><span data-i="search"></span><input id="q" placeholder="Search or &quot;phrase&quot;" title="Use double quotes for an exact phrase or a path with spaces" aria-label="Search vault"><kbd>⌘ K</kbd></div>
+ <div class="addrow"><button class="new" data-do="new" data-i="plus">New note</button><button class="addmedia" data-do="media" title="Add music or files" data-i="music">Media</button></div>
+ </div>
+ <div class="label navhead"><span id="listName">Files</span><span class="grow"></span><small id="count"></small></div>
+ <nav id="files"></nav>
+ <div class="pad leftfoot"><button data-do="open" data-i="open">Open folder</button><button data-do="help" title="How to use Brane" data-i="help"></button></div>
+</aside>
+<div id="shade" data-do="dismiss"></div>
+<main>
+ <header id="toolbar">
+ <button data-do="sidebar" id="showLeft" data-i="panel" title="Show files"></button>
+ <button data-do="back" data-i="left" title="Go back"></button><button data-do="forward" data-i="right" title="Go forward"></button>
+ <div id="crumb" class="crop grow"></div>
+ <div class="modes">
+ <button data-mode="read" title="Read" data-i="book">Read</button>
+ <button data-mode="edit" title="Edit Markdown" data-i="edit">Edit</button>
+ <button data-mode="graph" title="Graph" data-i="graph">Graph</button>
+ <button data-mode="trace" title="Trace a connection" data-i="trace">Trace</button>
+ </div>
+ <button data-do="commands" title="Commands and quick switcher (⌘ / Ctrl + P)" data-i="command"></button>
+ <button data-do="focus" title="Focus view" aria-pressed="false" data-i="focus"></button>
+ <button data-do="context" title="Toggle connections" data-i="panelR"></button>
+ </header>
+ <div id="view">
+  <div id="reading" class="scroll"><article><div id="tags"></div><div id="md"></div></article></div>
+  <section id="editing" hidden><div class="editbar"><span class="label">Markdown</span><span class="grow"></span><button data-do="link" data-i="link">Link</button><button data-do="export" data-i="download">Export</button><button class="primary" data-do="save" data-i="save">Save</button></div><textarea id="editor" spellcheck="true" aria-label="Markdown editor"></textarea></section>
+  <section id="graph" hidden></section>
+  <section id="trace" class="scroll" hidden></section>
+ </div>
+ <footer><span class="led"></span><span id="storage"></span><button id="recovery" data-do="recover" title="Draft recovery" data-i="history"><span></span></button><span class="grow"></span><button id="dirty" data-do="save"></button><span id="stats"></span><button id="vaultBackup" data-do="backup" data-i="archive" title="Export vault ZIP">Vault ZIP</button><button data-do="export" data-i="download" title="Export current Markdown"></button></footer>
+</main>
+<aside id="right" class="scroll"><div id="context"></div></aside>
+<dialog id="dialog"><div class="dialoghead"><strong id="dialogTitle"></strong><button data-do="close" data-i="x" title="Close"></button></div><div id="dialogBody"></div></dialog>
+<input id="zipPicker" type="file" accept=".zip,application/zip" hidden>
+<input id="mediaPicker" type="file" accept="audio/*,.mp3,.m4a,.wav,.aif,.aiff,.ogg,.oga,.opus,.aac,.flac,.pdf,.jpg,.jpeg,.png,.avif,.gif,.webp,.mp4,.mov,.mkv" multiple hidden>
+<input id="picker" type="file" webkitdirectory multiple hidden>
+<div role="status" id="toast" hidden></div>
+<noscript>Enable JavaScript to load the offline Rust engine.</noscript>
+<script>/*SCRIPT*/</script></body></html>

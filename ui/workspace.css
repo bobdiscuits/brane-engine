@@ -1,0 +1,112 @@
+/* Current · use the active palette throughout. */
+#files .branch {
+  width:100%; justify-content:flex-start; padding:8px 7px;
+  font-size:13.5px; font-weight:500;
+}
+#files .branch svg:first-child { color:var(--muted); width:13px; height:13px }
+#files .branch[aria-expanded=true] svg:first-child { transform:rotate(90deg) }
+#files .branch svg:nth-child(2) { color:var(--sage) }
+#files .nested { padding:6px 8px 6px 31px }
+#files.windowed { overflow-anchor:none }
+#files.windowed button { height:var(--tree-row) }
+#files .picked { outline:1px solid var(--accent); outline-offset:-1px }
+#toolbar { position:relative }
+#toolbar:after {
+  content:''; position:absolute; bottom:-1px; left:0; width:100%; height:2px;
+  background:var(--accent); transform:scaleX(var(--read-through,0)); transform-origin:left;
+}
+body.focused :is(#left,#right,#showLeft,[data-do=context]) { display:none !important }
+body.focused [data-do=focus], #toolbar [data-do=commands]:hover { background:var(--tint); color:var(--accent) }
+body.focused article { max-width:900px }
+#dialog:has(#quick) { width:min(580px,94vw); padding:18px 20px }
+#quick input { margin-top:0; font-size:16px; padding:14px }
+#quick input:focus-visible { outline-offset:-2px }
+#options { overflow:auto; max-height:min(44vh,395px); margin-bottom:12px }
+#options button { display:flex; width:100%; justify-content:start; gap:11px; padding:11px }
+#options button small { margin-left:auto; max-width:45% }
+#options button svg { color:var(--accent) }
+#options [aria-selected=true] { background:var(--tint); box-shadow:inset 2px 0 var(--accent) }
+#options .empty { margin:0 }
+@media(max-width:560px){
+  #toolbar [data-do=focus] { display:none }
+  body.focused #toolbar [data-do=focus] { display:inline-flex }
+  #toolbar { padding-inline:3px }
+}
+@media(max-width:365px){
+  #toolbar [data-do=forward] { display:none }
+  #toolbar button { padding-inline:4px }
+  #crumb { padding:0 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #files .branch svg:first-child { transition:transform .14s ease }
+  #files .note:hover svg { transform:translateX(2px) }
+  #files .note svg, .bp-play, .logo { transition:transform .18s ease }
+  #left .logo:hover { transform:rotate(-15deg) }
+  .bp-play:hover { transform:scale(1.07) }
+  dialog[open],#bp-now { animation:appear .16s ease-out }
+  @keyframes appear { from{opacity:.45;transform:translateY(5px)} }
+}
+#recovery { padding:4px 6px; font-size:11px; color:var(--muted); gap:4px }
+#recovery svg { width:15px }
+#recovery.warning { color:var(--sage) }
+#recovery span:empty { display:none }
+#dialog:has(#recoverPanel) { width:min(700px,94vw) }
+#recoverPanel label { display:block; margin-bottom:14px }
+#recoverPanel .row { flex-wrap:wrap; gap:8px; justify-content:end }
+#recoverPanel .versions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+#recoverPanel pre { overflow:auto; white-space:pre-wrap; max-height:30vh; padding:12px; background:var(--panel); font:13px/1.6 var(--mono) }
+@media(max-width:1100px) { #recovery span {display:none} }
+@media(max-width:530px) { #recoverPanel .versions { grid-template-columns:1fr } }
+
+#reading { position:relative; isolation:isolate }
+.contours {
+  width:69%; height:175px; overflow:hidden; position:absolute;
+  inset:0 0 auto auto; z-index:-1; pointer-events:none; color:var(--accent);
+  mask-image:linear-gradient(to left,black,transparent 93%);
+  opacity:.24;
+}
+.contours svg { width:100%; display:block; transform:translateY(-8%) }
+body.focused .contours { opacity:.08 }
+#reading,#trace {
+  background:radial-gradient(ellipse at 93% -14%,var(--tint),transparent 41%),
+    radial-gradient(ellipse at 12% 0%,var(--wash),transparent 54%);
+}
+#linkPeek {
+  position:fixed; z-index:9; width:min(330px,94vw); padding:16px 18px;
+  border:1px solid var(--outline); border-radius:14px; background:var(--right);
+  box-shadow:0 16px 44px #0003; pointer-events:none; overflow-wrap:anywhere;
+}
+#linkPeek small { display:flex; align-items:center; gap:6px; color:var(--accent); font-size:11px }
+#linkPeek strong { display:block; font:600 21px/1.3 var(--serif); margin:9px 0 4px }
+#linkPeek p { margin:0; color:var(--body-text); font-size:13px; line-height:1.55 }
+#linkPeek p,#linkPeek small { overflow:hidden; max-height:6.2em }
+.mini { background:radial-gradient(ellipse at center,var(--tint),transparent 69%),radial-gradient(circle,var(--line) .8px,transparent 1px) center/17px 17px,var(--panel) }
+.mini .node:hover circle:last-of-type { stroke:var(--ink); stroke-width:2px }
+#trace .traceinner { padding-block:clamp(22px,4vh,52px) }
+#trace .step i { font-size:11px; font-style:normal }
+#trace .step { font-size:15px }
+#trace .evidence { padding-block:4px 10px; margin-block:0; border-left-style:solid }
+#trace .evidence p { font-size:16px; margin:4px 0 }
+#trace .evidence .also {
+  display:flex; gap:8px; align-items:start; background:var(--wash);
+  padding:10px; margin-top:6px; border-radius:8px; color:var(--muted); cursor:pointer;
+}
+.also b { color:var(--accent); display:block; font-size:12px; margin-bottom:3px }
+#trace .also:has(:checked) { background:var(--tint) }
+#trace .row button { font-size:13px }
+@media(prefers-reduced-motion:no-preference){
+  #linkPeek:not([hidden]) { animation:appear .14s ease-out }
+  .contours svg { animation:ebb 1.2s ease-out }
+  @keyframes ebb { from {opacity:0; transform:translate(8%,-12%)} }
+}
+@media(max-width:650px) {
+  .contours { opacity:.14 }
+  #trace .traceinner { padding-inline:18px }
+}
+@media(max-width:480px) {
+  footer { padding-inline:7px; gap:4px }
+  footer #storage { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+  #recovery { flex:none }
+  footer #vaultBackup { flex:none; font-size:11px }
+  footer [data-do=export] { flex:none }
+}

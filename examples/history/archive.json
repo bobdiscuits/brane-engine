@@ -1,0 +1,122 @@
+[
+  {
+    "id": "r01",
+    "visibility": "public",
+    "kind": "catalogue",
+    "recorded": "2004-05-12",
+    "title": "First edition",
+    "author": "Saltglass Library",
+    "summary": "The library’s first copy gives a year but never says what counted as an opening.",
+    "page": {
+      "id": "walk-1",
+      "title": "A Walk Along the Mere",
+      "edition": "First edition",
+      "published": "1926-06-01",
+      "number": 37,
+      "sha256": "639fb3d117a222416a078bcd027c4665d916bc4d0bc0c125f5f3162371b8962c",
+      "lines": [
+        "From the foot of the cooper’s hill,",
+        "take the towpath across the salt pans.",
+        "Saltglass Bridge opened in 1911.",
+        "The old ferry ran for one final winter.",
+        "At low water one may still find",
+        "its chain laid out along the bank."
+      ]
+    },
+    "readings": [
+      {"id": "first", "event": "Bridge opening", "year": 1911, "page": "walk-1", "lines": [3, 3], "text": "Saltglass Bridge opened in 1911.", "mode": "checked"}
+    ]
+  },
+  {
+    "id": "r02",
+    "visibility": "public",
+    "kind": "catalogue",
+    "recorded": "2011-08-29",
+    "title": "Revised edition",
+    "author": "Saltglass Library",
+    "summary": "A later edition dates the opening a year later. Both editions survive and neither explains the change.",
+    "page": {
+      "id": "walk-2",
+      "title": "A Walk Along the Mere",
+      "edition": "Revised edition",
+      "published": "1954-03-17",
+      "number": 44,
+      "sha256": "16196a4e9d198f40a300a3bf70f2b97e9b20b17ab5d2b9a3ad4a73b5c469887b",
+      "lines": [
+        "The towpath still runs past the pans.",
+        "A new iron rail guards the bend.",
+        "The town opened Saltglass Bridge",
+        "in 1912, with a band on either bank.",
+        "One ferry bell hangs in the school.",
+        "The other went missing in a flood."
+      ]
+    },
+    "readings": [
+      {"id": "second", "event": "Bridge opening", "year": 1912, "page": "walk-2", "lines": [3, 4], "text": "The town opened Saltglass Bridge in 1912, with a band on either bank.", "mode": "checked"}
+    ]
+  },
+  {
+    "id": "r03",
+    "visibility": "public",
+    "kind": "catalogue",
+    "recorded": "2024-02-03",
+    "title": "Clipping found",
+    "author": "Mere Press Index",
+    "summary": "An older newspaper turns up in a bound volume. The first transcription says 1910. Check that digit against the page.",
+    "page": {
+      "id": "post-487",
+      "title": "The Mere Post",
+      "edition": "Issue 487",
+      "published": "1912-05-04",
+      "number": 6,
+      "sha256": "e2bdf9972e512d9c3f30f91c5dd5c3c8c5ec94b473e83d851409c4239a263171",
+      "lines": [
+        "The arches wore their flags until dusk.",
+        "The first goods train crossed the East",
+        "Span on 21 November 1911.",
+        "The public ceremony followed",
+        "on 3 May 1912.",
+        "The quay was quiet again by six."
+      ]
+    },
+    "readings": [
+      {"id": "ocr", "event": "First goods train", "year": 1910, "page": "post-487", "lines": [2, 3], "text": "The first goods train crossed the East Span on 21 November 1910.", "mode": "ocr"},
+      {"id": "ceremony", "event": "Public ceremony", "year": 1912, "page": "post-487", "lines": [4, 5], "text": "The public ceremony followed on 3 May 1912.", "mode": "checked"}
+    ]
+  },
+  {
+    "id": "r04",
+    "visibility": "public",
+    "kind": "correction",
+    "recorded": "2024-02-09",
+    "title": "Digit corrected",
+    "author": "Mere Press Index",
+    "summary": "A reader checked line 3 against the page. The final digit is a one. The page stays the same and the earlier transcription remains available.",
+    "replaces": "ocr",
+    "readings": [
+      {"id": "train", "event": "First goods train", "year": 1911, "page": "post-487", "lines": [2, 3], "text": "The first goods train crossed the East Span on 21 November 1911.", "mode": "checked"}
+    ]
+  },
+  {
+    "id": "r05",
+    "visibility": "public",
+    "kind": "opinion",
+    "recorded": "2025-04-16",
+    "title": "Library reading",
+    "author": "Saltglass Library",
+    "summary": "We think East Span was the railway name for Saltglass Bridge. The 1911 train and 1912 ceremony would explain both dates.",
+    "position": "Same crossing",
+    "cites": ["first", "second", "train", "ceremony"]
+  },
+  {
+    "id": "r06",
+    "visibility": "public",
+    "kind": "opinion",
+    "recorded": "2025-06-08",
+    "title": "Identity disputed",
+    "author": "Eastbank Society",
+    "summary": "The newspaper only names East Span. Until a map connects the names, we keep the crossings separate and leave Saltglass’s opening year unresolved.",
+    "position": "Identity unresolved",
+    "cites": ["first", "second", "train", "ceremony"]
+  }
+]

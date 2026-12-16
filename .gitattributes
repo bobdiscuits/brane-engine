@@ -1,0 +1,23 @@
+* text=auto eol=lf
+*.mp3 binary
+*.gif binary
+*.png binary
+preview/*.html text eol=lf -diff linguist-generated=true
+# Local edition assets and historical tooling stay out of source archives.
+CORE-REVIEW.md export-ignore
+GEMINI.md export-ignore
+MACBOOK.md export-ignore
+PRIVATE.md export-ignore
+tests/cadence.cjs export-ignore
+tests/graph.cjs export-ignore
+tests/marathon.cjs export-ignore
+tools/gemini_review.py export-ignore
+tools/package.py export-ignore
+tools/push-mac.sh export-ignore
+tools/shared-sources.cjs export-ignore
+tools/shared-sources.html export-ignore
+tools/window-mac.sh export-ignore
+ui/marathon.css export-ignore
+ui/marathon.js export-ignore
+
+*.zip binary

@@ -1,0 +1,122 @@
+/* Isolated native-index reader. No changes to the live vault or map camera. */
+#dialog:has(#indexMap) {
+  width: min(920px, 95vw);
+  max-width: 95vw;
+  padding: clamp(14px,2.6vw,26px);
+}
+#dialog:has(#indexMap) #dialogBody { max-height: min(78dvh,760px); }
+#dialog:has(#indexMap) .dialoghead { margin-bottom: 9px; }
+.im-bar, .im-meta, .im-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.im-summary { flex: 1 1 210px; }
+.im-bar { font-size: 13px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.im-open { border: 1px solid var(--line); color: var(--ink); }
+.im-demo, .im-guide summary { color: var(--accent); }
+.im-error { color: var(--accent); margin-top: 12px; }
+.im-meta {
+  justify-content: space-between; margin: 16px 1px 10px; color: var(--muted);
+  font: 11px/1.5 var(--mono);
+}
+.im-meta strong { color: var(--accent); }
+.im-area {
+  display: grid;
+  grid-template-columns: minmax(0,1.47fr) minmax(284px,1fr);
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.im-left { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+.im-field {
+  position: relative;
+  min-height: 300px;
+  background: radial-gradient(circle, var(--line) 1px, transparent 1px) 50% 50% / 17px 17px, var(--panel);
+  isolation: isolate;
+}
+.im-field svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.im-field line { stroke: var(--faint); stroke-width: 1.25; vector-effect: non-scaling-stroke; opacity:.5; }
+.im-field line.active { stroke: var(--sage); stroke-width: 1.75; opacity:1; }
+.im-field .im-dot {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+}
+.im-dot::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  background: var(--sage);
+  border: 3px solid var(--panel);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--sage);
+}
+.im-dot[aria-pressed=true]::before {
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent),0 0 0 8px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.im-dot span {
+  position: absolute;
+  top: calc(100% + 3px);
+  padding: 2px 5px;
+  border-radius: 4px;
+  max-width: min(26vw,128px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--panel);
+  font-size: 12px;
+}
+.im-dot[aria-pressed=true] span { color: var(--accent); font-weight: 650; }
+.im-field.compact .im-dot { width: 18px; height:18px; }
+.im-field.compact .im-dot::before { width: 9px; height: 9px; border-width: 2px; }
+.im-dot:hover::before, .im-dot:focus-visible::before { background: var(--accent); }
+.im-select {
+  color: var(--muted); background: var(--right); padding: 10px 12px;
+  border-top: 1px solid var(--line); flex-wrap: nowrap; font-size: 12px;
+}
+.im-select select {
+  flex: 1;
+  color: var(--ink);
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-overflow: ellipsis;
+}
+.im-side { border-left: 1px solid var(--line); background: var(--right); }
+.im-selected { padding: 16px; border-bottom: 1px solid var(--line); }
+.im-selected small, .im-ref small {
+  display:block; color: var(--sage); font: 10px/1.6 var(--mono);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.im-selected strong { display:block; font: 22px/1.3 var(--serif); margin-top: 4px; }
+.im-refs { max-height: min(330px,46dvh); padding: 5px; }
+.im-ref {
+  display: block; width: 100%; padding: 12px; text-align: left; white-space: normal;
+}
+.im-ref bdi { display: block; margin-top: 3px; font-weight: 600; }
+.im-ref q, .im-ref span { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; }
+.im-ref + .im-ref { margin-top:4px; }
+.im-ref:disabled { opacity:1; }
+.im-guide { margin: 14px 1px 0; color: var(--muted); font-size: 13px; }
+.im-guide summary { cursor: pointer; }
+.im-guide code { color: var(--ink); font:12px/1.6 var(--mono); }
+@media (max-width: 735px) {
+  .im-area { grid-template-columns: minmax(0,1fr); }
+  .im-side { border-left:none; border-top:1px solid var(--line); }
+  .im-field { min-height: 200px; }
+  .im-field.compact { min-height: 300px; }
+  .im-dot span { font-size:11px; }
+  .im-refs { max-height: none; }
+  .im-summary { flex-basis:100%; }
+  .im-selected { padding: 11px 16px; }
+}

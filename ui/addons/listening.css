@@ -1,0 +1,14 @@
+.mx-records,.mx-saved {padding:clamp(18px,4vw,42px);overflow-wrap:anywhere}
+.mx-records label{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-weight:600}
+.mx-records input{border:1px solid var(--line);background:var(--panel);font-weight:400;flex:1;padding:10px 14px;min-width:180px;border-radius:9px}
+.mx-records .mx-stats,.mx-saved p{margin:20px 0;color:var(--muted)}
+.mx-albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px}
+.mx-albums button,.mx-saved div button{flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;gap:5px;overflow-wrap:anywhere}
+.mx-albums button>*{max-width:100%}
+.mx-record{width:100%;aspect-ratio:1.35;border-radius:8px;margin-bottom:6px;background:
+ radial-gradient(circle at center,#121522 1.5%,transparent 2%,hsl(var(--tone) 65% 74%) 2.5% 10%,#152030 10.8%,transparent 12%),
+ repeating-radial-gradient(circle at center,transparent 0 2px,#96caff33 2.5px,transparent 4px),
+ radial-gradient(circle at center,#182332 24%,#0e151f 53%,transparent 54%),
+ linear-gradient(125deg,hsl(var(--tone) 65% 42%),hsl(calc(var(--tone) + 50deg) 88% 80%))}
+.mx-saved div{margin:15px 0}
+.mx-saved div button{width:100%;padding:12px;border-top:1px solid var(--line)}

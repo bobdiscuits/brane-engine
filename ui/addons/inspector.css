@@ -1,0 +1,108 @@
+/* Link inspector and Tag explorer share an index layout and the host palette. */
+.bri {
+  --bri-muted:color-mix(in srgb,var(--muted) 78%,var(--ink));
+  width:100%; height:100%; min-height:0; overflow:auto; overscroll-behavior:contain;
+  container-type:inline-size; background:radial-gradient(ellipse at 86% -18%,var(--wash),transparent 65%), var(--bg);
+  color:var(--ink); font-size:14px; line-height:1.5; text-align:left; overflow-wrap:anywhere;
+  scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+}
+.bri .bri-content { max-width:1080px; margin:0 auto; padding:clamp(13px,3.5cqw,36px); }
+.bri .bri-content * { min-width:0; }
+.bri button { white-space:normal; overflow-wrap:anywhere; }
+.bri button:focus-visible, .bri input:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.bri .bri-kicker {
+  color:var(--sage); font:600 11px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase;
+}
+.bri .bri-hint,.bri .bri-empty { color:var(--bri-muted); font-size:13px; }
+.bri .bri-content > .bri-hint { margin:10px 0 16px; }
+.bri .bri-empty { background:var(--panel); border-radius:10px; padding:26px 18px; }
+.bri .bri-line, .bri .bri-navigation, .bri .bri-rowtags, .bri .bri-chips, .bri .bri-matches {
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px;
+}
+.bri .bri-line > :first-child { margin-right:auto; flex:1 1 150px; }
+.bri .bri-navigation { gap:3px; min-height:42px; }
+.bri .bri-status,.bri .bri-amount { font:12px/1.5 var(--mono); color:var(--bri-muted); }
+.bri .bri-status { flex:1; font-variant-numeric:tabular-nums; }
+.bri .bri-arrow { width:34px; height:34px; font-size:18px; }
+.bri .bri-search {
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; width:100%;
+  padding:10px 13px; font-size:14px; color:var(--ink); appearance:none;
+}
+.bri .bri-search::placeholder { color:var(--bri-muted); opacity:1; }
+.bri .bri-list { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+.bri .bri-stats {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 10px;
+}
+.bri .bri-stat {
+  background:var(--panel); border:1px solid var(--line); color:var(--bri-muted);
+  justify-content:space-between; padding:12px 16px; border-radius:12px; gap:8px; font-weight:550;
+}
+.bri .bri-stat b { font:500 23px/1.3 var(--mono); letter-spacing:-.06em; color:var(--ink); }
+.bri .bri-stat[aria-pressed=true] {
+  color:var(--accent); border-color:var(--accent); background:var(--tint);
+}
+.bri .bri-stat[aria-pressed=true] b { color:inherit; }
+.bri .bri-entry, .bri .bri-note {
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px 14px;
+}
+.bri .bri-entry .bri-line { gap:2px 10px; }
+.bri .bri-name { font-size:16px; line-height:1.35; font-weight:600; letter-spacing:-.015em; }
+.bri .bri-path {
+  display:block; color:var(--bri-muted); font:11.5px/1.55 var(--mono); margin-top:3px;
+}
+.bri .bri-open { color:var(--accent); font-size:13px; text-align:left; justify-content:flex-start; }
+.bri .bri-quote {
+  margin-top:12px; border-left:2px solid var(--sage); padding:7px 12px;
+  background:var(--bg); border-radius:0 6px 6px 0; font:13px/1.6 var(--mono); white-space:pre-wrap;
+}
+.bri .bri-quote mark { background:var(--tint); color:var(--accent); border-radius:4px; }
+.bri .bri-matches { margin-top:10px; }
+.bri .bri-matches .bri-open { padding:5px 8px; background:var(--soft); color:var(--sage); }
+.bri .bri-save { background:var(--accent); color:var(--bg); padding:8px 12px; font-weight:600; }
+.bri .bri-save:hover:not(:disabled) { background:var(--accent); color:var(--bg); filter:brightness(1.08); }
+.bri .bri-chip { color:var(--accent); background:var(--tint); font-size:13px; padding:6px 10px; }
+.bri .bri-chips { margin-bottom:14px; }
+.bri .bri-columns {
+  display:grid; grid-template-columns:minmax(205px,32%) minmax(0,1fr); gap:clamp(16px,3cqw,34px);
+  align-items:start;
+}
+.bri .bri-dictionary { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px; }
+.bri .bri-dictionary .bri-search { background:var(--bg); }
+.bri .bri-dictionary .bri-list { gap:4px; }
+.bri .bri-pick {
+  position:relative; display:flex; justify-content:space-between; gap:10px; width:100%; padding:7px 9px;
+  border:1px solid transparent; text-align:left; font-size:13px; overflow:hidden;
+}
+.bri .bri-pick::before {
+  position:absolute; content:""; width:var(--bri-share); inset:0 auto 0 0; border-radius:6px;
+  background:var(--soft); pointer-events:none;
+}
+.bri .bri-pick span { position:relative; }
+.bri .bri-pick .bri-amount { flex:none; }
+.bri .bri-pick[aria-pressed=true] { border-color:var(--accent); color:var(--accent); background:var(--tint); }
+.bri .bri-pick[aria-pressed=true]::before { display:none; }
+.bri .bri-pick[aria-pressed=true] .bri-amount { color:inherit; }
+.bri .bri-note { display:block; text-align:left; width:100%; }
+.bri .bri-note:hover:not(:disabled) { border-color:var(--outline); background:var(--hover); }
+.bri .bri-note .bri-name { display:flex; justify-content:space-between; gap:9px; }
+.bri .bri-note .bri-name::after { content:"↗"; color:var(--accent); font-size:14px; font-weight:400; }
+.bri .bri-rowtags { gap:5px 8px; margin-top:10px; }
+.bri .bri-badge {
+  padding:2px 6px; border-radius:5px; color:var(--bri-muted); background:var(--bg); font-size:12px;
+}
+.bri .bri-badge.bri-on { color:var(--accent); background:var(--tint); }
+@container (max-width:640px) {
+  .bri .bri-stat { flex-direction:column-reverse; padding:10px 3px; gap:2px; font-size:12px; }
+  .bri .bri-stat b { font-size:20px; }
+  .bri .bri-stats { gap:6px; }
+  .bri .bri-entry,.bri .bri-note { padding:12px; }
+  .bri .bri-columns { grid-template-columns:minmax(0,1fr); gap:7px; }
+  .bri .bri-dictionary { padding:10px; }
+  .bri .bri-dictionary .bri-list {
+    grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));
+    max-height:156px; overflow:auto; overscroll-behavior:contain;
+  }
+  .bri .bri-content > .bri-line .bri-kicker { flex-basis:100%; margin-bottom:4px; }
+  .bri .bri-pick { height:100%; }
+  .bri .bri-search { font-size:16px; }
+}

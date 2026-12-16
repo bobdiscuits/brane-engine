@@ -1,0 +1,104 @@
+#editing {
+  container-type: inline-size;
+}
+#editing .editPair {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+#editing .editPair.split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#editing #editor {
+  height: 100%;
+  min-height: 0;
+  caret-color: var(--accent);
+}
+#editing .split #editor,
+#editPreview {
+  padding: 26px clamp(16px, 3cqw, 34px) 44px;
+}
+#togglePreview[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+}
+#editPreview {
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--right);
+  font: var(--read-size, 18px) / 1.65 var(--serif);
+  color: var(--body-text, var(--ink));
+  overflow-wrap: anywhere;
+  overflow-anchor: none;
+}
+#editPreview :is(h1, h2, h3, strong) {
+  color: var(--ink);
+}
+#editPreview h1 {
+  font-size: 1.9em;
+  margin: 0 0 0.7em;
+}
+#editPreview h2 {
+  font-size: 1.4em;
+}
+#editPreview h3 {
+  font-size: 1.2em;
+}
+#editPreview blockquote {
+  margin: 1em 0;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-color: var(--sage);
+  font-size: 1em;
+}
+#editPreview table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+#editPreview [data-link] {
+  cursor: pointer;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#editPreview [data-link]:hover {
+  background: var(--tint);
+}
+#editPreview .missing {
+  color: var(--muted);
+  text-decoration-style: dashed;
+}
+@container (max-width:650px) {
+  #editing .editPair.split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #editPreview {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  #editing .split #editor,
+  #editPreview {
+    padding: 17px 21px 28px;
+  }
+  #editing .editbar {
+    padding: 8px;
+    gap: 4px;
+  }
+  #editing .editbar .label {
+    display: none;
+  }
+}
+@container (max-width:420px) {
+  #togglePreview span {
+    display: none;
+  }
+  #editing .editbar button {
+    padding: 7px;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,118 @@
+/* Marketplace is scoped to its own dialog. Removing its script restores the plain shell. */
+#appDock{display:flex;align-items:center;gap:1px;margin:8px -3px -3px}
+#appDock button{font-size:12px;padding:7px 6px;color:var(--muted)}
+#appDock button:hover,#appDock #openMarket .i{color:var(--accent)}
+#appDock #openMarket{margin-right:auto;color:var(--ink);font-weight:550}
+#dialog:has(#market){max-height:96dvh;max-width:98vw;width:min(1080px,94vw);height:min(780px,92dvh);overflow:hidden;padding:0;border-radius:17px}
+#dialog:has(#market) .dialoghead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#dialog:has(#market) .dialoghead button{display:none}
+#dialog:has(#market) #dialogBody{height:100%;max-height:none;overflow:hidden}
+#dialog:has(#market)::backdrop{background:#060d16a8;backdrop-filter:blur(4px)}
+#market{height:100%;display:flex;flex-direction:column;overflow:hidden;line-height:1.45}
+#market :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#market button:focus-visible{box-shadow:0 0 0 1px var(--bg)}
+#market .mx-head{display:flex;align-items:center;flex:none;gap:10px;border-bottom:1px solid var(--line);min-height:60px;padding:10px 17px}
+.mx-head>svg.i{color:var(--accent);width:22px;height:22px}
+.mx-head strong{font-size:19px;letter-spacing:-.5px}
+.mx-head .mx-offline{display:flex;align-items:center;gap:7px;padding-right:10px;white-space:nowrap}
+.mx-offline .i{color:var(--accent)}
+.mx-message{color:var(--ink);background:var(--tint);font-size:13px;padding:9px 20px;border-bottom:1px solid var(--outline);overflow-wrap:anywhere}
+.mx-layout{display:grid;grid-template-columns:206px minmax(0,1fr);flex:1;min-height:0}
+.mx-side,.mx-main,.mx-sheet,#appPane{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mx-side{background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:16px}
+.mx-profile>label,.mx-profile>div{display:flex;align-items:center;gap:5px}
+.mx-profile>label{font-size:10px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 6px 6px}
+.mx-profile select{width:100%;cursor:pointer;font-weight:600;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px;text-overflow:ellipsis}
+.mx-tabs,.mx-extras{display:grid;gap:4px}
+.mx-side button{padding:10px;justify-content:flex-start;color:var(--muted);font-weight:500;font-size:13px;gap:11px}
+.mx-side button[aria-pressed=true]{background:var(--tint);color:var(--accent);font-weight:650}
+.mx-side button .i{color:currentColor}
+.mx-extras{padding-top:14px;border-top:1px solid var(--line)}
+.mx-private{padding:9px 9px 0;color:var(--muted);font-size:12px}
+.mx-private b{padding-left:8px;font-weight:600}
+.mx-private p{margin:8px 0 0;line-height:1.5}
+.mx-main{padding:24px 28px 32px}
+.mx-filter,.mx-filter label,.mx-controls,.mx-actions{display:flex;align-items:center;gap:9px}
+.mx-filter small{padding-left:6px;font-variant-numeric:tabular-nums}
+.mx-filter label{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--muted);flex:1;min-width:0}
+.mx-filter input{height:40px;flex:1;color:var(--ink)}
+.mx-now{margin:17px 1px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.mx-now b{color:var(--ink);font-weight:600}
+.mx-now span{margin-left:12px;font-size:12px}
+#marketCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mx-card{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 57%,var(--bg));overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.mx-card:hover{border-color:var(--outline)}
+.mx-card .mx-summary{padding:0;align-items:flex-start;justify-content:flex-start;text-align:left;flex-direction:column;white-space:normal;width:100%;flex:1;gap:0;color:var(--ink)}
+.mx-card .mx-summary:hover{background:transparent;color:var(--ink)}
+.mx-cover{width:100%;height:90px;display:grid;place-items:center;overflow:hidden;color:var(--mx-fg);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--mx-fg) 14%,transparent),transparent 80%),radial-gradient(circle,#ffffff11 1px,transparent 1.2px) 0 0/13px 13px,var(--mx-base)}
+.mx-cover svg{width:100%;height:100%;max-height:90px}
+.mx-tag,.mx-saved{--mx-base:#0c3032;--mx-fg:#73ecd0}
+.mx-board{--mx-base:#211e42;--mx-fg:#cab1ff}
+.mx-network{--mx-base:#282329;--mx-fg:#ffc093}
+.mx-sound{--mx-base:#132645;--mx-fg:#89c8fc}
+.mx-name,.mx-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%;padding:0 18px}
+.mx-name{margin-top:14px;font-weight:650;font-size:18px;letter-spacing:-.35px;-webkit-line-clamp:2}
+.mx-desc{color:var(--muted);font-size:13px;line-height:1.5;margin-top:5px;-webkit-line-clamp:3}
+.mx-controls{padding:13px 13px 13px 10px;gap:5px}
+.mx-controls button,.mx-actions button{color:var(--muted);font-size:13px;font-weight:550}
+.mx-controls button[data-mx=activate],.mx-actions button:not(.primary){background:var(--tint);color:var(--accent);padding:7px 13px;border:1px solid transparent}
+.mx-controls button[data-mx=activate]:hover,.mx-actions button:not(.primary):hover{border-color:var(--outline)}
+.mx-controls button[data-mx=disable]{color:var(--accent);gap:3px}
+.mx-controls button[data-mx=disable] .i{width:14px}
+#market button.primary{color:var(--bg);background:var(--accent)}
+.mx-none{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.mx-none strong{font-size:19px;color:var(--ink)}
+.mx-none button{color:var(--accent)}
+.mx-sheet{padding:32px 18px;flex:1}
+.mx-box{max-width:570px;margin:auto;overflow-wrap:anywhere}
+.mx-box h2{font-size:25px;letter-spacing:-.7px;margin:20px 0 10px;line-height:1.2}
+.mx-box p{color:var(--muted);line-height:1.6}
+.mx-box .mx-cover{border-radius:12px;height:134px}
+.mx-box dl{display:grid;grid-template-columns:124px minmax(0,1fr);padding:18px 0;gap:14px;border-block:1px solid var(--line)}
+.mx-box dd{margin:0}
+.mx-box dt{color:var(--muted)}
+.mx-actions{margin-top:20px;flex-wrap:wrap}
+.mx-box form{padding-top:16px;border-top:1px solid var(--line);margin:22px 0}
+.mx-box label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;margin-bottom:14px}
+.mx-box input{background:var(--panel);border:1px solid var(--line);border-radius:9px;width:100%;padding:12px;font-weight:400;font-size:15px}
+.mx-box input[type=file]::file-selector-button{padding:6px 10px;cursor:pointer}
+.mx-box [data-mx=confirm],.mx-box [data-mx=confirmDrop]{color:var(--ink)!important}
+#appPane{flex:1;isolation:isolate}
+.mx-loading{padding:26px;color:var(--muted)}
+@media (max-width:930px){
+ .mx-layout{grid-template-columns:177px minmax(0,1fr)}
+ .mx-main{padding:18px}
+ #marketCards{gap:11px}
+ .mx-controls button{font-size:12px;gap:3px;padding:7px}
+ .mx-controls{gap:2px;padding-inline:7px}
+ .mx-side{padding:14px 10px}
+ .mx-private{display:none}
+}
+@media (max-width:795px), (max-height:510px){
+ .mx-layout{display:flex;flex-direction:column}
+ .mx-side{display:grid;grid-template-columns:minmax(0,1fr) auto;flex:none;border:none;border-bottom:1px solid var(--line);gap:7px;padding:11px 12px 7px}
+ .mx-side>.grow,.mx-private,.mx-profile>label,.mx-now span{display:none}
+ .mx-tabs{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:0}
+ .mx-tabs button{flex:1;padding:8px 4px;justify-content:center;gap:5px}
+ .mx-extras{grid-row:1;grid-column:2;display:flex;border:0;padding:0}
+ .mx-main{padding:13px}
+ .mx-profile>div{gap:1px}
+ .mx-now{margin:11px 2px}
+ #dialog:has(#market){height:96dvh;width:97vw}
+}
+@media(max-width:610px){
+ #marketCards{grid-template-columns:1fr}
+ #market .mx-head{min-height:50px;padding:7px 10px}
+ #market .mx-head .mx-offline,.mx-tabs .i,.mx-extras .i{display:none}
+ .mx-side button{padding:8px 5px;font-size:12px}
+ .mx-tabs button{flex:auto}
+ .mx-side{gap:6px;padding:8px 9px 6px}
+ .mx-profile select{font-size:13px;padding:8px 4px}
+ .mx-cover{height:74px}
+ .mx-cover svg{max-height:74px}
+ .mx-box dl{grid-template-columns:95px minmax(0,1fr)}
+ .mx-filter input{height:35px}
+}
+@media(max-height:510px){.mx-layout{overflow:auto}.mx-main{flex:none;overflow:visible}.mx-layout .mx-side{overflow:visible}.mx-filter{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){#dialog:has(#market){animation:none}}
+@media(forced-colors:active){.mx-side button[aria-pressed=true]{outline:2px solid Highlight}.mx-card{border:1px solid ButtonText}}

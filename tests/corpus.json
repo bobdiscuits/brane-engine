@@ -1,0 +1,718 @@
+{
+  "A2": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "---\naliases: [RootHub]\n---\nHarbor map for \"night watch\" crews.\nTrack [[Lumen]], [[Flare]], [[Ember]], [[dock]], [[beacon]], and [[guide]].\nCheck [[bay/bay/dock]] and [outer dock](bay/dock.md).\n#harbor #night"
+      },
+      {
+        "path": "bay/guide.md",
+        "text": "---\naliases: [Pilot]\n---\nLocal bay orders keep [[dock]] and [[beacon]] pinned here.\nRoot wiki [[bay/dock]] differs from local [inner dock](bay/dock.md).\nAlso watch [[Lumen]] and [near dock](dock.md).\n#harbor-outer #signal"
+      },
+      {
+        "path": "bay/dock.md",
+        "text": "---\naliases: [Slip]\n---\nOuter stone dock by the breakwater.\nCheck [deep lamp](bay/lantern.md) and [[bay/bay/lantern]].\n```txt\n[[Lumen]] #draft\n```\n#harbor-outer #night"
+      },
+      {
+        "path": "bay/beacon.md",
+        "text": "---\naliases: [Lumen, Flare]\n---\nNorth tower signal lamp on the cliff.\nLinked to [[dock]] and [[Pilot]].\n#signal #signal-north"
+      },
+      {
+        "path": "bay/bay/dock.md",
+        "text": "---\r\naliases: [Basin]\r\n---\r\nInner timber dock inside the cove.\r\nCalls local [[lantern]] and [lamp](lantern.md).\r\nSays \"calm water\" on log.\r\n#harbor-deep #night"
+      },
+      {
+        "path": "bay/bay/lantern.md",
+        "text": "---\naliases: [Lumen, Ember]\n---\nDeep cove brass lantern in shelter.\nLocal [[dock]] overrides outer dock, plus [[RootHub]].\n#signal-south #harbor-deep"
+      }
+    ],
+    "edits": [
+      {
+        "path": "bay/bay/lantern.md",
+        "text": "---\naliases: [Ember, Beacon]\n---\nDeep cove brass lantern dimmed for shift one.\nLocal [[dock]] overrides outer dock, plus [[RootHub]].\n#signal-south #harbor-deep"
+      },
+      {
+        "path": "bay/beacon.md",
+        "text": "---\naliases: [Flare, Spark]\n---\nNorth tower signal lamp resting on shift two.\nLinked to [[dock]] and [[Pilot]].\n#signal #signal-north"
+      },
+      {
+        "path": "bay/bay/lantern.md",
+        "text": "---\naliases: [Ember, Lumen, Beacon]\n---\nDeep cove brass lantern lit for shift three.\nLocal [[dock]] overrides outer dock, plus [[RootHub]].\n#signal-south #harbor-deep"
+      },
+      {
+        "path": "bay/beacon.md",
+        "text": "---\naliases: [Flare, Lumen]\n---\nNorth tower signal lamp relit on shift four.\nLinked to [[dock]] and [[Pilot]].\n#signal #signal-north"
+      },
+      {
+        "path": "bay/dock.md",
+        "text": "---\naliases: [Slip, Quay]\n---\nOuter stone dock rebuilt for \"calm tide\" mooring.\nCheck [deep lamp](bay/lantern.md) and [[bay/bay/lantern]].\n```txt\n[[Lumen]] #draft\n```\n#harbor-outer #mooring"
+      }
+    ],
+    "queries": [
+      "lumen",
+      "#sig",
+      "path:bay/bay/",
+      "path:bay/ #harb",
+      "path:bay/bay/ ember",
+      "#moor quay"
+    ]
+  },
+  "A4": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "---\naliases: [Home, RootGate]\n---\nMain log notes \"quiet\" drift across #solar paths.\nSee [[Amber]], [[Sun#ray/north]], and [[node]].\nMarkdown check: [Beacon](beacon.md#top/west).\n```\n[[onlyroot]] #phantom\n```\n"
+      },
+      {
+        "path": "beacon.md",
+        "text": "---\r\naliases: [Amber, Sun]\r\n---\r\nTower watch keeps #solar and #harbor lanterns lit.\r\nSignal \"clear\" for [Home](index.md) and [[RootGate]].\r\n"
+      },
+      {
+        "path": "deck/hub.md",
+        "text": "Hub switch board #deck #route.\nWiki: [[deck/node.md#sec/one]]\nMarkdown: [Node](deck/node.md#sec/one)\nLocal base: [[onlyroot]]\n"
+      },
+      {
+        "path": "deck/node.md",
+        "text": "---\naliases: [UpperNode]\n---\nUpper deck node holds #solstice glass and quartz.\nNote says \"upper\" root target for [[hub]].\n"
+      },
+      {
+        "path": "deck/onlyroot.md",
+        "text": "Root-only berth in deck #moor #river.\nLocal basename [[node]] picks upper deck.\nBasename md [Tower](beacon.md#top/east) finds root beacon.\n"
+      },
+      {
+        "path": "deck/deck/node.md",
+        "text": "---\naliases: [LowerNode]\n---\nLower nested node tracks #river silt and cedar.\nNote says \"lower\" local target for [Hub](deck/hub.md).\n"
+      },
+      {
+        "path": "deck/deck/onlylocal.md",
+        "text": "Local-only locker below deck #rivet #cedar.\nLinks to [[LowerNode]] and [[UpperNode#bay/two]].\n"
+      }
+    ],
+    "edits": [
+      {
+        "path": "deck/hub.md",
+        "text": "Hub switch board #deck #route.\nWiki: [[deck/onlylocal.md#sec/two]]\nMarkdown: [Node](deck/onlylocal.md#sec/two)\nLocal base: [[onlyroot]]\n"
+      },
+      {
+        "path": "deck/hub.md",
+        "text": "Hub switch board #deck #route.\nWiki: [[deck/onlyroot.md#sec/three]]\nMarkdown: [Node](deck/onlyroot.md#sec/three)\nLocal base: [[node]]\n"
+      },
+      {
+        "path": "deck/hub.md",
+        "text": "Hub switch board #deck #signal.\r\nWiki: [[deck/node.md#sec/four]]\r\nMarkdown: [Node](deck/node.md#sec/four)\r\nAlias hop: [[Lantern]]\r\n"
+      },
+      {
+        "path": "deck/onlyroot.md",
+        "text": "---\naliases: [Amber, Lantern]\n---\nRoot-only berth in deck #harbor #moor.\nLocal basename [[node]] picks upper deck.\nLabel \"amber\" now collides with [Tower](beacon.md#top/east).\n"
+      },
+      {
+        "path": "beacon.md",
+        "text": "---\r\naliases: [Sun, Crest]\r\n---\r\nTower watch keeps #solstice and #harbor lanterns lit.\r\nSignal \"steady\" for [Home](index.md) and [[Crest]].\r\n"
+      }
+    ],
+    "queries": [
+      "quartz",
+      "#sol",
+      "path:deck/deck",
+      "path:deck #riv cedar",
+      "#harbor lantern",
+      "#phantom"
+    ]
+  },
+  "A5": {
+    "files": [
+      {
+        "path": "core.md",
+        "text": "---\naliases: [Beacon, Sol]\n---\n# Core Hub\nCentral \"amber\" relay for [[bay/lamp]] and [[Trench]].\n```text\n[[alpha]] #decoy\n```\nTags: #hub #signal"
+      },
+      {
+        "path": "alpha.md",
+        "text": "---\r\naliases: [North]\r\n---\r\nWatch \"amber\" pulse via [[core]], [[Beacon]], and [core](core.md).\r\nAmbiguous refs: [[lamp]] and [[Glow]].\r\nTags: #signal #relay"
+      },
+      {
+        "path": "bay/delta.md",
+        "text": "---\naliases: [Pier]\n---\nDock log one.\nDock log two.\nRelay \"amber\" via [[core]], [[Sol]], and [root](core.md).\nCheck [[bay/lamp]], [deep](bay/lamp.md), and [[lamp]].\nTags: #relay #coastal"
+      },
+      {
+        "path": "bay/echo.md",
+        "text": "# Echo Cove\nShore note for [delta](delta.md).\nCalm tide meets [[core]] and [[core]].\nTags: #coastal #chime"
+      },
+      {
+        "path": "cedar.md",
+        "text": "# Cedar Ridge\nPass \"amber\" to [[alpha]] and [[North]].\nRepeat via [[bay/delta]], [delta](bay/delta.md), and [[echo]].\nTags: #ridge #relay"
+      },
+      {
+        "path": "bay/lamp.md",
+        "text": "---\naliases: [Glow, Harbor]\n---\n# Bay Lamp\nShine to [[alpha]], [[North]], [[echo]], and [echo](echo.md).\nTags: #lantern #coastal"
+      },
+      {
+        "path": "bay/bay/lamp.md",
+        "text": "---\naliases: [Glow, Trench]\n---\n# Deep Lamp\nSignal [[bay/delta]], [[delta]], and [[Harbor]].\nTags: #lantern #deep"
+      }
+    ],
+    "edits": [
+      {
+        "path": "alpha.md",
+        "text": "---\r\naliases: [North]\r\n---\r\nShift line one.\r\nShift line two.\r\nWatch \"amber\" pulse via [[core]], [[Beacon]], and [core](core.md).\r\nAmbiguous refs: [[lamp]] and [[Glow]].\r\nTags: #signal #relay"
+      },
+      {
+        "path": "bay/echo.md",
+        "text": "# Echo Cove\nShore note for [delta](delta.md).\n> Calm \"tide\" meets [[core]] and [[core]].\nTags: #coastal #chime"
+      },
+      {
+        "path": "bay/bay/lamp.md",
+        "text": "---\naliases: [Trench]\n---\n# Deep Lamp\nLower shelf note.\nSignal [[bay/delta]], [[delta]], and [[Harbor]].\nDirect to [[core]] and [[Beacon]].\nTags: #lantern #deep"
+      },
+      {
+        "path": "bay/delta.md",
+        "text": "---\naliases: [Pier, Sol]\n---\nRelay \"amber\" via [[core]], [[Sol]], and [root](core.md).\nCheck [[bay/lamp]], [deep](bay/lamp.md), and [[lamp]].\nTags: #relay #coastal"
+      },
+      {
+        "path": "bay/echo.md",
+        "text": "# Echo Cove\nShore note for [delta](delta.md).\nCalm tide meets [[core]] and [core](core.md).\nTags: #coastal #chime"
+      }
+    ],
+    "queries": [
+      "amber",
+      "#rel",
+      "path:bay/ #coast",
+      "path:bay/bay/ signal",
+      "path:bay/echo tide",
+      "#decoy"
+    ]
+  },
+  "A6": {
+    "files": [
+      {
+        "path": "hub/focus.md",
+        "text": "---\r\naliases: [\"Mirror\", Prism]\r\n---\r\n#hub #self\r\nSelf loop via [[focus]], [[hub/focus]], [[Mirror]], and [loop](focus.md)."
+      },
+      {
+        "path": "ops/alpha.md",
+        "text": "---\naliases: [Spark, Ember]\n---\n#ops #race\nAlpha holds Spark and Ember. Links [beta](beta.md) and [[ops/beta]]."
+      },
+      {
+        "path": "ops/beta.md",
+        "text": "---\naliases: [Spark, Flare]\n---\n#ops #race\nBeta holds Spark and Flare. Local [[alpha]] beats global ambiguity."
+      },
+      {
+        "path": "ops/gamma.md",
+        "text": "---\naliases: [Ember, Flare]\n---\n#ops #race\nGamma holds Ember and Flare."
+      },
+      {
+        "path": "hub/ops/alpha.md",
+        "text": "---\naliases: [Shadow]\n---\n#hub #nested\nNested alpha under hub. Mentions [[gamma]] and code:\n```txt\n[[focus]] #ignored\n```"
+      },
+      {
+        "path": "vault/island.md",
+        "text": "#isolated #quiet\nQuiet stone bench by a dry pond. No links in or out."
+      }
+    ],
+    "edits": [
+      {
+        "path": "hub/focus.md",
+        "text": "---\r\naliases: [\"Relay\"]\r\n---\r\n#hub #retarget\r\nDropped self links. Unresolved [[Ghost]], [void](void.md), [[alpha]]. Repeated [[Spark]], [[Spark]], [[Ember]], [[Flare]], [[ops/alpha]], [local](ops/alpha.md), [local](ops/alpha.md)."
+      },
+      {
+        "path": "ops/alpha.md",
+        "text": "---\naliases: [Ember, Cinder]\n---\n#ops #race\nAlpha drops Spark for Cinder. Keeps [beta](beta.md)."
+      },
+      {
+        "path": "ops/beta.md",
+        "text": "---\naliases: [Spark, Pulse]\n---\n#ops #race\nBeta drops Flare for Pulse. Local [[alpha]] still resolves."
+      },
+      {
+        "path": "ops/gamma.md",
+        "text": "---\naliases: [Flare, Spark]\n---\n#ops #race\nGamma drops Ember and claims Spark, racing Beta."
+      },
+      {
+        "path": "hub/focus.md",
+        "text": "---\r\naliases: [\"Relay\"]\r\n---\r\n#hub #final\r\nRepeated [[Ember]], [[Ember]], [[Cinder]], [[Spark]], [[Pulse]], [[Shadow]], and [missing](none.md).\r\n```txt\r\n\"quoted\" [[Ghost]]\r\n```"
+      }
+    ],
+    "queries": [
+      "spark",
+      "#ops",
+      "path:hub/ alpha",
+      "#iso path:vault/",
+      "path:ops/ #race ember",
+      "stone bench"
+    ]
+  },
+  "A7": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "---\naliases: [Hub, Twin]\n---\nRoot map for [[Twin]] and [[Beacon]].\nCheck [[notes/sub/prism]] and [Sigma](notes/sigma.md).\nCase note: \"Signal\" differs from \"signal\".\n#beacon/north #hub"
+      },
+      {
+        "path": "notes/sigma.md",
+        "text": "---\naliases: [Beacon, Pharos]\n---\nGreek words: ΣΟΦΟΣ, σοφος, and ΦΑΡΟΣ beside φαρος.\nLocal link [Dotted](dotted.md) and basename [[prism]].\n```txt\n\"SigmaKey\" != \"sigmakey\"\n```\n#sigil/arc #beacon"
+      },
+      {
+        "path": "notes/dotted.md",
+        "text": "---\naliases: [Twin, Glimmer]\n---\nDotted capital: İmge, İnci, and dotless ılgın.\nCompare CaseFold with casefold and \"İmge\".\nSee [[notes/sigma]] and [Prism](sub/prism.md).\n#sigil/dot #draft"
+      },
+      {
+        "path": "notes/sub/prism.md",
+        "text": "---\naliases: [Lens]\n---\nSubfolder prism with [Parent](../dotted.md) and [[vault/echo]].\nBody keeps ExactCase and \"ΚΟΣΜΟΣ\" beside \"κοσμος\".\n#beacon/south"
+      },
+      {
+        "path": "vault/prism.md",
+        "text": "---\naliases: [Shard, Lens]\n---\nVault prism shares alias Lens with sub prism.\nCheck [[Lens]] and [Echo](echo.md).\nBody tags: #vault/core #beacon/north"
+      },
+      {
+        "path": "vault/echo.md",
+        "text": "---\r\naliases: [Echo]\r\n---\r\nLocal basename [[prism]] resolves here.\r\nQualified [[notes/sub/prism]] resolves from root.\r\nNote: \"İnci\" and ΣΙΓΜΑ in fence:\r\n```txt\r\nCaseMark: \"ECHO\"\r\n```\r\n#vault/log #sigil"
+      }
+    ],
+    "edits": [
+      {
+        "path": "notes/dotted.md",
+        "text": "---\naliases: [Glimmer, Lantern]\n---\nUpdated dotted text: İMGE, İnci, and ılgın.\nRemoved duplicate Twin alias for clean resolution.\nSee [[notes/sigma]] and [Prism](sub/prism.md).\n#sigil/dot #active"
+      },
+      {
+        "path": "vault/prism.md",
+        "text": "---\naliases: [Shard]\n---\nVault prism dropped alias Lens so [[Lens]] now resolves.\nFollow [Echo](echo.md) and [[Glimmer]].\nBody tags: #vault/core #beacon/east"
+      },
+      {
+        "path": "notes/sigma.md",
+        "text": "---\naliases: [Beacon, Pharos, Echo]\n---\nGreek update: ΦΑΡΟΣ, φαροσ, and ΣΟΦΟΣ.\nAdded duplicate Echo alias and kept [Dotted](dotted.md).\n```txt\n\"SigmaKey\" == \"SigmaKey\"\n```\n#sigil/arc #beacon/south"
+      },
+      {
+        "path": "index.md",
+        "text": "---\naliases: [Hub, Twin]\n---\nRoot map now links [[Twin]], [[Lens]], and [[Echo]].\nCase shift: \"SIGNAL\" differs from \"signal\".\nCheck [[notes/sub/prism]] and [Sigma](notes/sigma.md).\n#beacon/west #hub"
+      },
+      {
+        "path": "vault/echo.md",
+        "text": "---\r\naliases: [Resonance]\r\n---\r\nRenamed alias so Echo resolves to sigma.\r\nLocal [[prism]] stays local; [[notes/sub/prism]] stays root.\r\nUnicode check: İkiz and κόσμος.\r\n```txt\r\nCaseMark: \"EchoFinal\"\r\n```\r\n#vault/log #sigil/end"
+      }
+    ],
+    "queries": [
+      "#beacon",
+      "path:notes/ φαρος",
+      "path:notes/sub/ κοσμος",
+      "imge",
+      "#sigil/ path:notes/",
+      "casemark"
+    ]
+  },
+  "B3": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "# Intro\nMain index for the harbor map #harbor.\nAmbiguous [[lamp]] and alias clash [[reed]].\nWiki [[west/lamp#Glow]] and root [west](/west/lamp.md#glow).\nAlt [[east/note.md]] and [hub](east/hub.md).\nChecks [[Amber]] near \"cold mist\" pier."
+      },
+      {
+        "path": "east/hub.md",
+        "text": "# East Hub\r\nLocal override [[lamp]] and [[reed]] stay in east.\r\nQualified wiki [[west/lamp]] prefers root.\r\nMarkdown [nested](west/lamp.md#dim) prefers local.\r\nRoot wiki [[/west/moss]] and [home](/index.md#intro).\r\nAlt link [double](note.md.md) #cove."
+      },
+      {
+        "path": "east/lamp.md",
+        "text": "---\naliases: [EastGlow]\n---\n# Glow\nEast pier lamp in fog #lantern.\nLinks to [reed](reed.md) and [[/index#Intro]].\n```txt\n[[west/lamp]] is quoted \"sample\" text\n```"
+      },
+      {
+        "path": "east/reed.md",
+        "text": "# Reed\nTall marsh reed by the eastern wharf #cove.\nSees [[EastGlow]] and local [[note.md]].\nParent link [index](../index.md#intro)."
+      },
+      {
+        "path": "east/note.md.md",
+        "text": "# Double Suffix\nAlternate note with extra suffix #archive.\nCheck [[hub]] locally and [lamp](lamp.md#glow).\nSign reads \"twin dot\" on dock."
+      },
+      {
+        "path": "west/lamp.md",
+        "text": "---\naliases: [WestBeam]\n---\n# Glow\nWest cliff lamp above quiet tide #tide.\nLinks to local [[moss]] and root [top](/index.md)."
+      },
+      {
+        "path": "west/moss.md",
+        "text": "---\naliases: [reed, Amber]\n---\n# Moss\nGreen stone moss by the west cove #tide.\nLinks to local [[lamp#Glow]] and [[WestBeam]]."
+      },
+      {
+        "path": "east/west/lamp.md",
+        "text": "---\naliases: [hub.md, DimLamp]\n---\n# Dim\nNested basin lamp under east west #tide.\nLinks to [up](../hub.md) and [[/east/lamp]]."
+      }
+    ],
+    "edits": [
+      {
+        "path": "west/moss.md",
+        "text": "---\naliases: [Amber, Beacon]\n---\n# Moss\nDry stone moss by the west cove #tide #signal.\nLinks to local [[lamp#Glow]] and [[/east/reed]]."
+      },
+      {
+        "path": "east/hub.md",
+        "text": "# East Hub\r\nLocal [[lamp]] overrides global matches.\r\nRoot wiki [[west/lamp#Glow]] beats nested.\r\nLocal [nested](west/lamp.md#dim) and [[Beacon]].\r\nAlt [[note.md]] noted \"clear bell\" #harbor."
+      },
+      {
+        "path": "east/lamp.md",
+        "text": "---\naliases: [EastGlow, Lantern]\n---\n# Glow\nBright east pier lamp in mist #harbor.\nLinks to [reed](reed.md) and [[/west/lamp]].\n```txt\ncode note \"no link\" [[reed]]\n```"
+      },
+      {
+        "path": "east/west/lamp.md",
+        "text": "---\naliases: [Amber, DimLamp]\n---\n# Dim\nDim basin lamp in east west fog #cove.\nLinks to [up](../hub.md) and [[Lantern]]."
+      },
+      {
+        "path": "east/note.md.md",
+        "text": "---\r\naliases: [DoubleDot]\r\n---\r\n# Double Suffix\r\nExtra suffix note.md file #archive/odd.\r\nLinks to [west](../west/lamp.md#glow) and [[/index#Intro]].\r\nLabel \"double dot\" logged."
+      }
+    ],
+    "queries": [
+      "#harb",
+      "path:east/ lamp",
+      "path:west/ #tide",
+      "beacon",
+      "path:east/west/ dim",
+      "#arch note.md"
+    ]
+  },
+  "B4": {
+    "files": [
+      {
+        "path": "zed/hub.md",
+        "text": "---\naliases: [ZedGate, Loom]\n---\nBody notes arc/sub/key.md and path:arc/log.md for audit.\nTag #orbital and #orb-2 sit near \"kex:v2\", kex-9, and a:b-c.\nNear miss #corb and kfx fail, while [[arc/sub/key]] and [[Lumen]] link out.\n```txt\narc/sub/log.md :: \"kex:v2\" zot\n```"
+      },
+      {
+        "path": "arc_0.md",
+        "text": "---\naliases: [ArcBase]\n---\nNote #orb_x and near miss #or with KEX and qix.\nQuotes \"kex-v2\" and kex:v2 unquoted sit by kex_9.\nText mentions arc/log.md and path:arc/sub beside [main](arc.md) and [[ArcTop]]."
+      },
+      {
+        "path": "arc/sub/log.md",
+        "text": "---\r\naliases: [SubLog, Lumen]\r\n---\r\nUpper #ORB and #pine sit with \"kex:v2\" and zot.\r\nSplit ve\r\nx misses, while qix.1 and [key](key.md) stay local.\r\nSee [[arc/log]] for root log."
+      },
+      {
+        "path": "arc.md",
+        "text": "---\naliases: [ArcTop, Vex]\n---\nTag #orb and #ping pair with skexy, kex/0, and \"kex:v2\".\nAmbiguous [[log]] stays unresolved, while [sub](arc/log.md) and [[ArcBase]] work.\nPath note: arc/sub/key.md is two folders down."
+      },
+      {
+        "path": "arc/log.md",
+        "text": "---\naliases: [RootLog, DupTag]\n---\nEntry #orbit and #pin mark kex;v2 and ke-x near misses.\nChunk qix:0 and zot-1 link to [sub](sub/log.md) and [[arc/sub/key]].\nBody mentions arc-0.md and arc_0.md."
+      },
+      {
+        "path": "arc-0.md",
+        "text": "---\naliases: [ArcDash, DupTag]\n---\nLead #orb-1 and miss #pi hold \"kex:v2\" plus vex and qix.\nLinks [[arc]] and [[DupTag]] test root vs alias clash.\n```\nkex-9 | qix.1 | a:b/c\n```"
+      },
+      {
+        "path": "arc/sub/key.md",
+        "text": "---\r\naliases: [SubKey]\r\n---\r\nDeep #orb/deep and #pin-3 match \"KEX:V2\" and qix.1.\r\nLocal [[log]] and [local](log.md) hit sub, while [[arc/log]] hits root.\r\nChunk kex-9 ends with zot."
+      }
+    ],
+    "edits": [
+      {
+        "path": "arc/log.md",
+        "text": "---\r\naliases: [RootLog, DupTag]\r\n---\r\nRevised #orbit and #pin now hold \"kex:v2\", kex-9, and qix.1.\r\nLink [sub](sub/log.md) and [[arc/sub/key]] remain active.\r\nBody notes arc/sub/key.md and zot-2."
+      },
+      {
+        "path": "arc-0.md",
+        "text": "---\naliases: [ArcDash]\n---\nNow #or-1 misses orb, while #pin-0 joins pin with \"kex:v3\".\nLinks [[arc]] and [[DupTag]] resolve cleanly.\n```\nkex-9 | qix-1 | a:b/c\n```"
+      },
+      {
+        "path": "zed/hub.md",
+        "text": "---\naliases: [ZedGate, Loom]\n---\nAudit still cites path:arc/sub/key.md and arc/log.md in prose.\nTag #orb/root and #pine-4 pair with \"kex:v2\", kex_9, and qix.1.\nMiss a:b-c stays, while [[arc/sub/key]] and [[Lumen]] hold."
+      },
+      {
+        "path": "arc_0.md",
+        "text": "---\naliases: [ArcBase]\n---\nUpdated #orb_x and #pin/edge now include \"kex:v2\", kex-9, and qix.1.\nBody still cites arc/log.md and path:arc/sub beside [main](arc.md)."
+      },
+      {
+        "path": "arc/log.md",
+        "text": "---\naliases: [RootLog, DupTag]\n---\nFinal #orb and #pin drop quotes to \"kex.v2\" with kex-9.\nLocal [sub](sub/log.md) and [[arc/sub/key]] stay live.\n```txt\narc/sub/log.md | a:b/c | zot\n```"
+      }
+    ],
+    "queries": [
+      "path:arc #orb kex",
+      "path:arc/ \"kex:v2\"",
+      "#pin qix.1",
+      "arc/sub/key.md",
+      "kex-9",
+      "a:b/c"
+    ]
+  },
+  "B5": {
+    "files": [
+      {
+        "path": "atlas.md",
+        "text": "Atlas log for the \"outer\" watch.\nCheck [[Amber]] and [[Quartz]] for bearings.\nLocal mark is [[pin]] or [local pin](pin.md). #route/main\n\n```\nLiteral draft: [[Quartz]] and #ghost stay plain.\n```"
+      },
+      {
+        "path": "pin.md",
+        "text": "---\naliases: [RootPin]\n---\nRoot marker called \"harbor\" post.\nSee [atlas](atlas.md) and [[notes/pin]] for the inner watch. #dock/root #signal/low"
+      },
+      {
+        "path": "notes/ember.md",
+        "text": "---\naliases: [Amber]\n---\nWarm lantern near the \"east\" ridge.\nLocal shadow [[pin]] and root path [[notes/pin]] hit the folder pin.\nMarkdown [nested pin](notes/pin.md) goes deeper; see [frost](frost.md). #beacon/warm\n\n```\nDraft line: [fake](pin.md)\n```"
+      },
+      {
+        "path": "notes/frost.md",
+        "text": "---\r\naliases: [Quartz]\r\n---\r\nCold stone on the \"west\" ledge.\r\nCheck [ember](ember.md) and [root pin](../pin.md), plus [[atlas]]. #beacon/cold"
+      },
+      {
+        "path": "notes/prism.md",
+        "text": "---\naliases: [Amber, Quartz]\n---\nSplit glass with \"dual\" facets.\nLinks to [folder pin](pin.md) and [[RootPin]]. #signal/dual"
+      },
+      {
+        "path": "notes/pin.md",
+        "text": "---\naliases: [MidPin]\n---\nMiddle marker by the \"canal\" wall.\nGo down via [nested](notes/pin.md), up via [root](../pin.md), or [[ember]]. #dock/mid"
+      },
+      {
+        "path": "notes/notes/pin.md",
+        "text": "---\naliases: [DeepPin]\n---\nDeep Lantern vault under the \"arch\" beam.\nStep back to [parent pin](../pin.md), or jump to [[frost]] and [[notes/ember]]. #dock/deep"
+      }
+    ],
+    "edits": [
+      {
+        "path": "notes/prism.md",
+        "text": "---\naliases: [Quartz]\n---\nSingle \"west\" facet remains active.\nLinks to [folder pin](pin.md) and [[RootPin]]. #signal/west"
+      },
+      {
+        "path": "notes/prism.md",
+        "text": "---\r\naliases: [Amber]\r\n---\r\nShifted \"east\" facet now holds the beam.\r\nLinks to [frost](frost.md) and [[MidPin]]. #signal/east"
+      },
+      {
+        "path": "notes/ember.md",
+        "text": "---\naliases: [Amber]\n---\nBright lantern on the \"upper\" ridge.\nShadow [[pin]] and root [[notes/pin]] still match here.\nUse [nested pin](notes/pin.md) or [root pin](../pin.md). #beacon/ember\n\n```\nCode note: [[Amber]] is literal here.\n```"
+      },
+      {
+        "path": "atlas.md",
+        "text": "Atlas log for the \"north\" watch.\nTrack [[Amber]], [[Quartz]], and [[Opal]] across notes.\nUse [[pin]] or [notes pin](notes/pin.md). #route/north\n\n```\nLiteral draft: [[Opal]] and #route/fake stay plain.\n```"
+      },
+      {
+        "path": "notes/prism.md",
+        "text": "---\naliases: [Opal]\n---\nClear \"opal\" glass without overlap.\nSee [ember](ember.md), [frost](frost.md), and [[DeepPin]]. #signal/clear"
+      }
+    ],
+    "queries": [
+      "#signal",
+      "quartz",
+      "path:notes/ #beacon",
+      "path:notes/notes/ lantern",
+      "path:atlas #route/north",
+      "#signal opal"
+    ]
+  },
+  "C1": {
+    "files": [
+      {
+        "path": "hub.md",
+        "text": "---\r\naliases: [Core, Anchor]\r\n---\r\nKeep steady #pulse rhythm near \"Core\" frame.\r\nRefs: [[east/loom]], [[Spindle]], [loom](east/loom.md).\r\nSelf: [[hub]], [[Core]], [self](hub.md)."
+      },
+      {
+        "path": "east/loom.md",
+        "text": "---\naliases: [Spindle, Weft]\n---\nWeave bright #pulse-grid threads.\nBack: [[hub]], [[Anchor]], [back](../hub.md).\nNext: [[west/prism]], [prism](../west/prism.md).\nLoop: [[loom]], [self](loom.md)."
+      },
+      {
+        "path": "west/prism.md",
+        "text": "---\naliases: [Lens, Facet]\n---\nSplit clear #optic beam.\nBack: [[Weft]], [loom](../east/loom.md).\nLoop: [[Facet]], [again](prism.md).\n```\nnote: prism-loop\n```"
+      },
+      {
+        "path": "east/echo.md",
+        "text": "Soft #optic-echo in east wing.\nLocal: [[loom]], [local](loom.md).\nFar: [[west/prism]]."
+      },
+      {
+        "path": "west/echo.md",
+        "text": "Quiet #pulse-echo in west wing.\nLocal: [prism](prism.md).\nRoot: [[Core]]."
+      },
+      {
+        "path": "solo.md",
+        "text": "---\naliases: [Hermit]\n---\nStill #solitude keeps calm drift."
+      }
+    ],
+    "edits": [
+      {
+        "path": "hub.md",
+        "text": "---\r\naliases: [Core, Anchor]\r\n---\r\nKeep steady #pulse rhythm near \"Core\" frame.\r\nRefs: [[Spindle]], [loom](east/loom.md).\r\nSelf: [[hub]], [[Core]]."
+      },
+      {
+        "path": "east/loom.md",
+        "text": "---\naliases: [Spindle, Weft]\n---\nWeave bright #pulse-grid threads.\nBack: [[hub]], [[Anchor]].\nNext: [[west/prism]], [prism](../west/prism.md).\nLoop: [self](loom.md)."
+      },
+      {
+        "path": "hub.md",
+        "text": "---\r\naliases: [Core, Anchor]\r\n---\r\nKeep steady #pulse rhythm near \"Core\" frame.\r\nRefs: [[Spindle]].\r\nSelf: [[Core]]."
+      },
+      {
+        "path": "east/loom.md",
+        "text": "---\naliases: [Spindle, Weft]\n---\nWeave bright #pulse-grid threads.\nBack: [[Anchor]].\nNext: [prism](../west/prism.md)."
+      },
+      {
+        "path": "west/prism.md",
+        "text": "---\naliases: [Lens, Facet]\n---\nSplit clear #optic beam.\nBack: [[Weft]].\nLoop: [again](prism.md).\n```\nnote: prism-loop\n```"
+      }
+    ],
+    "queries": [
+      "#pulse",
+      "path:east/ #optic",
+      "path:west/ quiet",
+      "#sol",
+      "\"core\" frame",
+      "path:east/loom.md threads"
+    ]
+  },
+  "D2": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "﻿# Intro\r\nRead \"Lantern\" via [[note]] and [[太陽]].\nSee [[Étoile#Lueur]] or [start](alpha/start.md#hub) #café.\r\n```\n[[amber]] [skip](alpha/note.md) #ghost\r\n```\nEnd without newline"
+      },
+      {
+        "path": "alpha/start.md",
+        "text": "---\r\naliases: [\"Hub\", \"Foyer\"]\r\n---\r\n# Hub\nRoot [[alpha/note#Éclat]] vs local [deep](alpha/note.md#cœur).\r\nNear [[note]] and far [[amber#太陽の光]] #über.\n```\r\n[[alpha/alpha/note]] [nope](prism.md) #café-hidden\n```\r\nLast #café-noir"
+      },
+      {
+        "path": "alpha/note.md",
+        "text": "﻿---\r\naliases: [\"太陽\", \"Aube\"]\r\n---\r\n# Éclat\nBright \"Lantern\" glow #café.\r\n```\n[[Étoile#Lueur]] [hidden](prism.md) #über-fake\n```\r\nCheck [prism](prism.md#lueur) #naïve"
+      },
+      {
+        "path": "alpha/alpha/note.md",
+        "text": "---\naliases: [Cœur, Noyau]\n---\n# Cœur\r\nDeep note linking [[Foyer#Hub]] and [[alpha/prism]].\nLocal [amber](amber.md#太陽の光) with #日本語.\r\n"
+      },
+      {
+        "path": "alpha/prism.md",
+        "text": "---\r\naliases: [\"Étoile\", \"Prisme\"]\r\n---\r\n# Lueur\nGlass \"Crème\" splits light #über.\r\nGo to [[Noyau#Cœur]] or [up](../index.md#intro).\n~~~\r\n[[Aube]] [skip](note.md) #café-faux\r\n~~~\nTail [[Hub]]"
+      },
+      {
+        "path": "alpha/alpha/amber.md",
+        "text": "---\r\naliases: [太陽, Résine]\r\n---\n## 太陽の光\r\nWarm resin sees [[Aube#Éclat]] and [peer](note.md#cœur).\nTagged #café and #日本語"
+      }
+    ],
+    "edits": [
+      {
+        "path": "alpha/alpha/amber.md",
+        "text": "﻿---\r\naliases: [\"Résine\", \"Ambre\"]\r\n---\n## 太陽の光\r\nClear resin links [[Aube#Éclat]] and [peer](note.md#cœur).\nTags #über-licht #日本語"
+      },
+      {
+        "path": "alpha/note.md",
+        "text": "---\naliases: [\"太陽\", \"Aube\", \"Brûlé\"]\r\n---\n# Éclat\r\nBright \"Lantern\" links [[Étoile#Lueur]] #café.\n```\r\n[hidden](prism.md) [[Ambre]] #über-fake\n```\r\nSee [prism](prism.md#lueur) #naïve-art"
+      },
+      {
+        "path": "alpha/prism.md",
+        "text": "﻿---\r\naliases: [\"Lune\", \"Prisme\"]\r\n---\n# Lueur\r\nGlass \"Crème\" bends light #über #日本語.\nLink [[Noyau#Cœur]] or [root](../index.md#intro).\r\n~~~\n[[Brûlé]] #café-faux\r\n~~~\nEnd [[Hub]]"
+      },
+      {
+        "path": "alpha/start.md",
+        "text": "---\r\naliases: [\"Hub\", \"Foyer\"]\n---\r\n# Hub\r\nRoot [[alpha/note#Éclat]] plus [[Brûlé#Éclat]] and [[Lune#Lueur]].\nGlobal [[Ambre]] and local [[note]] #über.\r\n```\n[deep](alpha/note.md#cœur) #ghost\r\n```\nDone #café-noir"
+      },
+      {
+        "path": "index.md",
+        "text": "﻿# Intro\nRead \"Soleil\" via [[note]] and [[太陽]].\r\nFollow [[Lune#Lueur]] and [[alpha/alpha/note#Cœur]].\nOpen [root note](alpha/note.md#éclat) #café-noir.\r\n```\r\n[[Brûlé]] [skip](alpha/prism.md) #über-ghost\n```\nFinal line"
+      }
+    ],
+    "queries": [
+      "path:alpha/ #café",
+      "#über lantern",
+      "path:alpha/alpha/ 太陽",
+      "#日本語 path:alpha/prism.md",
+      "brûlé #naïve",
+      "path:index.md #café-n soleil"
+    ]
+  },
+  "E3": {
+    "files": [
+      {
+        "path": "north/band.md",
+        "text": "---\naliases: [Cinder Bell, Harbor Trio]\n---\nHarbor Trio played reed folk in Northport under the stage name \"Cinder Bell\". #folk #north\nLocal dub log: [dub](archive/tape.md)."
+      },
+      {
+        "path": "south/band.md",
+        "text": "---\naliases: [Cinder Bell, Quarry Four]\n---\nQuarry Four played low brass in Southgate under the stage name \"Cinder Bell\". #brass #south\nMaster entry: [[archive/tape]]."
+      },
+      {
+        "path": "north/reading.md",
+        "text": "---\naliases: [North Reading]\n---\nFirst reading hears reed tones on [[archive/tape]] and attributes it to [[Cinder Bell]].\nLocal ref: [band](band.md) and [dub](archive/tape.md). #reading #north"
+      },
+      {
+        "path": "south/reading.md",
+        "text": "---\naliases: [South Reading]\n---\nSecond reading hears muted brass on [[archive/tape]] and attributes it to [[Cinder Bell]].\nLocal basename link: [[band]]. #reading #south"
+      },
+      {
+        "path": "archive/tape.md",
+        "text": "---\naliases: [Reel 09, Low Tide]\n---\nCatalog record for \"Low Tide\". Listed artist: [[Cinder Bell]].\nSee [[North Reading]] and [[South Reading]]. #tape #pending"
+      },
+      {
+        "path": "north/archive/tape.md",
+        "text": "---\r\naliases: [North Dub]\r\n---\r\nLocal cassette copy of \"Low Tide\" in Northport. #dub #north\r\n```txt\r\n00:12 reed hum\r\n01:04 brass swell\r\n```"
+      },
+      {
+        "path": "archive/correction.md",
+        "text": "---\naliases: [Errata 09]\n---\nOpen review for [[Reel 09]] due to colliding alias \"Cinder Bell\". #review #pending"
+      }
+    ],
+    "edits": [
+      {
+        "path": "north/reading.md",
+        "text": "---\naliases: [North Reading]\n---\nFirst reading attributed [[archive/tape]] to [[north/band]], not [[south/band]].\nStill cites [dub](archive/tape.md) for the opening reed tone. #reading #north #disambiguated"
+      },
+      {
+        "path": "south/reading.md",
+        "text": "---\naliases: [South Reading]\n---\nSecond reading attributed [[archive/tape]] to [[south/band]], citing the brass swell.\nDistinguished from [[north/band]] and [local](band.md). #reading #south #disambiguated"
+      },
+      {
+        "path": "archive/correction.md",
+        "text": "---\r\naliases: [Errata 09, Tape Correction]\r\n---\r\nCorrection: [[archive/tape]] was cut by [[south/band]], not [[north/band]].\r\nResolves conflict between [[North Reading]] and [[South Reading]]. #correction #verified"
+      },
+      {
+        "path": "archive/tape.md",
+        "text": "---\naliases: [Reel 09, Low Tide]\n---\nCatalog record for \"Low Tide\". Verified artist: [[south/band]].\nDub log: [[north/archive/tape]]. Notice: [errata](correction.md). #tape #verified"
+      },
+      {
+        "path": "north/band.md",
+        "text": "---\naliases: [Harbor Trio, North Bell]\n---\nHarbor Trio dropped the shared \"Cinder Bell\" stage alias after [[archive/correction]]. #folk #north\nLocal dub log: [dub](archive/tape.md)."
+      }
+    ],
+    "queries": [
+      "cinder bell",
+      "#disambiguated",
+      "path:north/",
+      "path:archive/ #verified",
+      "brass #south",
+      "path:north/archive/ reed"
+    ]
+  },
+  "F6": {
+    "files": [
+      {
+        "path": "index.md",
+        "text": "Start at [[Amber]], [[Sun]], and [hub](hub.md).\nBasename [[leaf]] collides; [[ops/leaf]] hits root.\nSay \"check signal\" #nav #root\n"
+      },
+      {
+        "path": "ops/hub.md",
+        "text": "---\naliases: [Amber]\n---\nRoute via [[ops/leaf]] and local [[leaf]].\nQuote \"north gate\" #ops #alpha\n"
+      },
+      {
+        "path": "ops/leaf.md",
+        "text": "See [[Amber]], [deep](ops/leaf.md), and [[Sun]].\r\n```txt\r\n[[Amber]] #ignored\r\n```\r\nTag #ops #beta\r\n"
+      },
+      {
+        "path": "ops/ops/leaf.md",
+        "text": "---\naliases: [Sun]\n---\nBack to [[Amber]] and [[ops/leaf]].\nNested note #ops #deep\n"
+      }
+    ],
+    "edits": [
+      {
+        "path": "ops/hub.md",
+        "text": "---\naliases: [Sun]\n---\nRoute via [leaf](ops/leaf.md) and local [[leaf]].\nQuote \"south gate\" #ops #gamma\n"
+      },
+      {
+        "path": "ops/ops/leaf.md",
+        "text": "---\naliases: [Mist]\n---\nBack to [[Amber]] and [root](ops/leaf.md).\nNested note #ops #deep\n"
+      },
+      {
+        "path": "ops/ops/leaf.md",
+        "text": "---\naliases: [Amber, Mist]\n---\nBack to [[Sun]] and [[ops/leaf]].\nNested \"echo\" note #ops #gamma\n"
+      },
+      {
+        "path": "ops/ops/leaf.md",
+        "text": "---\naliases: [Sun]\n---\nBack to [[Amber]] and [[ops/leaf]].\nNested note #ops #deep\n"
+      },
+      {
+        "path": "ops/hub.md",
+        "text": "---\naliases: [Amber]\n---\nRoute via [[ops/leaf]] and local [[leaf]].\nQuote \"north gate\" #ops #alpha\n"
+      }
+    ],
+    "queries": [
+      "north gate",
+      "#al",
+      "#gam path:ops/",
+      "path:ops/ops/ nested",
+      "#nav signal",
+      "#ig path:ops/leaf"
+    ]
+  }
+}

@@ -1,0 +1,248 @@
+.addrow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 10px;
+}
+.addrow button.new {
+  margin: 0;
+  flex: 1;
+}
+#left .addrow .addmedia {
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--outline);
+  height: 38px;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+#left .addrow .addmedia:hover {
+  background: var(--hover);
+}
+#files .note.media:not(.active) svg {
+  color: var(--sage);
+  opacity: 1;
+}
+#files .note.media[data-type='track']:not(.active) svg {
+  color: var(--accent);
+}
+#files .note.media[data-type='artist']:not(.active) svg {
+  color: var(--ink);
+}
+#md .mediaHead {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+#md .mediaHead h1 {
+  margin: 10px 0;
+  font-size: clamp(31px, 3.1vw, 48px);
+}
+#md .cover {
+  width: clamp(92px, 11vw, 160px);
+  flex: none;
+  aspect-ratio: 1;
+}
+#md .cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+#md .songRow,
+#md .mediaCredit,
+#md .assetActions,
+#md .credits,
+#md .sessionNote {
+  font: 14px/1.5 var(--ui-font);
+}
+#md .mediaCredit,
+#md .sessionNote {
+  color: var(--muted);
+}
+#md .credits,
+#md .assetActions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-block: 20px;
+}
+.credits button,
+.assetActions button {
+  white-space: normal;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.credits button {
+  background: var(--soft);
+  color: var(--sage);
+}
+#md .trackTitle {
+  margin-bottom: 14px;
+}
+#md .songRow {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 14px 10px;
+  border-radius: 4px;
+}
+#md .songRow small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+#md .songRow > small {
+  font: 13px var(--mono);
+  color: var(--accent);
+}
+#md .assetPath {
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+  margin: 18px 0;
+}
+#md .picture {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 10px;
+}
+#md .sessionNote {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 15px;
+  background: var(--tint);
+  border-radius: 10px;
+}
+#md .sessionNote button {
+  color: var(--accent);
+}
+#md .musicLink:before {
+  content: '♫ ';
+  font-family: var(--ui-font);
+}
+.dropping:after {
+  content: 'Drop music or files to connect them';
+  position: fixed;
+  inset: 14px;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  color: var(--accent);
+  font-size: 22px;
+  z-index: 9;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+}
+#context .connection {
+  margin-top: 10px;
+  width: 100%;
+  color: var(--accent);
+  font-size: 13px;
+  background: var(--tint);
+}
+#files .note,
+#context .ref {
+  overflow: hidden;
+}
+#graph .editbar small {
+  white-space: nowrap;
+}
+#vaultBackup {
+  font-size: 12px;
+  color: var(--accent);
+  padding: 5px;
+}
+#vaultBackup:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 1200px) {
+  .addrow {
+    gap: 4px;
+  }
+  #left .addrow .addmedia {
+    padding: 0 7px;
+  }
+  #left .addrow .new {
+    padding: 9px 6px;
+  }
+}
+@media (max-width: 730px) {
+  #vaultBackup {
+    font-size: 0;
+    gap: 0;
+  }
+  #md .mediaHead {
+    gap: 12px;
+  }
+  .mediaHead .cover {
+    width: 78px;
+  }
+  #md .mediaHead h1 {
+    font-size: 30px;
+  }
+}
+.discovery-actions {
+  display: flex;
+  gap: 6px;
+}
+#context .discovery-actions .connection {
+  padding-inline: 5px;
+  gap: 6px;
+  font-size: 12.5px;
+}
+#md .findsounds {
+  font: 14px var(--ui-font);
+  color: var(--accent);
+  background: var(--tint);
+  padding: 10px 13px;
+}
+.related {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+}
+.related > button {
+  font-size: 12px;
+  color: var(--accent);
+  padding: 8px 6px;
+}
+.related > .suggested {
+  flex: 1;
+  display: flex;
+  color: var(--ink);
+  font-size: 14px;
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.suggested span {
+  min-width: 0;
+}
+.suggested small {
+  display: block;
+  margin-top: 4px;
+}
+#scanStatus {
+  padding: 12px 0;
+  color: var(--muted);
+}
+@media (max-width: 730px) {
+  footer #storage {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

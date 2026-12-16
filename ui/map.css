@@ -1,0 +1,248 @@
+.brane-map {
+  --bm-line: color-mix(in srgb, var(--ink) 27%, transparent);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse at 10% 15%,
+      color-mix(in srgb, var(--sage) 5%, transparent),
+      transparent 48%
+    ),
+    var(--bg);
+  container-type: inline-size;
+}
+.brane-map .bm-note {
+  --c: var(--sage);
+}
+.brane-map .bm-track {
+  --c: color-mix(in srgb, #a88af5 85%, var(--ink));
+}
+.brane-map .bm-album {
+  --c: color-mix(in srgb, #efa627 83%, var(--ink));
+}
+.brane-map .bm-artist {
+  --c: color-mix(in srgb, #eb6592 84%, var(--ink));
+}
+.brane-map .bm-attachment {
+  --c: color-mix(in srgb, #668fff 86%, var(--ink));
+}
+.brane-map .bm-filters,
+.brane-map .bm-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  flex: none;
+}
+.brane-map .bm-filters {
+  flex-wrap: wrap;
+}
+.brane-map .bm-filters button {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  gap: 6px;
+  border-radius: 99px;
+  padding: 5px 10px;
+}
+.brane-map .bm-filters button i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 45%, transparent);
+  background: var(--c);
+}
+.brane-map .bm-filters button span {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.brane-map .bm-filters button[data-kind][aria-pressed='false'] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.brane-map .bm-filters button[aria-pressed='false'] i {
+  background: var(--line);
+  box-shadow: none;
+}
+.brane-map .bm-filters .bm-direct {
+  margin-left: auto;
+}
+.brane-map .bm-filters .bm-direct svg {
+  width: 14px;
+  height: 14px;
+}
+.brane-map .bm-filters .bm-direct[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.brane-map .bm-filters button:hover {
+  background: var(--hover);
+}
+.brane-map svg.network {
+  border-radius: 0;
+  background: radial-gradient(color-mix(in srgb, var(--muted) 17%, transparent) 0.8px, transparent 1px)
+    center / 22px 22px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  min-height: 0;
+}
+.brane-map .bm-grabbing,
+.brane-map .bm-grabbing .node {
+  cursor: grabbing;
+}
+.brane-map .bm-edges path {
+  stroke: var(--bm-line);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+.brane-map .bm-edges .bm-hit {
+  stroke: color-mix(in srgb, var(--accent) 70%, transparent);
+  stroke-width: 1.65;
+}
+.brane-map .bm-quiet {
+  opacity: 0.25;
+}
+.brane-map .network .node {
+  font:
+    500 13px/1 system-ui,
+    sans-serif;
+  color: var(--c);
+}
+.brane-map .node text {
+  stroke: var(--bg);
+  stroke-width: 5px;
+  fill: var(--ink);
+  letter-spacing: -0.01em;
+}
+.brane-map .network .bm-root {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+}
+.brane-map .bm-root text,
+.brane-map .network .bm-hot text {
+  fill: var(--accent);
+}
+.brane-map .bm-core {
+  fill: currentColor;
+  stroke: var(--bg);
+  stroke-width: 1.5px;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 45%, transparent));
+}
+.brane-map .bm-halo {
+  stroke: currentColor;
+  stroke-opacity: 0.17;
+  fill: currentColor;
+  fill-opacity: 0.08;
+}
+.brane-map .bm-root .bm-halo,
+.brane-map .bm-hot .bm-halo {
+  stroke-opacity: 0.8;
+  fill-opacity: 0.15;
+}
+.brane-map .node:focus-visible .bm-halo {
+  stroke: var(--ink);
+  stroke-opacity: 1;
+  stroke-width: 2px;
+}
+.brane-map .bm-detail {
+  min-width: 0;
+  flex: 1;
+}
+.brane-map .bm-detail strong,
+.brane-map .bm-detail small {
+  display: block;
+}
+.brane-map .bm-detail strong {
+  font-size: 14px;
+  font-weight: 560;
+}
+.brane-map .bm-detail small::first-letter {
+  text-transform: uppercase;
+}
+.brane-map .bm-zoom {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--right);
+  border-radius: 10px;
+}
+.brane-map .bm-zoom button {
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+.brane-map .bm-zoom button[data-zoom='reset'] {
+  font: 12px var(--mono);
+  color: var(--muted);
+  width: 52px;
+}
+@container (max-width:520px) {
+  .brane-map .bm-filters,
+  .brane-map .bm-bottom {
+    padding: 10px 12px;
+  }
+  .brane-map .bm-filters button {
+    padding: 4px 7px;
+    gap: 4px;
+  }
+  .brane-map .bm-filters .bm-direct {
+    margin-left: 0;
+  }
+}
+
+/* Highlight only edges in the explicit Rust route. */
+.brane-map {
+  background:
+    radial-gradient(ellipse at 67% 32%,color-mix(in srgb,#9777e7 10%,transparent),transparent 54%),
+    radial-gradient(ellipse at 43% 55%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%),
+    var(--bg);
+}
+.brane-map .bm-filters .bm-route[aria-pressed=true] {
+  background:var(--tint); color:var(--accent); border-color:var(--outline)
+}
+.bm-trail {
+  display:flex; align-items:center; gap:2px; padding:6px 10px;
+  margin:0 18px 5px; background:color-mix(in srgb,var(--panel) 72%,transparent);
+  border:1px solid var(--line); border-radius:10px;
+  overflow-x:auto; scrollbar-width:thin; flex:none;
+}
+.bm-trail button { min-width:max-content; gap:6px; font-size:12px; padding:6px 7px }
+.bm-trail button span { max-width:170px }
+.bm-trail button svg { color:var(--accent); width:15px; height:15px }
+.bm-trail > svg { width:13px; color:var(--muted) }
+.bm-trail .bm-sources { margin-left:auto; color:var(--accent) }
+.brane-map.has-trail .bm-edges .bm-segment {
+  stroke:var(--accent); stroke-width:2.5; stroke-linecap:round;
+  stroke-dasharray:8 6;
+}
+.brane-map.has-trail .bm-waypoint .bm-halo {
+  stroke-opacity:.93; fill-opacity:.28; stroke-width:1.5px;
+}
+.brane-map .bm-waypoint text { font-weight:650 }
+.brane-map .bm-waypoint .bm-core { filter:drop-shadow(0 0 9px currentColor) }
+.brane-map .bm-grabbing .bm-core { filter:none }
+@media(prefers-reduced-motion:no-preference){
+ .brane-map .bm-segment { animation:signalPath 1.3s linear 3 }
+ @keyframes signalPath { to { stroke-dashoffset:-42 } }
+ .brane-map .node, .bm-edges path { transition:opacity .13s }
+ .brane-map .bm-halo { transform-box:fill-box; transform-origin:center; transition:transform .16s ease }
+ .brane-map .bm-hot .bm-halo { transform:scale(1.24) }
+}
+@container(max-width:540px){
+ .bm-trail { margin-inline:10px }
+ .brane-map .bm-filters .bm-route { margin-left:0 }
+}
+/* Keep the steps readable in dense neighborhoods. */
+.brane-map.has-trail .bm-edges path:not(.bm-segment) { opacity:.17 }
+.brane-map.has-trail .network .node:not(.bm-waypoint,.bm-hot,:focus-visible) { opacity:.42 }
+.brane-map.has-trail .network .bm-waypoint { opacity:1 }

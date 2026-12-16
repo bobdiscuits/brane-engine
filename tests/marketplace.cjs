@@ -1,0 +1,192 @@
+// Use the regular Signal Archive build, then the --core-only build. Offline, isolated storage.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const {readFile}=require('node:fs/promises');
+const url=pathToFileURL(process.argv[2] || 'Brane.html').href;
+
+(async()=>{
+  const b=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,
+    args:['--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND']});
+  const errors=[];
+  try {
+    async function page(target=url, init) {
+      const p=await b.newPage({offline:true,viewport:{width:1366,height:860},reducedMotion:'reduce'});
+      p.on('pageerror',e=>errors.push(e.message));
+      p.on('request',r=>{if (!/^(file|blob|data|about):/i.test(r.url())) errors.push('External request');});
+      p.on('websocket',()=>errors.push('WebSocket'));
+      p.on('console',m=>{if(m.text()==='Blocked by page policy') errors.push(m.text());});
+      await p.addInitScript(()=>document.addEventListener('securitypolicyviolation',()=>
+        console.error('Blocked by page policy')));
+      p.setDefaultTimeout(5000);
+      if (init) await p.addInitScript(init);
+      await p.goto(target);
+      await p.waitForSelector('#md .bp-card[data-wave=ready]');
+      return p;
+    }
+    const p=await page();
+    const click=s=>p.click(s);
+    const action=k=>click('[data-mx="'+k+'"]');
+    const select=k=>p.selectOption('#marketProfile',k);
+    const fileState=()=>p.evaluate(()=>files.map(f=>[f.path,f.text,f.base]));
+    const opened=()=>p.waitForSelector('#marketProfile');
+    const notice=()=>p.waitForSelector('#market .mx-message:not([hidden])');
+    const setFile=buffer=>p.setInputFiles('#mxImport',{name:'view.json',mimeType:'application/json',buffer});
+    const before=await fileState();
+    await p.focus('#openMarket');
+    await p.keyboard.press('Enter');
+    await opened();
+    assert.equal(await p.inputValue('#marketProfile'),'personal');
+    await p.fill('#marketSearch','board');
+    assert.equal(await p.locator('#marketCards [data-card]').count(),1);
+    await p.fill('#marketSearch','zzempty');
+    await action('clear');
+    await action('profiles');
+    await p.fill('#mxCloneForm input','Work QA');
+    await p.press('#mxCloneForm input','Enter');
+    const clone=await p.inputValue('#marketProfile');
+    assert.match(clone,/^profile-/);
+    await click('[data-mx=activate][data-app=caseboard]');
+    await select('personal');
+    assert.equal(await p.locator('#market [data-launch=caseboard]').count(),0);
+    await select(clone);
+    await click('[data-mx=details][data-app=caseboard]');
+    await action('remove');
+    await action('cancel');
+    await action('remove');
+    await action('confirm');
+    await select('cases');
+    assert.equal(await p.innerText('[data-mx=activate][data-app=caseboard]'),'Install');
+    await click('[data-mx=activate][data-app=caseboard]');
+    await click('#marketClose');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'openMarket');
+    await p.reload();
+    await click('#openMarket');
+    assert.equal(await p.inputValue('#marketProfile'),'cases');
+    assert(await p.isVisible('#market [data-launch=caseboard]'));
+    await select(clone);
+    await action('profiles');
+    await p.fill('#mxProfileForm input','Work QA 2');
+    await p.press('#mxProfileForm input','Enter');
+    assert.equal(await p.innerText('#marketProfile option:checked'),'Work QA 2');
+    await action('profiles'); await action('drop'); await action('confirmDrop');
+    assert.equal(await p.locator('#marketProfile option').count(),4);
+    console.log('PASS profile-specific settings, rename, uninstall scope, cancellation, reinstall, persistence and deletion');
+    await select('personal');
+    await action('new');
+    await p.fill('#viewName','Radio and theory');
+    await p.fill('#viewTags','#radio, theory');
+    await p.press('#viewTags','Enter');
+    const id=await p.locator('#market [data-launch]').getAttribute('data-launch');
+    await click('#market [data-launch]');
+    assert.equal(await p.locator('[data-saved-note]').count(),1);
+    await action('back');
+    await click('button.mx-summary');
+    const [download]=await Promise.all([p.waitForEvent('download'),action('export')]);
+    const json=await readFile(await download.path());
+    assert.deepEqual(JSON.parse(json),{format:'brane.view.v1',name:'Radio and theory',tags:['radio','theory']});
+    await action('remove'); await action('confirm');
+    await action('import');
+    const original=await p.evaluate(()=>{
+      const write=Storage.prototype.setItem;
+      window.settingsWrites=0;
+      Storage.prototype.setItem=function(key,...args) {
+        if(key.startsWith('brane.extensions.v1:')) window.settingsWrites++;
+        return write.call(this,key,...args);
+      };
+      return JSON.stringify(localStorage);
+    });
+    const probe='ViewLabel() & audio 🎧';
+    const inert=Buffer.from(JSON.stringify({format:'brane.view.v1',name:probe,tags:['radio','theory']}));
+    const limit=Buffer.concat([inert,Buffer.alloc(16384-inert.length,32)]);
+    const oversize=Buffer.concat([limit,Buffer.from(' ')]);
+    for (const buf of [Buffer.from([255]), oversize,
+        Buffer.from(JSON.stringify({format:'brane.view.v1',name:'<b>ViewLabel()</b>',tags:['radio']})), Buffer.from('{"script":1}'),
+        Buffer.from('{"format":"brane.view.v1","name":"One","name":"Two","tags":["radio"]}'),
+        Buffer.from('{"format":"brane.view.v1","name":"No","tags":["radio"],"source":"https://invalid.invalid/"}')]) {
+      await setFile(buf); await notice();
+      assert.equal(await p.locator('#mxConfirmImport').count(),0);
+      assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),original);
+    }
+    await p.evaluate(()=>{window.ViewLabel=()=>{window.labelWasCalled=true;};});
+    await setFile(limit);
+    await p.waitForSelector('#mxConfirmImport');
+    assert.equal(await p.innerText('#mxPreview h3'),probe);
+    assert.equal(await p.evaluate(()=>window.settingsWrites),0);
+    assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),original);
+    await click('#mxConfirmImport');
+    assert.equal(await p.evaluate(()=>window.settingsWrites),1);
+    await click('#market [data-launch]');
+    assert.equal(await p.locator('[data-saved-note]').count(),1);
+    assert.equal(await p.evaluate(()=>window.labelWasCalled),undefined);
+    await action('back');
+    await click('button.mx-summary');
+    await action('remove'); await action('confirm');
+    await action('import');
+    await setFile(Buffer.from(JSON.stringify({format:'brane.view.v1',name:'Property names',tags:['constructor','toString']})));
+    await p.waitForSelector('#mxConfirmImport');
+    await click('#mxConfirmImport');
+    await click('#market [data-launch]');
+    await p.waitForSelector('.mx-saved');
+    assert.equal(await p.locator('[data-saved-note]').count(),0);
+    assert.deepEqual(await fileState(),before);
+    await action('back');
+    await click('button.mx-summary');
+    await action('remove'); await action('confirm');
+    await action('import');
+    await setFile(json);
+    await p.waitForSelector('#mxConfirmImport');
+    await click('#mxConfirmImport');
+    assert.notEqual(await p.locator('#market [data-launch]').getAttribute('data-launch'),id);
+    await click('#market [data-launch]');
+    await click('[data-saved-note]');
+    assert.equal(await p.evaluate(()=>files[current].path),'Research/The ninth signal.md');
+    assert.deepEqual(await fileState(),before);
+    console.log('PASS exact AND, inert 16 KiB import, 16 KiB+1 rejection, zero writes before consent, round trip and existing vault preservation');
+    await click('[data-mode=edit]');
+    const draft='# Still working\n\n#pending';
+    await p.fill('#editor',draft);
+    await p.focus('#openMarket'); await p.keyboard.press('Enter');
+    await p.keyboard.press('Control+s');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'openMarket');
+    assert.equal(await p.inputValue('#editor'),draft);
+    assert(await p.evaluate(()=>changed()));
+    await p.keyboard.press('Control+p');
+    await p.fill('#quick input','> Marketplace');
+    await p.press('#quick input','Enter');
+    await select('studio');
+    await click('[data-launch=listening]');
+    assert.equal(await p.locator('[data-record]').count(),2);
+    await p.fill('.mx-records input','Glass Tide');
+    await click('[data-record]');
+    assert.equal(await p.evaluate(()=>files[current].path),'Music/Glass Tide.mp3');
+    assert(await p.evaluate(()=>changed()));
+    assert.equal(await p.evaluate(()=>files.find(f=>f.path==='Research/The ninth signal.md').text),draft);
+    console.log('PASS keyboard, focus return, draft and Ctrl+S isolation, commands and listening handoff');
+    const denied=await page(url+'#marketplace',()=>Object.defineProperty(window,'localStorage',{get(){throw Error('denied');}}));
+    await denied.waitForSelector('#market .mx-message:not([hidden])');
+    await denied.selectOption('#marketProfile','research');
+    await denied.click('[data-launch=inspector]');
+    await denied.waitForSelector('[data-bi-view=inspector]');
+    await denied.close();
+    const damaged=await page(url+'#marketplace',()=>localStorage.setItem('brane.extensions.v1:'+location.pathname,'{"version":999}'));
+    await damaged.waitForSelector('#market .mx-message:not([hidden])');
+    await damaged.selectOption('#marketProfile','studio');
+    assert.equal(await damaged.evaluate(()=>localStorage.getItem('brane.extensions.v1:'+location.pathname)),'{"version":999}');
+    await damaged.close();
+    for (const target of [url+'#core',...(process.argv[3]?[pathToFileURL(process.argv[3]).href]:[])]) {
+      const clean=await page(target);
+      assert.equal(await clean.locator('#openMarket').count(),0);
+      if (!target.endsWith('#core')) assert.equal(await clean.locator('#brane-extensions').count(),0);
+      await clean.click('[data-mode=edit]');
+      await clean.fill('#editor','Unsaved core-only draft');
+      await clean.waitForFunction(()=>document.querySelector('#recovery').textContent.includes('Checkpoint'));
+      await clean.click('[data-mode=graph]');
+      await clean.waitForSelector('#graph svg');
+      await clean.close();
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS denied and damaged storage, safe start, graph and recovery without extensions, no external requests, sockets, blocked loads or page errors');
+  } finally { await b.close(); }
+})().catch(e=>{console.error(e.stack.slice(0,780));process.exitCode=1});
